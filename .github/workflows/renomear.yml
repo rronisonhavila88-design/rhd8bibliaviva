@@ -1,0 +1,15 @@
+name: Renomear
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  renomear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git mv biblia-viva-compartilhar.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Renomear biblia-viva-compartilhar.html para index.html"
+          git push
