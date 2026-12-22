@@ -1750,7 +1750,27 @@
   .t1-sheet .t1-sheet-art.locked svg{filter:grayscale(1) brightness(.6)}
   .t1-sheet h2{font-size:27px;text-align:center;margin-top:6px}
   .t1-sheet .t1-center{text-align:center}
-  .t1-refs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .t1-refs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .t1-meaning{margin-top:7px;line-height:1.55;font-size:13.5px;color:var(--dim)}
+  .t1-meaning b{color:var(--text)}
+  .t1-aviso{margin-top:7px;line-height:1.5;font-size:12.5px;color:var(--dim);
+    background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:7px 10px}
+  .t1-period{display:inline-flex;margin-top:6px;border:1px solid var(--border);background:var(--surface-2);
+    border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;color:var(--accent)}
+  .t1-avatar-preview{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    color:#4a3205;background:radial-gradient(circle at 32% 26%,#fff6da,#f0d896 58%,#d9ae55);
+    border:2px solid var(--gold);box-shadow:var(--shadow)}
+  .t1-avatar-preview svg{width:46px;height:46px}
+  .t1-avatar-preview.locked{filter:grayscale(1) brightness(.72)}
+  .t1-xp-badge{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;
+    color:#fff;font-weight:900;font-size:15px;line-height:1.1;padding:6px;
+    background:linear-gradient(145deg,var(--olive),#8a5a1d);border:2px solid var(--gold);box-shadow:var(--shadow)}
+  .t1-xp-badge.locked{filter:grayscale(1) brightness(.72)}
+  .t1-season-avatars{margin-top:14px}
+  @media(max-width:620px){
+    .t1-level{flex-wrap:wrap}
+    .t1-level .t1-body{flex:1 1 100%}
+  }
   /* molduras de perfil ganhas na temporada */
   body[data-season-frame="t1-manha-belem"] .profile-strip .avatar-medal,
   body[data-season-frame="t1-manha-belem"] .level-medal{box-shadow:0 0 0 3px #f0d896,0 0 0 6px var(--olive)}
@@ -1850,7 +1870,7 @@
       <div class="group-label">Minha jornada</div>
       <button class="card quick-card" data-goto="insignias"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="o" d="M22 4h9l3 14-8 4L22 4Z"/><path class="f" d="M42 4h-9l-3 14 8 4 4-18Z"/><circle class="f" cx="32" cy="41" r="16"/><circle class="w" opacity=".35" cx="32" cy="41" r="11.5"/><path class="w" d="M32 32.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8L32 32.5Z"/></svg></span><b>Insígnias</b><span id="quickBadgesCount">38 para conquistar, com raridades</span></button>
       <button class="card quick-card" data-goto="jornada" data-bv-goto-album><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="f" x="10" y="7" width="34" height="48" rx="6" transform="rotate(-7 27 31)"/><rect class="o" x="24" y="9" width="34" height="48" rx="6" transform="rotate(7 41 33)"/><path class="w" d="M41 22l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1L41 22Z"/></svg></span><b>Cards de personagens</b><span id="quickCardsCount">Colecione estudando: leia Salmos e ganhe o Davi</span></button>
-      <button class="card quick-card" data-goto="temporada"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M32 3l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19Z"/><circle class="w" cx="32" cy="28" r="4.5"/><path class="o" d="M52 44l1.8 5.2L59 51l-5.2 1.8L52 58l-1.8-5.2L45 51l5.2-1.8L52 44Z"/></svg></span><b>Temporada 1 · Luz que Nasce</b><span id="quickSeasonCount">Trilha de 10 níveis com prêmios grátis, só estudando</span></button>
+      <button class="card quick-card" data-goto="temporada"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M32 3l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19Z"/><circle class="w" cx="32" cy="28" r="4.5"/><path class="o" d="M52 44l1.8 5.2L59 51l-5.2 1.8L52 58l-1.8-5.2L45 51l5.2-1.8L52 44Z"/></svg></span><b>Temporada 1 · Luz que Nasce</b><span id="quickSeasonCount">2 meses de missões · 10 níveis · prêmios grátis, só estudando</span></button>
       <button class="card quick-card" data-goto="amigos"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="f" cx="23" cy="21" r="9"/><path class="f" d="M6 55c2-11 8.5-16.5 17-16.5S38 44 40 55H6Z"/><circle class="o" cx="44" cy="24" r="7"/><path class="o" d="M37 55c.8-8.5 5-13.5 11.5-14.5C54 41.4 57.5 46.5 58.5 55H37Z"/></svg></span><b>Amigos</b><span>Compartilhar e ver o progresso deles</span></button>
       <button class="card quick-card" data-goto="plano"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="o" d="M8 14l14-5v40L8 54V14Z"/><path class="f" d="M22 9l20 5v40l-20-5V9Z"/><path class="o" d="M42 14l14-5v40l-14 5V14Z"/><path class="sw" stroke-dasharray="0.1 7" d="M14 44c7-3 9-11 16-14 6-2.6 10-1 15-6"/><circle class="w" cx="45" cy="24" r="4"/></svg></span><b>Plano</b><span>Sua leitura, no seu ritmo</span></button>
       <button class="card quick-card" data-goto="diario"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="f" x="13" y="6" width="38" height="52" rx="6"/><rect class="o" x="13" y="6" width="9" height="52" rx="4.5"/><path class="w" d="M37 42C30 36.5 26.5 32.5 26.5 28a5.8 5.8 0 0 1 10.5-1.7A5.8 5.8 0 0 1 47.5 28c0 4.5-3.5 8.5-10.5 14Z"/></svg></span><b>Diário com Deus</b><span>Seu dia, versículo sugerido, orações e selos</span></button>
@@ -3048,7 +3068,9 @@ var ART = {
  "title-apologista":'<path class="f" d="M12 8h40a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30L16 58V44h-4a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z"/><path class="w" d="M32 15l3.4 7.2 7.9 1-5.8 5.4 1.5 7.8-7-3.8-7 3.8 1.5-7.8-5.8-5.4 7.9-1L32 15Z"/>',
  "title-teologo":'<path class="f" d="M32 5L60 20H4L32 5Z"/><rect class="o" x="10" y="25" width="8" height="26" rx="3"/><rect class="f" x="28" y="25" width="8" height="26" rx="3"/><rect class="o" x="46" y="25" width="8" height="26" rx="3"/><path class="s" d="M6 57h52"/><circle class="w" cx="32" cy="15" r="3.4"/>',
  "title-mestre":'<path class="s" d="M20 56C10 46 7 32 11 16M44 56c10-10 13-24 9-40"/><ellipse class="f" cx="13" cy="24" rx="8" ry="3.8" transform="rotate(-58 13 24)"/><ellipse class="o" cx="14" cy="38" rx="8" ry="3.8" transform="rotate(-38 14 38)"/><ellipse class="f" cx="51" cy="24" rx="8" ry="3.8" transform="rotate(58 51 24)"/><ellipse class="o" cx="50" cy="38" rx="8" ry="3.8" transform="rotate(38 50 38)"/><path class="f" d="M32 14l4.2 10.8L47 29l-10.8 4.2L32 44l-4.2-10.8L17 29l10.8-4.2L32 14Z"/><circle class="w" cx="32" cy="29" r="3.4"/>',
- "title-oliveira":'<path class="s" d="M32 60V38M32 44c-6-2-10-6-12-12M32 42c6-2 10-6 12-12"/><circle class="o" cx="20" cy="24" r="12"/><circle class="f" cx="42" cy="22" r="13"/><circle class="o" cx="32" cy="13" r="11"/><circle class="w" cx="24" cy="20" r="3"/><circle class="w" cx="40" cy="28" r="3"/><circle class="w" cx="33" cy="12" r="2.6"/><path class="s" d="M16 60h32"/>'
+ "title-oliveira":'<path class="s" d="M32 60V38M32 44c-6-2-10-6-12-12M32 42c6-2 10-6 12-12"/><circle class="o" cx="20" cy="24" r="12"/><circle class="f" cx="42" cy="22" r="13"/><circle class="o" cx="32" cy="13" r="11"/><circle class="w" cx="24" cy="20" r="3"/><circle class="w" cx="40" cy="28" r="3"/><circle class="w" cx="33" cy="12" r="2.6"/><path class="s" d="M16 60h32"/>',
+ /* avatar da Temporada 1: lamparina acesa */
+ "t1-lamparina":'<path class="f" d="M32 3c3 8.5 12.5 13.5 12.5 25a12.5 12.5 0 1 1-25 0C19.5 16.5 29 11.5 32 3Z"/><path class="w" d="M32 20c1.9 3.6 5.5 5.8 5.5 9.8a5.5 5.5 0 1 1-11 0c0-4 3.6-6.2 5.5-9.8Z"/><path class="o" d="M10 47h44c-1.5 7-8 12-16 13.5V64h-12v-3.5C18 59 11.5 54 10 47Z"/><path class="s" d="M54 47c5-1 8-4.5 8.5-9"/>'
 };
 function artSvg(key,cls){
   return '<svg class="art '+(cls||"")+'" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(ART[key]||ART.star)+'</svg>';
@@ -4004,7 +4026,9 @@ var AVATARS = [
 ];
 /* símbolos do perfil: arte desenhada (oliveira, pomba, chama...) */
 var AVATAR_ART={oliveira:"olive",chama:"flame",livro:"book",estrela:"star",escudo:"shield",
-  coroa:"crown",pomba:"dove",sol:"sun",montanha:"mountain",ancora:"anchor"};
+  coroa:"crown",pomba:"dove",sol:"sun",montanha:"mountain",ancora:"anchor",
+  /* avatarzinhos exclusivos da Temporada 1 (ganhos estudando, equipáveis no perfil) */
+  "t1-avatar-estrela":"estrela-belem","t1-avatar-lamparina":"t1-lamparina"};
 function avatarIcon(id){ return artSvg(AVATAR_ART[id]||"olive"); }
 
 /* --- estatísticas da jornada (mesmas regras do aplicativo completo) --- */
@@ -11017,8 +11041,11 @@ bvRenderAllNew();
 "use strict";
 /* =====================================================================
    TEMPORADA 1 · "Luz que Nasce" — a primeira temporada do Bíblia Viva.
-   Trilha de 10 níveis com prêmios 100% grátis: cards exclusivos,
-   insígnias exclusivas, molduras de perfil, temas visuais e títulos.
+   Dois meses (21/12/2026 a 21/02/2027), missões ao longo das
+   semanas e trilha de 10 níveis com prêmios 100% grátis e variados:
+   cards exclusivos, insígnias, molduras, temas visuais, títulos
+   (Oliveira, Filho da Luz), bônus de XP e avatarzinhos-símbolo
+   equipáveis no perfil — cada prêmio explicado, com referência.
    Sem dinheiro, sem compra, sem sorteio: pontos só de estudo de
    verdade dentro do período (selo no Ler com estudo, missões do dia,
    Defesa, datas, diário, oração, cards, quiz...). Abrir capítulo ou
@@ -11028,12 +11055,12 @@ bvRenderAllNew();
    ===================================================================== */
 var SEASONS=[{
   id:"t1-luz-que-nasce", num:1, name:"Luz que Nasce",
-  start:"2026-12-21", end:"2027-01-31",
-  startLabel:"21 de dezembro de 2026", endLabel:"31 de janeiro de 2027",
+  start:"2026-12-21", end:"2027-02-21",
+  startLabel:"21 de dezembro de 2026", endLabel:"21 de fevereiro de 2027",
   verse:{book:"john",chapter:1,verse:5,ref:"João 1:5",
     phrase:"A luz brilha nas trevas, e as trevas não a venceram."},
-  intro:"A temporada de estreia do Bíblia Viva atravessa o Natal e o começo do ano: a luz que nasce em Belém e o novo começo de quem anda com Deus. Estude de verdade, suba de nível e resgate prêmios exclusivos — tudo grátis, sem sorteio e sem compra.",
-  aviso:"Aviso limpo: a temporada é uma criação do aplicativo para organizar seu estudo — não é uma festa da Bíblia. E o Natal em 25 de dezembro é data tradicional posterior: a Bíblia não diz o dia do nascimento de Jesus (veja em Datas e festas).",
+  intro:"Esta é a primeira temporada do Bíblia Viva: um período de dois meses (21 de dezembro de 2026 a 21 de fevereiro de 2027) para estudar com constância, atravessando o Natal e o começo do ano. Você faz as missões ao longo das semanas, ganha pontos só com estudo de verdade, sobe na trilha de 10 níveis e resgata prêmios grátis e variados: cards exclusivos, insígnias, molduras, temas visuais, títulos como Oliveira, bônus de XP e avatarzinhos-símbolo para colocar no perfil. Nada é vendido e nada é sorteio.",
+  aviso:"Aviso limpo: a temporada é uma criação do aplicativo para organizar seu estudo — não é uma festa da Bíblia, e os prêmios (títulos, avatares, XP) são símbolos do aplicativo inspirados em textos bíblicos, não cargos nem promessas da Bíblia. E o Natal em 25 de dezembro é data tradicional posterior: a Bíblia não diz o dia do nascimento de Jesus (veja em Datas e festas).",
   weights:{selos:30,missoesDias:20,datas:25,defesa:20,cards:40,diario:10,oracao:10,
     originalDias:10,quiz:10,desafio:10,esbocos:15,sistematica:20,interp:15},
   pointsGuide:[
@@ -11052,32 +11079,52 @@ var SEASONS=[{
     ["Desafio do capítulo vencido",10]
   ],
   missions:[
-    {id:"selos",title:"Selos de estudo",metric:"selos",target:15,bonus:60,goto:"ler",cta:"Estudar um capítulo",
-     desc:"Concluir 15 capítulos no Ler com estudo, até o selo de cada um. Abrir ou só ler não conta."},
-    {id:"missoes",title:"Constância de verdade",metric:"missoesDias",target:21,bonus:60,goto:"hoje",cta:"Ver missões de hoje",
-     desc:"Completar as 3 missões do dia em 21 dias da temporada."},
-    {id:"cards",title:"Colecionador da temporada",metric:"cards",target:3,bonus:60,goto:"jornada",cta:"Ver meu álbum",
-     desc:"Conquistar 3 cards de personagens pelo percurso completo (capítulos-chave com selo + prova)."},
+    {id:"selos",title:"Selos de estudo",metric:"selos",target:6,bonus:40,goto:"ler",cta:"Estudar um capítulo",
+     period:"Ritmo sugerido: semanas 1–2 · 21/12 a 03/01",
+     desc:"Concluir 6 capítulos no Ler com estudo, até o selo de cada um. Abrir ou só ler não conta — é estudo até o fim."},
+    {id:"diario-oracao",title:"Coração diante de Deus",metric:"diarioOracao",target:12,bonus:40,goto:"diario",cta:"Abrir o Diário",
+     period:"Ritmo sugerido: semanas 1–2 · 21/12 a 03/01",
+     desc:"12 dias somando Diário com Deus e oração do dia feitos, no clima do Natal e do ano novo."},
+    {id:"missoes",title:"Constância de verdade",metric:"missoesDias",target:12,bonus:50,goto:"hoje",cta:"Ver missões de hoje",
+     period:"Ritmo sugerido: semanas 3–4 · 04/01 a 17/01",
+     desc:"Completar as 3 missões do dia em 12 dias. Constância vale mais que pressa: um dia de cada vez."},
+    {id:"original",title:"No original",metric:"originalDias",target:12,bonus:40,goto:"ler",cta:"Ler e tocar num versículo",
+     period:"Ritmo sugerido: semanas 3–4 · 04/01 a 17/01",
+     desc:"Estudar versículo no hebraico, aramaico ou grego em 12 dias da temporada."},
     {id:"defesa",title:"Defesa da fé",metric:"defesa",target:5,bonus:50,goto:"defesa",cta:"Abrir a Defesa",
-     desc:"Estudar 5 temas da Defesa até o fim, com as provas no original."},
-    {id:"diario-oracao",title:"Coração diante de Deus",metric:"diarioOracao",target:20,bonus:50,goto:"diario",cta:"Abrir o Diário",
-     desc:"20 dias somando Diário com Deus e oração do dia feitos."},
-    {id:"original",title:"No original",metric:"originalDias",target:15,bonus:50,goto:"ler",cta:"Ler e tocar num versículo",
-     desc:"Estudar versículo no hebraico, aramaico ou grego em 15 dias da temporada."},
+     period:"Ritmo sugerido: semanas 5–6 · 18/01 a 31/01",
+     desc:"Estudar 5 temas da Defesa até o fim, com as provas no original: a Bíblia não se contradiz."},
     {id:"quiz",title:"Prova de quem estudou",metric:"quizDesafio",target:10,bonus:40,goto:"ler",cta:"Estudar e responder",
-     desc:"10 quizzes de capítulo ou desafios vencidos, somados."},
-    {id:"datas",title:"Época e próxima data",metric:"datas",target:3,bonus:40,goto:"datas",cta:"Abrir Datas e festas",
-     desc:"Concluir o estudo de 3 datas/festas da época (Natal, Ano Novo e a próxima que vier)."},
+     period:"Ritmo sugerido: semanas 5–6 · 18/01 a 31/01",
+     desc:"10 quizzes de capítulo ou desafios vencidos, somados. Prova só depois de estudar."},
+    {id:"cards",title:"Colecionador da temporada",metric:"cards",target:3,bonus:60,goto:"jornada",cta:"Ver meu álbum",
+     period:"Ritmo sugerido: semanas 7–8 · 01/02 a 14/02",
+     desc:"Conquistar 3 cards de personagens pelo percurso completo (capítulos-chave com selo + prova)."},
     {id:"ensinar",title:"Aprender para ensinar",metric:"ensinar",target:6,bonus:40,goto:"esbocos",cta:"Ver esboços",
-     desc:"6 somando esboços estudados, temas de teologia sistemática e suas interpretações registradas."}
+     period:"Ritmo sugerido: semanas 7–8 · 01/02 a 14/02",
+     desc:"6 somando esboços estudados, temas de teologia sistemática e suas interpretações registradas."},
+    {id:"datas",title:"Época e próxima data",metric:"datas",target:3,bonus:40,goto:"datas",cta:"Abrir Datas e festas",
+     period:"Reta final · 15/02 a 21/02",
+     desc:"Concluir o estudo de 3 datas/festas (Natal, Ano Novo e a próxima que vier), separando fato de tradição."}
   ],
   levels:[
-    {n:1,pts:60,prizes:[{kind:"insignia",id:"t1-primeira-luz",name:"Primeira Luz",rarity:"raro",icon:"sun",
-      desc:"Insígnia exclusiva da Temporada 1: os primeiros passos firmes na luz que nasce."}]},
-    {n:2,pts:150,prizes:[{kind:"moldura",id:"t1-manha-belem",name:"Moldura Manhã de Belém",rarity:"raro",
-      desc:"Moldura dourada e verde para o seu perfil, como a manhã depois da noite do nascimento."}]},
-    {n:3,pts:280,prizes:[{kind:"card",id:"t1-card-pastores",name:"Os Pastores",rarity:"epico",
-      desc:"Card exclusivo da Temporada 1: os primeiros a ouvir a boa notícia, no campo, de noite.",
+    {n:1,pts:80,prizes:[{kind:"insignia",id:"t1-primeira-luz",name:"Primeira Luz",rarity:"raro",icon:"sun",
+      desc:"Insígnia exclusiva da Temporada 1, guardada na sua coleção no Perfil: os primeiros passos firmes na luz que nasce.",
+      meaning:"Referência: “A luz brilha nas trevas, e as trevas não a venceram” (João 1:5) e o povo que andava em trevas e viu grande luz (Isaías 9:2). É o começo da trilha: a luz chegou, e você começou a andar nela estudando.",
+      refs:[["john",1,5,"João 1:5"],["isaiah",9,2,"Isaías 9:2"]]}]},
+    {n:2,pts:200,prizes:[
+      {kind:"avatar",id:"t1-avatar-estrela",name:"Avatar Estrela de Belém",rarity:"raro",icon:"estrela-belem",
+       desc:"Avatarzinho-símbolo exclusivo para o seu perfil: a estrela desenhada do aplicativo vira a sua foto de perfil aqui e no código que seus amigos veem. Resgatou, é só tocar em Equipar; dá para trocar quando quiser no Perfil.",
+       meaning:"Referência: a estrela que os magos viram e que os guiou até o lugar onde estava o menino — e eles se alegraram muito (Mateus 2:9-10). O desenho é símbolo do aplicativo, não uma foto da estrela.",
+       refs:[["matthew",2,9,"Mateus 2:9-10"],["matthew",2,2,"Mateus 2:2"]]},
+      {kind:"moldura",id:"t1-manha-belem",name:"Moldura Manhã de Belém",rarity:"raro",icon:"sun",
+       desc:"Moldura dourada e verde em volta do seu avatar no perfil, como a manhã depois da noite do nascimento. Equipe quando quiser.",
+       meaning:"Referência: os pastores voltaram glorificando a Deus depois de verem o menino (Lucas 2:20) e “o choro pode durar uma noite, mas a alegria vem pela manhã” (Salmos 30:5).",
+       refs:[["luke",2,20,"Lucas 2:20"],["psalms",30,5,"Salmos 30:5"]]}]},
+    {n:3,pts:380,prizes:[{kind:"card",id:"t1-card-pastores",name:"Os Pastores",rarity:"epico",
+      desc:"Card exclusivo da Temporada 1 para o seu álbum: os primeiros a ouvir a boa notícia, no campo, de noite. Toque no card para virar e ler a história completa, com fato × tradição.",
+      meaning:"Referência: Lucas 2:8-20 — o anjo anuncia o Salvador a pastores que guardavam o rebanho de noite; eles vão a Belém, veem o menino, contam a todos e voltam louvando.",
+      refs:[["luke",2,8,"Lucas 2:8-14"],["luke",2,15,"Lucas 2:15-20"]],
       card:{id:"t1-card-pastores",name:"Os Pastores",title:"Os primeiros a ouvir a boa notícia",rarity:"epico",
         era:"Lucas 2:8-20",motif:"lampada",pal:["#1d2a52","#5a6fa8"],
         who:"Pastores que guardavam o rebanho de noite, perto de Belém, recebem o anúncio do anjo: nasceu o Salvador, Cristo, o Senhor. Eles vão depressa, encontram Maria, José e o bebê na manjedoura, contam o que ouviram e voltam glorificando a Deus.",
@@ -11085,14 +11132,29 @@ var SEASONS=[{
         lesson:"Deus anuncia a maior notícia primeiro a gente simples, trabalhando de noite. Quem ouve de verdade vai ver, conta aos outros e volta louvando.",
         refs:[["luke",2,8,"Lucas 2:8-14"],["luke",2,15,"Lucas 2:15-20"],["micah",5,2,"Miqueias 5:2"]],
         fact:"Fato do texto: Lucas registra o anúncio aos pastores, a ida a Belém e o louvor deles. | O texto não dá os nomes dos pastores nem quantos eram — nomes e números que aparecem depois são tradição, não Bíblia. | A arte deste card é simbólica, não retrato real."}}]},
-    {n:4,pts:440,prizes:[{kind:"titulo",id:"t1-vigia-da-aurora",name:"Vigia da Aurora",rarity:"raro",
-      desc:"Título exclusivo da Temporada 1 para o seu perfil: quem vigia esperando a luz."}]},
-    {n:5,pts:640,prizes:[{kind:"tema",id:"t1-noite-belem",name:"Tema Noite de Belém",rarity:"epico",
-      desc:"Tema visual noturno do aplicativo inteiro: azul profundo e dourado, como a noite do nascimento. Equipe quando quiser; vale por cima do claro/escuro."}]},
-    {n:6,pts:880,prizes:[{kind:"insignia",id:"t1-estrela-que-guia",name:"Estrela que Guia",rarity:"epico",icon:"star",
-      desc:"Insígnia exclusiva da Temporada 1: metade da trilha, seguindo a luz com constância."}]},
-    {n:7,pts:1170,prizes:[{kind:"card",id:"t1-card-simeao-ana",name:"Simeão e Ana",rarity:"epico",
-      desc:"Card exclusivo da Temporada 1: dois idosos fiéis que reconheceram o Salvador ainda bebê, no templo.",
+    {n:4,pts:600,prizes:[{kind:"titulo",id:"t1-oliveira",name:"Oliveira",rarity:"epico",icon:"title-oliveira",
+      desc:"Título exclusivo da Temporada 1 para o seu perfil: aparece junto do seu nome, no topo e para os amigos no código de progresso. Equipe quando quiser.",
+      meaning:"Referência: “Eu, porém, sou como a oliveira verde na casa de Deus; confio na misericórdia de Deus para sempre” (Salmos 52:8). A oliveira também é a árvore em que os crentes das nações foram enxertados (Romanos 11:17-18) e a folha que a pomba trouxe a Noé, sinal de vida nova (Gênesis 8:11). Título de quem permanece verde e firme na casa de Deus.",
+      aviso:"Aviso limpo: “Oliveira” aqui é título-símbolo do aplicativo, inspirado nesses textos — não é cargo da Bíblia. É diferente do título máximo “Oliveira Frutífera” da jornada geral, que continua existindo.",
+      refs:[["psalms",52,8,"Salmos 52:8"],["romans",11,17,"Romanos 11:17-18"],["genesis",8,11,"Gênesis 8:11"]]}]},
+    {n:5,pts:850,prizes:[{kind:"tema",id:"t1-noite-belem",name:"Tema Noite de Belém",rarity:"epico",icon:"star",
+      desc:"Tema visual noturno do aplicativo inteiro: azul profundo e dourado, como a noite do nascimento. Equipe quando quiser; vale por cima do claro/escuro e dá para tirar a qualquer hora.",
+      meaning:"Referência: “naquela região havia pastores que viviam nos campos e guardavam o rebanho durante as vigílias da noite” (Lucas 2:8) — foi de noite que a boa notícia chegou, e a luz brilhou nas trevas (João 1:5).",
+      refs:[["luke",2,8,"Lucas 2:8"],["john",1,5,"João 1:5"]]}]},
+    {n:6,pts:1150,prizes:[
+      {kind:"insignia",id:"t1-estrela-que-guia",name:"Estrela que Guia",rarity:"epico",icon:"star",
+       desc:"Insígnia exclusiva da Temporada 1: metade da trilha vencida, seguindo a luz com constância semana após semana.",
+       meaning:"Referência: a estrela ia adiante dos magos até parar sobre o lugar onde estava o menino (Mateus 2:9). Como a Palavra é “lâmpada para os meus pés e luz para o meu caminho” (Salmos 119:105), quem estuda com constância é guiado passo a passo.",
+       refs:[["matthew",2,9,"Mateus 2:9"],["psalms",119,105,"Salmos 119:105"]]},
+      {kind:"xp",id:"t1-xp-200",name:"Bônus de +200 XP",rarity:"epico",icon:"sparkles",amount:200,
+       desc:"Bônus de XP do aplicativo: ao resgatar este nível, +200 XP entram uma única vez no seu XP geral e ajudam a subir de nível na jornada. Não é ponto da temporada — é XP de verdade, para sempre.",
+       meaning:"Inspiração (não é promessa bíblica): “Deus não é injusto para se esquecer do trabalho de vocês e do amor que mostraram” (Hebreus 6:10). O XP é só a forma do aplicativo de registrar e celebrar a sua constância.",
+       aviso:"Aviso limpo: XP é mecânica do aplicativo para organizar o progresso — a Bíblia não promete XP. O que a Bíblia valoriza é a fidelidade; o número é só um registro.",
+       refs:[["hebrews",6,10,"Hebreus 6:10"]]}]},
+    {n:7,pts:1500,prizes:[{kind:"card",id:"t1-card-simeao-ana",name:"Simeão e Ana",rarity:"epico",
+      desc:"Card exclusivo da Temporada 1: dois idosos fiéis que reconheceram o Salvador ainda bebê, no templo. Toque no card para virar e ler a história completa, com fato × tradição.",
+      meaning:"Referência: Lucas 2:25-38 — Simeão esperava a consolação de Israel e Ana servia a Deus com jejuns e orações; os dois reconhecem o menino e testemunham. Esperar em Deus não é tempo perdido.",
+      refs:[["luke",2,25,"Lucas 2:25-32"],["luke",2,36,"Lucas 2:36-38"]],
       card:{id:"t1-card-simeao-ana",name:"Simeão e Ana",title:"Esperaram a vida inteira — e reconheceram",rarity:"epico",
         era:"Lucas 2:25-38",motif:"templo",pal:["#6b4a7a","#c9a86a"],
         who:"Simeão, justo e temente a Deus, esperava a consolação de Israel e tinha a promessa de não morrer antes de ver o Cristo. Guiado pelo Espírito ao templo, toma o bebê Jesus nos braços e louva. Ana, profetisa idosa que servia a Deus com jejuns e orações, também chega, dá graças e fala do menino a todos os que esperavam a redenção.",
@@ -11100,16 +11162,31 @@ var SEASONS=[{
         lesson:"Esperar em Deus por anos não é tempo perdido: quem permanece fiel reconhece a resposta quando ela chega — mesmo vindo de um jeito pequeno, como um bebê.",
         refs:[["luke",2,25,"Lucas 2:25-32"],["luke",2,36,"Lucas 2:36-38"],["isaiah",40,31,"Isaías 40:31"]],
         fact:"Fato do texto: Lucas registra Simeão e Ana no templo, o louvor de Simeão e o testemunho de Ana. | Debate de leitura: os “84 anos” de Ana (Lucas 2:37) são lidos por uns como a idade dela e por outros como o tempo de viuvez — o aplicativo não crava um dos dois. | A arte deste card é simbólica, não retrato real."}}]},
-    {n:8,pts:1520,prizes:[{kind:"moldura",id:"t1-ouro-incenso-mirra",name:"Moldura Ouro, Incenso e Mirra",rarity:"lendario",
-      desc:"Moldura dourada com brilho vivo para o seu perfil, em homenagem aos presentes dos magos."}]},
-    {n:9,pts:1900,prizes:[
-      {kind:"tema",id:"t1-amanhecer",name:"Tema Amanhecer do Ano Novo",rarity:"lendario",
-       desc:"Tema visual claro e quente do aplicativo inteiro: o amanhecer de um ano novo com Deus. Equipe quando quiser; vale por cima do claro/escuro."},
-      {kind:"titulo",id:"t1-filho-da-luz",name:"Filho da Luz",rarity:"lendario",
-       desc:"Título exclusivo da Temporada 1: “vocês são filhos da luz” (1 Tessalonicenses 5:5)."}]},
-    {n:10,pts:2300,prizes:[
+    {n:8,pts:1900,prizes:[
+      {kind:"moldura",id:"t1-ouro-incenso-mirra",name:"Moldura Ouro, Incenso e Mirra",rarity:"lendario",icon:"crown",
+       desc:"Moldura dourada com brilho vivo em volta do seu avatar no perfil, em homenagem aos presentes dos magos. Equipe quando quiser.",
+       meaning:"Referência: “abriram os seus tesouros e lhe ofereceram presentes: ouro, incenso e mirra” (Mateus 2:11).",
+       aviso:"Aviso limpo: Mateus fala dos três presentes, mas não diz quantos magos eram nem os nomes deles — o número três e os nomes Gaspar, Melchior e Baltazar são tradição posterior.",
+       refs:[["matthew",2,11,"Mateus 2:11"]]},
+      {kind:"avatar",id:"t1-avatar-lamparina",name:"Avatar Lamparina Acesa",rarity:"lendario",icon:"t1-lamparina",
+       desc:"Avatarzinho-símbolo exclusivo para o seu perfil: a lamparina acesa desenhada do aplicativo vira a sua foto de perfil aqui e no código que seus amigos veem. Resgatou, é só tocar em Equipar.",
+       meaning:"Referência: “A tua palavra é lâmpada para os meus pés e luz para o meu caminho” (Salmos 119:105) e “assim brilhe a luz de vocês diante dos homens” (Mateus 5:16). Avatar de quem carrega a luz da Palavra estudando.",
+       refs:[["psalms",119,105,"Salmos 119:105"],["matthew",5,16,"Mateus 5:15-16"]]}]},
+    {n:9,pts:2350,prizes:[
+      {kind:"tema",id:"t1-amanhecer",name:"Tema Amanhecer do Ano Novo",rarity:"lendario",icon:"sun",
+       desc:"Tema visual claro e quente do aplicativo inteiro: o amanhecer de um ano novo com Deus. Equipe quando quiser; vale por cima do claro/escuro.",
+       meaning:"Referência: “as misericórdias do Senhor são a causa de não sermos consumidos… renovam-se cada manhã” (Lamentações 3:22-23). Cada manhã da temporada é um recomeço.",
+       refs:[["lamentations",3,22,"Lamentações 3:22-23"],["psalms",30,5,"Salmos 30:5"]]},
+      {kind:"titulo",id:"t1-filho-da-luz",name:"Filho da Luz",rarity:"lendario",icon:"sun",
+       desc:"Título exclusivo da Temporada 1 para o seu perfil: aparece junto do seu nome, no topo e para os amigos no código de progresso. Equipe quando quiser.",
+       meaning:"Referência: “vocês todos são filhos da luz e filhos do dia” (1 Tessalonicenses 5:5) e “antes vocês eram trevas, mas agora são luz no Senhor; andem como filhos da luz” (Efésios 5:8).",
+       aviso:"Aviso limpo: o título do aplicativo é símbolo inspirado nesses textos; ser filho da luz, na Bíblia, é a identidade de quem crê em Cristo — não um prêmio que se ganha por pontos.",
+       refs:[["1-thessalonians",5,5,"1 Tessalonicenses 5:5"],["ephesians",5,8,"Efésios 5:8"]]}]},
+    {n:10,pts:2850,prizes:[
       {kind:"card",id:"t1-card-magos",name:"Os Magos e a Estrela",rarity:"unico",
-       desc:"Card único e final da Temporada 1: os magos do oriente que seguiram a estrela até adorar o Rei.",
+       desc:"Card único e final da Temporada 1: os magos do oriente que seguiram a estrela até adorar o Rei. Toque no card para virar e ler a história completa, com fato × tradição.",
+       meaning:"Referência: Mateus 2:1-12 — guiados pela Escritura e pela estrela, os magos encontram o menino, prostram-se, adoram e oferecem o melhor que têm.",
+       refs:[["matthew",2,1,"Mateus 2:1-2"],["matthew",2,9,"Mateus 2:9-12"]],
        card:{id:"t1-card-magos",name:"Os Magos e a Estrela",title:"Seguiram a estrela até adorar o Rei",rarity:"unico",
         era:"Mateus 2:1-12",motif:"estrelas",pal:["#141f42","#8a5a8a"],
         who:"Magos vindos do oriente chegam a Jerusalém perguntando pelo rei dos judeus que nasceu, pois viram a estrela dele. Guiados pela Escritura (Miqueias 5:2) e pela estrela, encontram o menino com Maria, prostram-se, adoram e oferecem ouro, incenso e mirra. Avisados em sonho, voltam por outro caminho, sem passar por Herodes.",
@@ -11118,11 +11195,13 @@ var SEASONS=[{
         refs:[["matthew",2,1,"Mateus 2:1-2"],["matthew",2,9,"Mateus 2:9-12"],["micah",5,2,"Miqueias 5:2"]],
         fact:"Fato do texto: Mateus fala de magos do oriente, da estrela e dos três presentes — ouro, incenso e mirra. | Tradição posterior: o número de três magos (inferido dos três presentes), os nomes Gaspar, Melchior e Baltazar e chamá-los de “reis” não estão no texto; vieram séculos depois. | A arte deste card é simbólica, não retrato real."}},
       {kind:"insignia",id:"t1-luz-que-nasce",name:"Luz que Nasce — Temporada 1",rarity:"unico",icon:"crown",
-       desc:"Insígnia única de quem completou a primeira temporada inteira, estudando de verdade até o fim."}]}
+       desc:"Insígnia única de quem completou a primeira temporada inteira, estudando de verdade ao longo dos dois meses, até o fim.",
+       meaning:"Referência: a luz que brilha nas trevas e não é vencida (João 1:5) e Jesus, “a resplandecente estrela da manhã” (Apocalipse 22:16). Você seguiu essa luz a temporada toda.",
+       refs:[["john",1,5,"João 1:5"],["revelation",22,16,"Apocalipse 22:16"]]}]}
   ]
 }];
 var T1_KIND={insignia:"Insígnia exclusiva",card:"Card exclusivo",moldura:"Moldura de perfil",
-  tema:"Tema visual do app",titulo:"Título de perfil"};
+  tema:"Tema visual do app",titulo:"Título de perfil",avatar:"Avatar de perfil",xp:"Bônus de XP"};
 function currentSeason(){
   var today=todayKey();
   for(var i=0;i<SEASONS.length;i++)
@@ -11161,7 +11240,8 @@ function seasonCountdownText(season){
 function t1Ensure(){
   if(!P.seasons||typeof P.seasons!=="object") P.seasons={};
   if(!P.seasonEquip||typeof P.seasonEquip!=="object")
-    P.seasonEquip={frame:"",theme:"",title:""};
+    P.seasonEquip={frame:"",theme:"",title:"",avatar:""};
+  if(typeof P.seasonEquip.avatar!=="string") P.seasonEquip.avatar="";
   var season=currentSeason();
   if(!P.seasons[season.id]||typeof P.seasons[season.id]!=="object"){
     P.seasons[season.id]={claimed:{},missions:{},base:null,lastCounts:null};
@@ -11169,6 +11249,28 @@ function t1Ensure(){
   var st=P.seasons[season.id];
   if(!st.claimed||typeof st.claimed!=="object") st.claimed={};
   if(!st.missions||typeof st.missions!=="object") st.missions={};
+  if(!st.xpGranted||typeof st.xpGranted!=="object") st.xpGranted={};
+  /* se um prêmio equipado saiu da trilha numa atualização, volta ao padrão */
+  (function(){
+    var valid={frame:{},theme:{},title:{},avatar:{}};
+    season.levels.forEach(function(l){
+      if(!st.claimed[l.n]) return;
+      l.prizes.forEach(function(p){
+        if(p.kind==="moldura") valid.frame[p.id]=1;
+        if(p.kind==="tema") valid.theme[p.id]=1;
+        if(p.kind==="titulo") valid.title[p.id]=1;
+        if(p.kind==="avatar") valid.avatar[p.id]=1;
+      });
+    });
+    if(P.seasonEquip.frame&&!valid.frame[P.seasonEquip.frame]) P.seasonEquip.frame="";
+    if(P.seasonEquip.theme&&!valid.theme[P.seasonEquip.theme]) P.seasonEquip.theme="";
+    if(P.seasonEquip.title&&!valid.title[P.seasonEquip.title]) P.seasonEquip.title="";
+    if(P.seasonEquip.avatar&&!valid.avatar[P.seasonEquip.avatar]) P.seasonEquip.avatar="";
+    if(P.profile&&typeof P.profile.avatar==="string"&&
+       P.profile.avatar.indexOf("t1-")===0&&!valid.avatar[P.profile.avatar]){
+      P.profile.avatar="oliveira"; P.seasonEquip.avatar="";
+    }
+  })();
   if(!st.base){
     /* temas da Defesa não guardam data: a base é o que já existia quando
        a temporada chegou ao aparelho — só conta o que vier depois dela */
@@ -11253,6 +11355,23 @@ function t1PrizeClaimed(season,prizeId){
   });
   return found;
 }
+/* bônus de XP: entra uma única vez no XP geral ao resgatar o nível */
+function t1GrantPendingXP(season,st,announce){
+  var total=0;
+  season.levels.forEach(function(l){
+    if(!st.claimed[l.n]||st.xpGranted[l.n]) return;
+    l.prizes.forEach(function(p){
+      if(p.kind==="xp"&&p.amount>0){ st.xpGranted[l.n]=p.amount; total+=p.amount; }
+    });
+  });
+  if(total>0){
+    S.xp+=total; saveState();
+    if(typeof renderProgress==="function") renderProgress();
+    if(announce&&typeof toast==="function")
+      toast("Bônus da Temporada "+season.num+": +"+total+" XP no seu XP geral");
+  }
+  return total;
+}
 var t1InitialSyncDone=false;
 function t1Sync(announce){
   var season=currentSeason(), st=t1Ensure();
@@ -11268,6 +11387,7 @@ function t1Sync(announce){
     }
   }
   if(changed) saveState();
+  t1GrantPendingXP(season,st,announce&&t1InitialSyncDone);
   if(announce&&t1InitialSyncDone&&freshMissions.length){
     freshMissions.forEach(function(m){
       toast("Missão da Temporada "+season.num+" completa: "+m.title+" · +"+m.bonus+" pontos da temporada");
@@ -11303,10 +11423,25 @@ function t1Equip(kind,prizeId){
   if(kind==="moldura") P.seasonEquip.frame=prizeId;
   else if(kind==="tema") P.seasonEquip.theme=prizeId;
   else if(kind==="titulo") P.seasonEquip.title=prizeId;
+  else if(kind==="avatar"){
+    P.seasonEquip.avatar=prizeId;
+    /* o avatar da temporada vira o símbolo do perfil (e vai no código dos amigos);
+       tirar volta para a Oliveira, o símbolo padrão */
+    if(P.profile) P.profile.avatar=prizeId||"oliveira";
+  }
   saveState(); t1ApplyEquip();
   if(typeof renderProgress==="function") renderProgress();
+  if(typeof renderProfileStrip==="function") renderProfileStrip();
+  if(typeof renderProfileEditor==="function"){
+    var typedName=$("profileName")?$("profileName").value:"";
+    renderProfileEditor();
+    if(typedName&&$("profileName")) $("profileName").value=typedName;
+  }
+  if(typeof scheduleFriendPublish==="function") scheduleFriendPublish(true);
   t1RenderAll();
-  toast(prizeId?"Equipado! Já vale no seu perfil e no aplicativo inteiro":"Removido — voltou ao padrão");
+  toast(prizeId?(kind==="avatar"?"Avatar equipado! Já é a sua foto de perfil, aqui e para os amigos"
+    :"Equipado! Já vale no seu perfil e no aplicativo inteiro")
+    :"Removido — voltou ao padrão");
 }
 function t1Claim(levelN){
   var season=currentSeason(), st=t1Ensure();
@@ -11315,6 +11450,7 @@ function t1Claim(levelN){
   if(!level||st.claimed[levelN]||info.pts<level.pts) return;
   st.claimed[levelN]=todayKey();
   saveState();
+  t1GrantPendingXP(season,st,false);
   t1RenderAll();
   t1ShowClaim(season,level);
 }
@@ -11328,32 +11464,54 @@ function t1PrizeThumb(season,prize,claimed){
       '" data-t1-card="'+esc(prize.id)+'" aria-label="Ver o card '+esc(prize.name)+'">'+
       bvCardArt(prize.card,!claimed)+'</button>';
   }
+  if(prize.kind==="avatar"){
+    return '<span class="t1-avatar-preview'+(claimed?"":" locked")+'" aria-hidden="true">'+
+      artSvg(prize.icon||"star")+'</span>';
+  }
+  if(prize.kind==="xp"){
+    return '<span class="t1-xp-badge'+(claimed?"":" locked")+'" aria-hidden="true">+'+
+      (prize.amount||0)+'<br>XP</span>';
+  }
   if(prize.kind==="insignia"&&typeof medalHTML==="function"){
     return '<span class="t1-medal">'+medalHTML(prize.icon||"star",prize.rarity,claimed,claimed?100:0,"mini")+'</span>';
   }
-  var icon=prize.kind==="moldura"?"crown":prize.kind==="tema"?"sun":prize.kind==="titulo"?"scroll":"star";
+  var icon=prize.icon||(prize.kind==="moldura"?"crown":prize.kind==="tema"?"sun":prize.kind==="titulo"?"scroll":"star");
   return '<span class="t1-medal">'+(typeof medalHTML==="function"
     ?medalHTML(icon,prize.rarity,claimed,claimed?100:0,"mini")
     :artSvg(icon))+'</span>';
 }
+function t1PrizeExplain(prize){
+  var html="";
+  if(prize.meaning)
+    html+='<p class="t1-meaning"><b>O que significa:</b> '+esc(prize.meaning)+'</p>';
+  if(prize.refs&&prize.refs.length)
+    html+='<div class="t1-refs">'+prize.refs.map(function(r){
+      return '<button type="button" class="chip" data-t1-ref="'+esc(r[0])+':'+r[1]+':'+r[2]+'">'+
+        esc(r[3])+'</button>';
+    }).join("")+'</div>';
+  if(prize.aviso) html+='<p class="t1-aviso">'+esc(prize.aviso)+'</p>';
+  return html;
+}
 function t1PrizeLine(prize){
   return '<span class="t1-kind">'+esc(T1_KIND[prize.kind]||"Prêmio")+' · '+
     esc((typeof RARITY!=="undefined"&&RARITY[prize.rarity])||prize.rarity)+'</span>'+
-    '<h3>'+esc(prize.name)+'</h3><p class="note">'+esc(prize.desc)+'</p>';
+    '<h3>'+esc(prize.name)+'</h3><p class="note">'+esc(prize.desc)+'</p>'+t1PrizeExplain(prize);
 }
 function t1EquipButton(season,prize){
-  if(["moldura","tema","titulo"].indexOf(prize.kind)<0) return "";
+  if(["moldura","tema","titulo","avatar"].indexOf(prize.kind)<0) return "";
   if(!t1PrizeClaimed(season,prize.id)) return "";
   t1Ensure();
   var eq=P.seasonEquip||{};
   var equipped=(prize.kind==="moldura"&&eq.frame===prize.id)||
     (prize.kind==="tema"&&eq.theme===prize.id)||
-    (prize.kind==="titulo"&&eq.title===prize.id);
+    (prize.kind==="titulo"&&eq.title===prize.id)||
+    (prize.kind==="avatar"&&P.profile&&P.profile.avatar===prize.id);
   return '<div class="row-actions" style="margin-top:9px">'+
     (equipped
       ?'<span class="t1-state ok" style="margin:0">Equipado agora</span>'+
        '<button type="button" class="btn small" data-t1-unequip="'+esc(prize.kind)+'">Tirar</button>'
-      :'<button type="button" class="btn small primary" data-t1-equip="'+esc(prize.kind)+':'+esc(prize.id)+'">Equipar</button>')+
+      :'<button type="button" class="btn small primary" data-t1-equip="'+esc(prize.kind)+':'+esc(prize.id)+'">'+
+       (prize.kind==="avatar"?"Equipar no perfil":"Equipar")+'</button>')+
     '</div>';
 }
 /* ---------- banner no Hoje ---------- */
@@ -11375,6 +11533,7 @@ function t1RenderBanner(){
       :next
         ?'<span class="t1-chip">Próximo prêmio: '+esc(next.prizes[0].name)+' · faltam '+(next.pts-pts)+' pontos</span>'
         :'<span class="t1-chip hot">Trilha completa — temporada vencida!</span>')+
+    '<span class="t1-chip">2 meses · até '+esc(season.endLabel)+'</span>'+
     '<span class="t1-chip">Tudo grátis · sem sorteio</span>'+
     '</div>';
   var quick=$("quickSeasonCount");
@@ -11431,7 +11590,7 @@ function t1RenderView(){
   html+='<nav class="card page-map map-compact" aria-label="Temporada, nesta tela" style="margin-top:14px">'+
     '<div class="page-map-head"><h3>Temporada, nesta tela</h3><p>Toque numa parte para ir direto a ela.</p></div><div class="map-list">'+
     [["temp-trilha","1","Trilha de prêmios","10 níveis, prêmio grátis em cada um"],
-     ["temp-missoes","2","Missões da temporada","Estudo de verdade, com bônus de pontos"],
+     ["temp-missoes","2","Missões da temporada","Ao longo das semanas, com bônus de pontos"],
      ["temp-pontos","3","Como ganhar pontos","Quanto vale cada estudo"],
      ["temp-regras","4","Regras justas","Grátis, sem sorteio, sem clique fácil"]]
     .map(function(m){
@@ -11441,8 +11600,8 @@ function t1RenderView(){
     }).join("")+'</div></nav>';
   /* 1 · trilha */
   html+='<h2 class="sec-title" data-anchor="temp-trilha"><span class="sec-num">1</span>Trilha de prêmios</h2>'+
-    '<p class="sec-sub">Um prêmio grátis em cada nível — cards e insígnias exclusivos da temporada, molduras, temas visuais e títulos. '+
-    'Resgatou, é seu para sempre: fica guardado no Perfil, mesmo depois que a temporada acabar.</p>'+
+    '<p class="sec-sub">Prêmios grátis e variados em 10 níveis — não é só título e não é só card: tem card exclusivo, insígnia, moldura, tema visual, título (como <b>Oliveira</b>), bônus de XP e avatarzinho para o perfil. '+
+    'Cada prêmio vem explicado abaixo: o que é, o que significa, a referência bíblica (toque para ler) e aviso limpo onde precisa. Resgatou, é seu para sempre: fica guardado no Perfil, mesmo depois que a temporada acabar.</p>'+
     '<div class="t1-track">';
   season.levels.forEach(function(l){
     var claimed=!!st.claimed[l.n], ready=!claimed&&pts>=l.pts;
@@ -11463,14 +11622,15 @@ function t1RenderView(){
   html+='</div>';
   /* 2 · missões */
   html+='<h2 class="sec-title" data-anchor="temp-missoes"><span class="sec-num">2</span>Missões da temporada</h2>'+
-    '<p class="sec-sub">Missões de estudo de verdade, contando só o que você fizer <b>dentro do período</b> da temporada. '+
-    'Completar uma missão rende o bônus de pontos na hora — sem botão para esquecer.</p><div class="t1-missions">';
+    '<p class="sec-sub">Missões de estudo de verdade ao longo dos <b>dois meses</b>, cada uma com um ritmo sugerido por semanas para você não fazer tudo de uma vez nem deixar para o fim. '+
+    'Conta só o que você fizer <b>dentro do período</b> da temporada; se fizer antes ou depois da semana sugerida, conta do mesmo jeito — o ritmo é ajuda, não trava. Completar uma missão rende o bônus de pontos na hora, sem botão para esquecer.</p><div class="t1-missions">';
   season.missions.forEach(function(m){
     var cur=Math.min(counts[m.metric]||0,m.target), done=!!st.missions[m.id];
     var mpct=Math.round(cur/m.target*100);
     html+='<article class="card t1-mission'+(done?" done":"")+'">'+
       '<span class="t1-kind">Missão · bônus +'+m.bonus+' pontos</span>'+
-      '<h3>'+esc(m.title)+'</h3><p class="note">'+esc(m.desc)+'</p>'+
+      '<h3>'+esc(m.title)+'</h3>'+(m.period?'<span class="t1-period">'+esc(m.period)+'</span>':"")+
+      '<p class="note" style="margin-top:7px">'+esc(m.desc)+'</p>'+
       '<div class="t1-prog" role="progressbar" aria-label="Progresso da missão '+esc(m.title)+
       '" aria-valuenow="'+mpct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+mpct+'%"></i></div>'+
       '<div class="t1-mrow"><span class="t1-state'+(done?" ok":"")+'" style="margin:0">'+
@@ -11494,8 +11654,9 @@ function t1RenderView(){
     '<div class="card pad"><p class="note" style="line-height:1.65">'+
     '<b>Tudo grátis, para todo mundo:</b> não existe passe pago, compra, moeda nem sorteio — a trilha é uma só e o prêmio de cada nível é o mesmo para quem chegar lá estudando.<br>'+
     '<b>Nada por clique fácil:</b> abrir um capítulo ou só ler no Ler normal não dá ponto. Vale selo de estudo, missão completa, Defesa, data estudada, diário, oração, card pelo percurso completo e prova respondida.<br>'+
-    '<b>Difícil, mas justo:</b> os primeiros prêmios vêm em poucos dias de estudo; o nível 10 pede constância de verdade ao longo da temporada.<br>'+
-    '<b>Prêmio resgatado é para sempre:</b> fica no seu Perfil (cards, insígnias, molduras, temas e títulos), mesmo depois que a temporada acabar. Prêmio liberado e não resgatado continua resgatável.<br>'+
+    '<b>Difícil, mas justo:</b> os primeiros prêmios vêm em poucos dias de estudo; o nível 10 pede constância de verdade ao longo dos dois meses, semana após semana.<br>'+
+    '<b>Prêmio resgatado é para sempre:</b> fica no seu Perfil (cards, insígnias, molduras, temas, títulos e avatares; o bônus de XP entra no seu XP geral), mesmo depois que a temporada acabar. Prêmio liberado e não resgatado continua resgatável.<br>'+
+    '<b>Cada temporada dura dois meses:</b> esta vai de '+esc(season.startLabel)+' a '+esc(season.endLabel)+'. A próxima vem com tema, missões e prêmios novos — e os seus prêmios desta ficam.<br>'+
     '<b>E depois?</b> A Temporada 2 vem com tema, trilha e prêmios novos — esta página troca sozinha quando ela começar.</p>'+
     '<div class="row-actions" style="margin-top:12px">'+
     '<button type="button" class="btn" data-goto="jornada" data-t1-goto-collection>Ver meus prêmios no Perfil</button>'+
@@ -11519,7 +11680,7 @@ function t1RenderCollection(){
     '<p class="note" style="margin-top:6px;line-height:1.6">Sua coleção da <b>Temporada '+season.num+
     ' · '+esc(season.name)+'</b> ('+esc(seasonCountdownText(season).toLowerCase())+'). '+
     'Prêmio resgatado fica aqui <b>para sempre</b>, mesmo depois que a temporada acabar — '+
-    'molduras, temas e títulos você equipa quando quiser. Tudo grátis, ganho estudando de verdade.</p></div>'+
+    'molduras, temas, títulos e avatarzinhos você equipa quando quiser, aqui ou no editor do perfil. Tudo grátis, ganho estudando de verdade ao longo dos dois meses.</p></div>'+
     '<div class="bv-collection-count"><b>'+gotPrizes+'/'+totalPrizes+'</b><span>prêmios</span></div></div>'+
     '<div class="row-actions" style="margin:4px 0 14px">'+
     '<button type="button" class="btn primary" data-goto="temporada">Abrir a Temporada '+season.num+'</button></div>'+
@@ -11531,7 +11692,7 @@ function t1RenderCollection(){
         t1PrizeThumb(season,p,claimed)+
         '<div style="flex:1;min-width:0"><span class="t1-kind">Nível '+l.n+' · '+
         esc(T1_KIND[p.kind]||"Prêmio")+' · '+esc((typeof RARITY!=="undefined"&&RARITY[p.rarity])||p.rarity)+'</span>'+
-        '<h3>'+esc(p.name)+'</h3><p class="note">'+esc(p.desc)+'</p>'+
+        '<h3>'+esc(p.name)+'</h3><p class="note">'+esc(p.desc)+'</p>'+t1PrizeExplain(p)+
         (claimed
           ?'<p class="t1-state ok">Resgatado'+(st.claimed[l.n]?" em "+esc(st.claimed[l.n].split("-").reverse().join("/")):"")+'</p>'+
            t1EquipButton(season,p)
@@ -11576,6 +11737,7 @@ function t1ShowClaim(season,level){
       return '<p class="note t1-center" style="margin-top:10px;line-height:1.6"><b style="color:var(--text)">'+
         esc(p.name)+'</b> · '+esc(T1_KIND[p.kind]||"Prêmio")+' '+
         esc(((typeof RARITY!=="undefined"&&RARITY[p.rarity])||p.rarity).toLowerCase())+'<br>'+esc(p.desc)+'</p>'+
+        '<div style="text-align:left">'+t1PrizeExplain(p)+'</div>'+
         '<div style="display:grid;place-items:center">'+t1EquipButton(season,p)+'</div>';
     }).join("")+
     '<p class="note t1-center" style="margin-top:14px">Guardado para sempre em <b>Perfil · Prêmios da temporada</b>.</p>'+
@@ -11661,6 +11823,34 @@ if(typeof completeStudy==="function"){
 }
 var _t1CountChapter=countCurrentChapter;
 countCurrentChapter=function(){ _t1CountChapter(); t1AfterAction(); };
+/* avatarzinhos da temporada também aparecem no editor do perfil */
+if(typeof renderProfileEditor==="function"){
+  var _t1RenderProfileEditor=renderProfileEditor;
+  renderProfileEditor=function(){
+    _t1RenderProfileEditor();
+    var box=$("profileEditor"); if(!box||box.querySelector(".t1-season-avatars")) return;
+    var season=currentSeason(), st=t1Ensure(), html="";
+    season.levels.forEach(function(l){
+      l.prizes.forEach(function(p){
+        if(p.kind!=="avatar") return;
+        var claimed=!!st.claimed[l.n], equipped=P.profile&&P.profile.avatar===p.id;
+        html+='<button type="button" class="chip avatar-chip'+(equipped?" on":"")+'" '+
+          (claimed?'data-t1-equip="avatar:'+esc(p.id)+'"':'data-t1-avatar-locked="'+l.n+'"')+
+          '><span class="avatar-mini">'+avatarIcon(p.id)+'</span>'+esc(p.name.replace("Avatar ",""))+
+          (claimed?(equipped?" · em uso":""):" · nível "+l.n+" da Temporada 1")+'</button>';
+      });
+    });
+    if(!html) return;
+    var div=document.createElement("div");
+    div.className="field t1-season-avatars";
+    div.innerHTML='<label>Avatarzinhos da Temporada 1 · '+esc(season.name)+'</label>'+
+      '<p class="note" style="margin:4px 0 8px">Símbolos exclusivos ganhos estudando na temporada de dois meses. '+
+      'O que você equipar aqui vira sua foto de perfil e aparece para os amigos no código de progresso.</p>'+
+      '<div class="chips">'+html+'</div>';
+    var actions=box.querySelector(".row-actions");
+    if(actions) box.insertBefore(div,actions); else box.appendChild(div);
+  };
+}
 /* título da temporada equipado aparece no topo e no Perfil */
 var _t1RenderProgress=renderProgress;
 renderProgress=function(){
@@ -11687,9 +11877,17 @@ renderProfileStrip=function(){
 var _t1Snapshot=mySnapshot;
 mySnapshot=function(){
   var s=_t1Snapshot(), info=t1Sync(false), season=info.season, st=t1Ensure();
+  var eqTitle=t1EquippedTitle(), avatarName="";
+  season.levels.forEach(function(l){
+    l.prizes.forEach(function(p){
+      if(p.kind==="avatar"&&P.profile&&P.profile.avatar===p.id) avatarName=p.name;
+    });
+  });
+  if(eqTitle) s.t=eqTitle.name;
   s.t1={n:season.num,lvl:t1LevelOf(season,info.pts),pts:info.pts,
     got:season.levels.reduce(function(a,l){return a+(st.claimed[l.n]?l.prizes.length:0);},0),
-    total:season.levels.reduce(function(a,l){return a+l.prizes.length;},0)};
+    total:season.levels.reduce(function(a,l){return a+l.prizes.length;},0),
+    title:eqTitle?eqTitle.name:"",avatar:avatarName};
   return s;
 };
 var _t1NormalizeSnap=normalizeSnap;
@@ -11700,7 +11898,9 @@ normalizeSnap=function(snap){
     lvl:Math.max(0,Math.floor(Number(t.lvl)||0)),
     pts:Math.max(0,Math.floor(Number(t.pts)||0)),
     got:Math.max(0,Math.floor(Number(t.got)||0)),
-    total:Math.max(0,Math.floor(Number(t.total)||0))}:null;
+    total:Math.max(0,Math.floor(Number(t.total)||0)),
+    title:(typeof t.title==="string"?t.title.slice(0,60):""),
+    avatar:(typeof t.avatar==="string"?t.avatar.slice(0,60):"")}:null;
   return s;
 };
 var _t1FriendDetail=friendDetailHTML;
@@ -11710,7 +11910,9 @@ friendDetailHTML=function(s,isMe){
   if(s.t1){
     extra='<h4>Temporada '+s.t1.n+' · Luz que Nasce</h4>'+
       '<p class="note">Nível '+s.t1.lvl+' · '+s.t1.pts+' pontos da temporada · '+
-      s.t1.got+(s.t1.total?" de "+s.t1.total:"")+' prêmios grátis resgatados.</p>';
+      s.t1.got+(s.t1.total?" de "+s.t1.total:"")+' prêmios grátis resgatados.'+
+      (s.t1.title?' Título da temporada em uso: <b>'+esc(s.t1.title)+'</b>.':"")+
+      (s.t1.avatar?' Avatar da temporada em uso: <b>'+esc(s.t1.avatar)+'</b>.':"")+'</p>';
   }
   return extra?html.replace(/<\/div>$/,extra+"</div>"):html;
 };
@@ -11726,7 +11928,7 @@ if(typeof bvSearchItems==="function"){
       sub:"Nível "+t1LevelOf(season,info.pts)+" de "+season.levels.length+" · "+
         info.pts+" pontos · "+seasonCountdownText(season).toLowerCase(),
       hay:"temporada "+season.num+" "+season.name+" premios gratis trilha niveis "+
-        "cards exclusivos insignias moldura tema titulo pastores simeao ana magos estrela"});
+        "cards exclusivos insignias moldura tema titulo oliveira filho da luz xp bonus avatar avatarzinho perfil pastores simeao ana magos estrela lamparina dois meses missoes semanas"});
     return items;
   };
 }
@@ -11759,8 +11961,14 @@ document.addEventListener("click",function(ev){
     t1CloseSheet();
     if(typeof openVerseSheet==="function")
       openVerseSheet(rp[0],parseInt(rp[1],10),parseInt(rp[2],10),
-        {why:"Referência do card exclusivo da Temporada 1. Confira no painel e leia no capítulo inteiro, no contexto."});
+        {why:"Referência de um prêmio da Temporada 1: é daqui que vem o nome e o significado dele. Confira no painel e leia no capítulo inteiro, no contexto."});
     return;
+  }
+  var lockedAvatar=t.closest("[data-t1-avatar-locked]");
+  if(lockedAvatar){
+    toast("Esse avatarzinho é prêmio do nível "+lockedAvatar.getAttribute("data-t1-avatar-locked")+
+      " da Temporada 1 — estude ao longo das semanas para resgatar, grátis.");
+    goto("temporada"); return;
   }
   if(t.closest("[data-t1-close]")) t1CloseSheet();
   if(t.closest("[data-t1-goto-collection]")){
