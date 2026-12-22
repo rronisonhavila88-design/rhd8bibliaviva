@@ -1,0 +1,32 @@
+name: Publicar temporario
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-temporario.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar index e descompactar texto
+        run: |
+          set -e
+          test -f biblia-viva-compartilhar.html
+          test -f texto.zip
+          rm -f index-anterior.html
+          mv index.html index-anterior.html
+          mv biblia-viva-compartilhar.html index.html
+          unzip -o texto.zip
+          rm -rf __MACOSX
+          count=$(find assets/texto -maxdepth 1 -name '*.json' | wc -l)
+          echo "JSON em assets/texto: $count"
+          test "$count" -eq 198
+          rm -f texto.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!.github/workflows/publicar-temporario.yml'
+          git commit -m "Atualizar Biblia Viva e publicar assets/texto"
+          git push
