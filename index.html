@@ -17870,6 +17870,319 @@ if(typeof goto==="function"){
 applyOrg();
 })();
 </script>
+<style>
+/* ===== Modelo clean: 5 abas principais + abinhas que abrem ao tocar =====
+   Hoje · Bíblia · Estudos · Jornada · Perfil.
+   Estudos e Jornada são abas-mãe: dentro, grupos que abrem e linhas
+   claras para cada parte. Nada foi removido — só reorganizado. */
+nav.bottom .in{grid-template-columns:repeat(5,1fr);max-width:640px}
+nav.bottom button{font-size:12px;font-weight:800;padding:8px 2px 7px;gap:3px}
+nav.bottom button svg.art{width:54px;height:30px;padding:3px 14px;border-radius:999px}
+nav.bottom button.on{color:var(--accent)}
+nav.bottom button.on svg.art{background:var(--accent-soft)}
+@media(min-width:560px){nav.bottom button{font-size:12.5px}nav.bottom button svg.art{width:56px;height:31px}}
+nav.tabs button{font-size:15px;padding:8px 14px;border-radius:999px}
+.view{padding-top:6px}
+#view-hoje{padding-top:0}
+
+/* cabeçalho das abas-mãe */
+.hub-hero{margin:10px 0 18px;padding:24px 22px;border:1.5px solid var(--border);
+  border-radius:22px;background:linear-gradient(150deg,var(--surface),var(--accent-soft));
+  box-shadow:var(--shadow)}
+.hub-hero h2{font-size:clamp(27px,6vw,34px);line-height:1.12}
+.hub-hero p{color:var(--dim);font-size:15px;line-height:1.55;margin-top:8px;max-width:56ch}
+.hub-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hub-chips span{font-size:12.5px;font-weight:800;color:var(--accent);
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 11px}
+
+/* grupo de abinhas: toca e abre */
+.hub-group{margin-top:14px;border:1.5px solid var(--border);border-radius:20px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.hub-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:13px;
+  padding:16px 18px;min-height:64px}
+.hub-group>summary::-webkit-details-marker{display:none}
+.hub-group>summary:hover{background:var(--surface-2)}
+.hub-num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;font-size:15px;background:var(--accent);color:var(--on-accent)}
+.hub-group-tx{flex:1;min-width:0}
+.hub-group-tx b{font-family:var(--serif);font-size:19px;line-height:1.25;display:block}
+.hub-group-tx small{display:block;color:var(--dim);font-size:13px;line-height:1.45;margin-top:2px}
+.hub-count{flex:none;font-size:12px;font-weight:900;color:var(--accent);
+  border:1px solid var(--border);background:var(--accent-soft);border-radius:999px;padding:6px 11px}
+.hub-chev{flex:none;color:var(--dim);transition:transform .2s ease}
+.hub-group[open] .hub-chev{transform:rotate(90deg)}
+.hub-rows{border-top:1px solid var(--border)}
+.hub-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--border);
+  padding:15px 18px;font:inherit;color:var(--text);cursor:pointer;min-height:68px}
+.hub-row:last-child{border-bottom:0}
+.hub-row:hover{background:var(--surface-2)}
+.hub-row:active{transform:scale(.995)}
+.hub-row:focus-visible,.hub-group>summary:focus-visible,.sub-home:focus-visible,
+.sub-switch>summary:focus-visible,.sub-chip:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.hub-ico{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--border)}
+.hub-ico svg{width:25px;height:25px}
+.hub-row-tx{flex:1;min-width:0}
+.hub-row-tx b{display:block;font-size:16.5px;line-height:1.3}
+.hub-row-tx small{display:block;color:var(--dim);font-size:13.5px;line-height:1.45;margin-top:2px}
+.hub-row .hub-chev{color:var(--accent)}
+
+/* barra da abinha aberta: onde estou + trocar sem voltar */
+.sub-bar{position:sticky;top:66px;z-index:30;display:flex;align-items:center;gap:9px;
+  margin:4px 0 16px;padding:8px 10px;border:1.5px solid var(--border);border-radius:16px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
+  box-shadow:var(--shadow)}
+.sub-home{flex:none;border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);
+  font-weight:900;font-size:13.5px;border-radius:999px;padding:8px 13px;cursor:pointer}
+.sub-current{flex:1;min-width:0;font-weight:800;font-size:14.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-switch{flex:none;position:relative}
+.sub-switch>summary{cursor:pointer;list-style:none;font-weight:900;font-size:13.5px;
+  color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:8px 13px;background:var(--surface)}
+.sub-switch>summary::-webkit-details-marker{display:none}
+.sub-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:35;width:min(300px,82vw);
+  display:flex;flex-wrap:wrap;gap:7px;padding:12px;border:1.5px solid var(--border);
+  border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.sub-chip{border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font-weight:700;font-size:13px;border-radius:999px;padding:8px 12px;cursor:pointer}
+.sub-chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* Hoje enxuta: o secundário mora num toque só */
+.mais-hoje{margin-top:14px}
+.mais-hoje .hub-rows{padding:4px 14px 14px}
+.mais-hoje .hub-rows>*{margin-top:12px}
+.mais-hoje .page-map{margin-top:12px}
+@media(prefers-reduced-motion:reduce){
+  .hub-chev{transition:none}.hub-row:active{transform:none}
+}
+</style>
+<script>
+/* ===== Modelo clean: 5 abas principais + abinhas =====
+   Estudos reúne tudo de estudo; Jornada reúne temporada, conquistas,
+   ritmo e amigos. Cada parte continua existindo, a um toque da aba-mãe,
+   e cada tela aberta mostra onde você está e permite trocar de abinha. */
+(function(){
+"use strict";
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var CHEV='<svg class="hub-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+function ico(paths){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';}
+var ICONS={
+  capitulo:ico('<path d="M12 6c-2-1.8-4.6-2.6-8-2.6v14c3.4 0 6 .8 8 2.6 2-1.8 4.6-2.6 8-2.6v-14c-3.4 0-6 .8-8 2.6Z"/><path d="M12 6v14"/>'),
+  palavras:ico('<path d="M5 20 19 6"/><path d="M7 6c3 .4 5.4 2 6.8 4.6M17 18c-3-.4-5.4-2-6.8-4.6"/><path d="M19 2.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/>'),
+  dicionario:ico('<path d="M6 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h6M10 12h6"/>'),
+  busca:ico('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>'),
+  timeline:ico('<path d="M3 18c4-8 7-11 11-11 2.6 0 4 1.4 7 1.4"/><circle cx="4.5" cy="17" r="1.8"/><circle cx="12" cy="9.5" r="1.8"/><circle cx="20" cy="8.4" r="1.8"/>'),
+  datas:ico('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  conferimos:ico('<path d="M12 3l7 2.5V11c0 5-3 8.6-7 10.5C8 19.6 5 16 5 11V5.5L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/>'),
+  quee:ico('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>'),
+  defesa:ico('<path d="M12 3l7 2.5V11c0 5-3 8.6-7 10.5C8 19.6 5 16 5 11V5.5L12 3Z"/><path d="M12 7v9M8.5 10.5h7"/>'),
+  esbocos:ico('<path d="M16.5 4.5 19.5 7.5 9 18l-4.2 1.2L6 15 16.5 4.5Z"/><path d="M4 21h13"/>'),
+  sistematica:ico('<path d="M12 3.5 21 8H3l9-4.5Z"/><path d="M6 11v7M12 11v7M18 11v7M4 21h16"/>'),
+  temporada:ico('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>'),
+  insignias:ico('<circle cx="12" cy="14.5" r="5.5"/><path d="m12 11.8 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.1Z"/><path d="M8.5 9.8 6.5 3h4l1.5 4 1.5-4h4l-2 6.8"/>'),
+  cards:ico('<rect x="4" y="5" width="12" height="16" rx="2" transform="rotate(-6 10 13)"/><rect x="10" y="4" width="12" height="16" rx="2" transform="rotate(6 16 12)"/>'),
+  correio:ico('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/>'),
+  plano:ico('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+  diario:ico('<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/>'),
+  amigos:ico('<circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.8-3.8 3-5.7 6-5.7s5.2 1.9 6 5.7"/><circle cx="17" cy="9.5" r="2.8"/><path d="M16.5 14.6c2.4.3 4 2 4.6 5"/>'),
+  perfil:ico('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/>')
+};
+var ESTUDOS=[
+ {title:"Entender o texto",hint:"Comece por aqui: o capítulo, as palavras e o significado.",open:true,rows:[
+  {view:"ler",act:"estudo",icon:"capitulo",title:"Capítulo com estudo",desc:"Texto bíblico primeiro, depois todo o estudo em 8 partes"},
+  {view:"palavras",icon:"palavras",title:"Palavras no original",desc:"14.197 palavras em hebraico, aramaico e grego — busque qualquer uma"},
+  {view:"dicionario",icon:"dicionario",title:"Dicionário bíblico",desc:"Quem é, onde fica e o que significa — com fontes"},
+  {view:"busca",icon:"busca",title:"Busca em tudo",desc:"Versículo, personagem, tema, verbete, esboço ou data"}
+ ]},
+ {title:"Contexto e história",hint:"Onde cada coisa aconteceu — e como a gente confere.",open:false,rows:[
+  {view:"timeline",icon:"timeline",title:"Linha do tempo",desc:"Da criação à igreja, era por era, com referências"},
+  {view:"datas",icon:"datas",title:"Datas e festas",desc:"Só a época atual e a próxima data, sem confusão"},
+  {view:"conferimos",icon:"conferimos",title:"Como conferimos",desc:"Fontes, selos de certeza e limites honestos"},
+  {view:"quee",icon:"quee",title:"O que é e o que não é",desc:"Para usar o aplicativo sem misturar as coisas"}
+ ]},
+ {title:"Aprofundar e ensinar",hint:"Defesa da fé, esboços e teologia, com as provas ao lado.",open:false,rows:[
+  {view:"defesa",icon:"defesa",title:"Defesa da fé",desc:"A Bíblia não se contradiz: 14 temas e conversa com a IA"},
+  {view:"esbocos",icon:"esbocos",title:"Esboços de pregação",desc:"Esboços prontos para ensinar — e monte o seu"},
+  {view:"sistematica",icon:"sistematica",title:"Teologia sistemática",desc:"Deus, Cristo, salvação e igreja, tema por tema"}
+ ]}
+];
+var JORNADA=[
+ {title:"Temporada e conquistas",hint:"Seu progresso, seus prêmios e o que você já conquistou.",open:true,rows:[
+  {view:"temporada",icon:"temporada",title:"Temporada 1 · Luz que Nasce",desc:"Missões leves, XP que acumula e prêmios grátis"},
+  {view:"insignias",icon:"insignias",title:"Insígnias",desc:"38 para conquistar, com raridades e títulos"},
+  {view:"jornada",act:"album",icon:"cards",title:"Cards colecionáveis",desc:"Personagens bíblicos conquistados estudando de verdade"},
+  {view:"correio",icon:"correio",title:"Caixa de correio",desc:"Avisos e presentes para resgatar"}
+ ]},
+ {title:"Seu ritmo e suas pessoas",hint:"Leitura no seu ritmo, diário e amigos.",open:false,rows:[
+  {view:"plano",icon:"plano",title:"Plano de leitura",desc:"Sua leitura da Bíblia, sem pressa e sem punição"},
+  {view:"diario",icon:"diario",title:"Diário com Deus",desc:"Seu dia, orações, estudos concluídos e caderno"},
+  {view:"amigos",icon:"amigos",title:"Amigos",desc:"Compartilhe seu progresso e veja o deles"},
+  {view:"jornada",icon:"perfil",title:"Perfil e equipáveis",desc:"Avatar, moldura, insígnia, título, tema e card em destaque"}
+ ]}
+];
+function hubHTML(heroTitle,heroText,chips,groups){
+  var h='<div class="hub-hero"><h2>'+heroTitle+'</h2><p>'+heroText+'</p>'
+    +'<div class="hub-chips">'+chips.map(function(c){return '<span>'+c+'</span>';}).join("")+'</div></div>';
+  h+=groups.map(function(g,i){
+    return '<details class="hub-group"'+(g.open?" open":"")+'>'
+      +'<summary><span class="hub-num" aria-hidden="true">'+(i+1)+'</span>'
+      +'<span class="hub-group-tx"><b>'+g.title+'</b><small>'+g.hint+'</small></span>'
+      +'<span class="hub-count">'+g.rows.length+' abinhas</span>'+CHEV+'</summary>'
+      +'<div class="hub-rows">'+g.rows.map(function(r){
+        return '<button type="button" class="hub-row" data-hub-view="'+r.view+'"'
+          +(r.act?' data-hub-act="'+r.act+'"':"")
+          +(r.act==="album"?' data-bv-goto-album':"")
+          +' aria-label="Abrir '+r.title+'">'
+          +'<span class="hub-ico" aria-hidden="true">'+(ICONS[r.icon]||"")+'</span>'
+          +'<span class="hub-row-tx"><b>'+r.title+'</b><small>'+r.desc+'</small></span>'+CHEV+'</button>';
+      }).join("")+'</div></details>';
+  }).join("");
+  return h;
+}
+function makeHub(id,html){
+  if(document.getElementById(id)) return;
+  var sec=document.createElement("section");
+  sec.className="view"; sec.id=id; sec.innerHTML=html;
+  var main=q("main.wrap"), footer=main?q("footer",main):null;
+  if(main&&footer) main.insertBefore(sec,footer);
+  else if(main) main.appendChild(sec);
+}
+makeHub("view-estudos",hubHTML("Estudos",
+  "Tudo para estudar a Bíblia num lugar só. Toque num grupo para abrir, depois toque na abinha que você quer — cada uma abre na sua tela, organizada por partes.",
+  ["Texto completo","14.197 palavras no original","Fontes e provas ao lado"],ESTUDOS));
+makeHub("view-trilha",hubHTML("Jornada",
+  "Sua caminhada: temporada, conquistas, leitura no seu ritmo e amigos. Toque num grupo para abrir e escolha a abinha.",
+  ["XP sem punição","Prêmios grátis","Progresso salvo na nuvem"],JORNADA));
+
+/* 5 abas principais embaixo e no topo (computador) */
+var ART={
+ hoje:'<svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="f" cx="32" cy="32" r="12"/><circle class="w" cx="32" cy="32" r="5.5"/><path class="s" d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M50.4 13.6l-5 5M18.6 45.4l-5 5"/></svg>',
+ ler:'<svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M32 15c-4.5-5-11-7-19-7v40c8 0 14.5 2 19 7 4.5-5 11-7 19-7V8c-8 0-14.5 2-19 7Z"/><path class="sw" d="M32 15v40"/><path class="sw" opacity=".65" d="M19 19c3.5-.4 6.5.2 9 1.8M19 27c3.5-.4 6.5.2 9 1.8M45 19c-3.5-.4-6.5.2-9 1.8M45 27c-3.5-.4-6.5.2-9 1.8"/></svg>',
+ estudos:'<svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M14 10h34a6 6 0 0 1 6 6v32a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z"/><path class="sw" d="M22 44L42 24M24 24c6 1 10 4 12 9M40 44c-6-1-10-4-12-9"/><path class="w" d="M50 4l1.8 5.2L57 11l-5.2 1.8L50 18l-1.8-5.2L43 11l5.2-1.8L50 4Z"/></svg>',
+ trilha:'<svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M32 3l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19Z"/><circle class="w" cx="32" cy="28" r="4.5"/></svg>',
+ jornada:'<svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="o" d="M22 4h9l3 14-8 4L22 4Z"/><path class="f" d="M42 4h-9l-3 14 8 4 4-18Z"/><circle class="f" cx="32" cy="41" r="16"/><circle class="w" opacity=".35" cx="32" cy="41" r="11.5"/><path class="w" d="M32 32.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8L32 32.5Z"/></svg>'
+};
+var MAIN=[["hoje","Hoje"],["ler","Bíblia"],["estudos","Estudos"],["trilha","Jornada"],["jornada","Perfil"]];
+var bottomIn=q("nav.bottom .in");
+if(bottomIn){
+  bottomIn.innerHTML=MAIN.map(function(m){
+    return '<button type="button" data-view="'+m[0]+'" aria-label="Aba '+m[1]+'">'+ART[m[0]]+m[1]+'</button>';
+  }).join("");
+}
+var topTabs=q("nav.tabs");
+if(topTabs){
+  topTabs.innerHTML=MAIN.map(function(m){
+    return '<button type="button" data-view="'+m[0]+'">'+m[1]+'</button>';
+  }).join("");
+}
+qa("nav.bottom [data-view], nav.tabs [data-view]").forEach(function(b){
+  b.addEventListener("click",function(){ goto(b.getAttribute("data-view")); });
+});
+
+/* nomes para o botão voltar */
+if(typeof VIEW_NAMES!=="undefined"){
+  VIEW_NAMES.estudos="Estudos"; VIEW_NAMES.trilha="Jornada";
+  VIEW_NAMES.palavras="Palavras no original"; VIEW_NAMES.esbocos="Esboços";
+  VIEW_NAMES.sistematica="Teologia sistemática";
+}
+
+/* barra da abinha aberta, em cada tela de Estudo/Jornada */
+var GROUPS={
+ estudos:{label:"Estudos",rows:ESTUDOS.reduce(function(a,g){return a.concat(g.rows);},[])},
+ trilha:{label:"Jornada",rows:JORNADA.reduce(function(a,g){return a.concat(g.rows);},[])}
+};
+var VIEW_GROUP={palavras:"estudos",dicionario:"estudos",busca:"estudos",timeline:"estudos",
+ datas:"estudos",conferimos:"estudos",quee:"estudos",defesa:"estudos",esbocos:"estudos",
+ sistematica:"estudos",temporada:"trilha",insignias:"trilha",correio:"trilha",
+ plano:"trilha",diario:"trilha",amigos:"trilha"};
+var VIEW_TITLE={};
+Object.keys(GROUPS).forEach(function(k){
+  GROUPS[k].rows.forEach(function(r){ if(!VIEW_TITLE[r.view]) VIEW_TITLE[r.view]=r.title; });
+});
+Object.keys(VIEW_GROUP).forEach(function(view){
+  var sec=document.getElementById("view-"+view);
+  if(!sec||q(".sub-bar",sec)) return;
+  var g=GROUPS[VIEW_GROUP[view]];
+  var bar=document.createElement("div");
+  bar.className="sub-bar";
+  bar.setAttribute("aria-label","Você está em "+g.label);
+  var seen={},chips="";
+  g.rows.forEach(function(r){
+    if(seen[r.view]) return; seen[r.view]=1;
+    chips+='<button type="button" class="sub-chip'+(r.view===view?" on":"")+'" data-sub-view="'+r.view+'">'
+      +(VIEW_TITLE[r.view]||r.title)+'</button>';
+  });
+  bar.innerHTML='<button type="button" class="sub-home" data-sub-home="'+VIEW_GROUP[view]+'">'
+    +'&#8592; '+g.label+'</button>'
+    +'<span class="sub-current">'+(VIEW_TITLE[view]||"")+'</span>'
+    +'<details class="sub-switch"><summary>Trocar &#9662;</summary>'
+    +'<div class="sub-menu" aria-label="Outras abinhas de '+g.label+'">'+chips+'</div></details>';
+  var back=q(":scope > .back-bar",sec);
+  if(back&&back.nextSibling) sec.insertBefore(bar,back.nextSibling);
+  else sec.insertBefore(bar,sec.firstChild);
+});
+
+/* cliques das abinhas e da barra */
+document.addEventListener("click",function(ev){
+  var t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
+  var row=t.closest("[data-hub-view]");
+  if(row){
+    var view=row.getAttribute("data-hub-view"), act=row.getAttribute("data-hub-act");
+    goto(view);
+    if(act==="estudo"&&typeof setStudyMode==="function") setStudyMode("estudo");
+    return;
+  }
+  var home=t.closest("[data-sub-home]");
+  if(home){ goto(home.getAttribute("data-sub-home")); return; }
+  var chip=t.closest("[data-sub-view]");
+  if(chip){ goto(chip.getAttribute("data-sub-view")); return; }
+  if(!t.closest(".sub-switch")) qa(".sub-switch[open]").forEach(function(d){d.open=false;});
+});
+
+/* Hoje enxuta: perfil, temporada, correio, palavras e índice num toque só */
+(function(){
+  var hoje=document.getElementById("view-hoje");
+  if(!hoje||document.getElementById("maisHoje")) return;
+  var els=["profileStrip","t1Banner","mailHome"].map(function(id){return document.getElementById(id);});
+  var pal=q(".pal-entry",hoje), map=q(".page-map",hoje);
+  if(pal) els.push(pal);
+  if(map) els.push(map);
+  els=els.filter(function(e){return e&&e.parentNode;});
+  if(!els.length) return;
+  var det=document.createElement("details");
+  det.className="hub-group mais-hoje"; det.id="maisHoje";
+  det.innerHTML='<summary><span class="hub-num" aria-hidden="true">+</span>'
+    +'<span class="hub-group-tx"><b>Mais para hoje</b>'
+    +'<small>Seu perfil, temporada, caixa de correio, palavras no original e o índice desta tela.</small></span>'
+    +'<span class="hub-count">Abrir</span>'+CHEV+'</summary><div class="hub-rows"></div>';
+  var tools=q(".bv-home-tools",hoje);
+  if(tools&&tools.nextSibling) hoje.insertBefore(det,tools.nextSibling);
+  else hoje.appendChild(det);
+  var body=q(".hub-rows",det);
+  els.forEach(function(e){ body.appendChild(e); });
+  det.addEventListener("toggle",function(){
+    var c=q(".hub-count",det); if(c) c.textContent=det.open?"Fechar":"Abrir";
+  });
+})();
+
+/* aba principal acesa mesmo dentro de uma abinha */
+function paintMain(view){
+  var main=VIEW_GROUP[view]||view;
+  qa("nav.bottom [data-view], nav.tabs [data-view]").forEach(function(b){
+    var on=b.getAttribute("data-view")===main;
+    b.classList.toggle("on",on);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+}
+if(typeof goto==="function"){
+  var _cleanGoto=goto;
+  goto=function(view,opts){ _cleanGoto(view,opts); paintMain(view); };
+}
+paintMain(typeof S!=="undefined"&&S.view?S.view:"hoje");
+})();
+</script>
 </body>
 
 </html>
