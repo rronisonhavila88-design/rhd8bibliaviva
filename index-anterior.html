@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Bíblia Viva — Estudo Diário</title>
-<meta name="description" content="Bíblia Viva completa: estudo diário em português, hebraico, aramaico e grego, dicionário bíblico com fontes e selos de certeza, missões leves que acumulam XP sem punir dias sem estudar, Temporada 1 com prêmios grátis (os 3 últimos são o desafio), caixa de correio com avisos e presentes resgatáveis, 38 insígnias, molduras de avatar estilo jogo com brilho, halo e partículas por raridade (básicas, por insígnias, da temporada e de presente, visíveis para os amigos), perfil organizado em seções com inventário estilo jogo para equipar tudo num lugar só (avatar, moldura, insígnia inclusive as exclusivas da temporada, título, tema e card em destaque, com origem marcada — jornada, eventos/temporada e presentes do correio —, bloqueados com como conseguir, prévia grande ao vivo e conjuntos salvos) e cards colecionáveis de personagens bíblicos, busca única, Diário com Deus, oração do dia, Defesa da fé com IA para conversar e debater, esboços de pregação e ensino e teologia sistemática por temas, aba de amigos por código de progresso, login na nuvem gratuito (Puter, sem cartão) que salva e sincroniza a conta inteira entre celular e PC, conta local e código de backup como reserva, dicionário completo conectado com 5.998 verbetes clássicos (Easton e Smith, domínio público) além dos verbetes em português." />
+<meta name="description" content="Bíblia Viva completa: estudo diário em português, hebraico, aramaico e grego, dicionário bíblico com fontes e selos de certeza, missões leves que acumulam XP sem punir dias sem estudar, Temporada 1 com prêmios grátis (os 3 últimos são o desafio), caixa de correio com avisos e presentes resgatáveis, 38 insígnias, molduras de avatar estilo jogo com brilho, halo e partículas por raridade (básicas, por insígnias, da temporada e de presente, visíveis para os amigos), perfil organizado em seções com inventário estilo jogo para equipar tudo num lugar só (avatar, moldura, insígnia inclusive as exclusivas da temporada, título, tema e card em destaque, com origem marcada — jornada, eventos/temporada e presentes do correio —, bloqueados com como conseguir, prévia grande ao vivo e conjuntos salvos) e cards colecionáveis de personagens bíblicos, busca única, Diário com Deus, oração do dia, Defesa da fé com IA para conversar e debater, esboços de pregação e ensino e teologia sistemática por temas, aba de amigos por código de progresso, login na nuvem gratuito (Puter, sem cartão) que salva e sincroniza a conta inteira entre celular e PC, conta local e código de backup como reserva, estudo aprofundado de palavras no original (hebraico, aramaico e grego, com campo de sentido, onde aparece, tradução e comparação em 3 passos), dicionário completo conectado com 5.998 verbetes clássicos (Easton e Smith, domínio público) além dos verbetes em português." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Serif+Hebrew:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -2163,6 +2163,7 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
       <button data-view="hoje" class="on">Hoje</button>
       <button data-view="ler">Bíblia</button>
       <button data-view="dicionario">Dicionário</button>
+      <button data-view="palavras">Palavras</button>
       <button data-view="datas">Datas e festas</button>
       <button data-view="temporada">Temporada 1</button>
       <button data-view="defesa">Defesa</button>
@@ -2217,7 +2218,7 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
         <h2>O que você quer encontrar?</h2>
         <p class="note">Um campo só: versículo, personagem, tema, verbete, esboço, teologia, Defesa ou data.</p>
         <form class="bv-search-row" id="bvHomeSearchForm">
-          <input id="bvHomeSearch" type="search" placeholder="Ex.: Davi, ansiedade, Salmos 23, Natal…" aria-label="Buscar em todo o aplicativo" autocomplete="off" />
+          <input id="bvHomeSearch" type="search" placeholder="Ex.: Davi, ansiedade, Salmos 23, hesed, Natal…" aria-label="Buscar em todo o aplicativo" autocomplete="off" />
           <button class="btn primary" type="submit">Buscar</button>
         </form>
       </section>
@@ -2226,6 +2227,7 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
         <section class="card bv-life-card" id="bvPrayerCard" aria-label="Oração do dia"></section>
       </div>
     </div>
+    <button type="button" class="card pal-day" id="palDayCard" aria-label="Estudar a palavra do dia no original"></button>
     <nav class="card page-map map-compact" aria-label="Hoje, nesta tela" data-clean-extra hidden><div class="page-map-head"><h3>Hoje, nesta tela</h3><p>Toque numa parte para ir direto a ela — sem se perder descendo a tela.</p></div><div class="map-list"><button type="button" class="map-item" data-jump="hoje-atalhos"><span class="mn">1</span><span class="mi-tx"><b>Atalhos</b><span>Insígnias, amigos, esboços, dicionário e mais</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="hoje-missoes"><span class="mn">2</span><span class="mi-tx"><b>Missões de hoje</b><span>Três gestos leves, sem pressa</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="hoje-leitura"><span class="mn">3</span><span class="mi-tx"><b>Leitura de hoje</b><span>Salmo, provérbio e Evangelhos do dia</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="hoje-estudo-livre"><span class="mn">4</span><span class="mi-tx"><b>Estudo livre no original</b><span>Versículos famosos palavra por palavra</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="hoje-sentimentos"><span class="mn">5</span><span class="mi-tx"><b>Como você está se sentindo?</b><span>Passagens para o seu momento</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="hoje-defesa"><span class="mn">6</span><span class="mi-tx"><b>Defesa da fé</b><span>A Bíblia não se contradiz: converse com a IA</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></nav>
 
     <button type="button" class="card my-studies-home" data-goto-meus data-clean-extra hidden><span class="qmedal"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M18 6h28a4 4 0 0 1 4 4v48L32 44 14 58V10a4 4 0 0 1 4-4Z" fill="currentColor" opacity=".92"/><path d="M24 18h16M24 27h16" stroke="#fff6dd" stroke-width="4" stroke-linecap="round"/></svg></span><span><b>Meus estudos</b><span class="desc" id="myStudiesHomeCount">Selos dos estudos concluídos e seu caderno: guarde curiosidades, verbetes e o que você aprendeu, para reler quando quiser.</span></span><span class="go">Abrir</span></button>
@@ -2242,6 +2244,7 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
       <button class="card quick-card" data-goto="diario"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="f" x="13" y="6" width="38" height="52" rx="6"/><rect class="o" x="13" y="6" width="9" height="52" rx="4.5"/><path class="w" d="M37 42C30 36.5 26.5 32.5 26.5 28a5.8 5.8 0 0 1 10.5-1.7A5.8 5.8 0 0 1 47.5 28c0 4.5-3.5 8.5-10.5 14Z"/></svg></span><b>Diário com Deus</b><span>Seu dia, versículo sugerido, orações e selos</span></button>
 
       <div class="group-label">Ensinar e aprofundar</div>
+      <button class="card quick-card" data-goto="palavras"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M14 10h34a6 6 0 0 1 6 6v32a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z"/><path class="sw" d="M22 44L42 24M24 24c6 1 10 4 12 9M40 44c-6-1-10-4-12-9"/><path class="w" d="M50 4l1.8 5.2L57 11l-5.2 1.8L50 18l-1.8-5.2L43 11l5.2-1.8L50 4Z"/></svg></span><b>Palavras no original</b><span>Hebraico, aramaico e grego bem explicados, palavra por palavra</span></button>
       <button class="card quick-card" data-goto="esbocos"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M46 5l13 13L28 49l-16 4 4-16L46 5Z"/><path class="w" opacity=".7" d="M40 11l13 13-6 6L34 17l6-6Z"/><path class="s" d="M10 58h34"/></svg></span><b>Esboços de pregação</b><span>Esboços prontos com provas e monte o seu</span></button>
       <button class="card quick-card" data-goto="sistematica"><span class="qmedal"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="f" d="M32 5L60 20H4L32 5Z"/><rect class="o" x="10" y="25" width="8" height="26" rx="3"/><rect class="f" x="28" y="25" width="8" height="26" rx="3"/><rect class="o" x="46" y="25" width="8" height="26" rx="3"/><path class="s" d="M6 57h52"/><circle class="w" cx="32" cy="15" r="3.4"/></svg></span><b>Teologia sistemática</b><span>Deus, Cristo, salvação, igreja… por temas</span></button>
       <div class="group-label">Explorar e conferir</div>
@@ -2269,6 +2272,7 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
     <h2 class="sec-title" id="hojeEstudoLivre" data-anchor="hoje-estudo-livre" data-clean-extra hidden><span class="sec-num">4</span>Estudo livre no original</h2>
     <p class="sec-sub" data-clean-extra hidden>Toque num versículo famoso e veja palavra por palavra no hebraico, aramaico ou grego — e por que ele não contradiz nada.</p>
     <div class="chips" id="quickStudy" data-clean-extra hidden></div>
+    <div class="row-actions" data-clean-extra hidden style="margin-top:12px"><button type="button" class="btn" data-goto="palavras">Estudo aprofundado das palavras no original</button></div>
 
     <h2 class="sec-title" id="hojeSentimentos" data-anchor="hoje-sentimentos" data-clean-extra hidden><span class="sec-num">5</span>Como você está se sentindo?</h2>
     <p class="sec-sub" data-clean-extra hidden>Passagens reais para o seu momento.</p>
@@ -2690,6 +2694,7 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
     <p class="sec-sub" style="margin-top:8px;max-width:64ch">Pessoas, lugares, povos, objetos, festas e termos da Bíblia — quem é, onde fica, o que significa no original e <b>onde conferir</b>. Cada verbete separa <b>fato, tradição e debate</b> e traz referências clicáveis que abrem o capítulo aqui mesmo. No modo <b>Ler com estudo</b>, tocar num nome ou termo sublinhado abre o verbete dele.</p>
     <p class="sec-sub" style="margin-top:6px;max-width:64ch"><b>Sem misturar:</b> tradição é o que veio de fora ou depois da Bíblia — não é versículo. Quando um verbete tiver tradição, debate, consenso, significado incerto ou cuidado com o termo, o aviso no topo mostra o tipo exato em duas linhas: <b>de onde veio</b> e <b>o que está na Bíblia</b>, com referência. Exemplo: procure <b>Lilith</b>.</p>
     <div class="dict-head-actions">
+      <button class="btn" data-goto="palavras">Palavras no original</button>
       <button class="btn" data-goto="quee">O que é e o que não é</button>
       <button class="btn" data-goto="conferimos">Como conferimos: método e fontes</button>
       <button class="btn" data-goto="ler">Voltar para a Bíblia</button>
@@ -3071,12 +3076,64 @@ details.profile-group[open]>summary .chev{transform:rotate(90deg)}
     <div id="datasDetail"></div>
   </section>
 
+  <!-- PALAVRAS NO ORIGINAL -->
+  <section class="view" id="view-palavras">
+    <div class="back-bar"><button type="button" class="back-btn" data-back aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-back-label>Voltar</span></button></div>
+    <h2 style="font-size:clamp(26px,6vw,34px)">Palavras no original</h2>
+    <p class="sec-sub" style="margin-top:8px;max-width:64ch">Estudo aprofundado das palavras que mais mudam a leitura: <b>hebraico, aramaico e grego</b>, bem explicado. Cada palavra traz o original, como se lê, o <b>campo de sentido</b>, <b>onde aparece</b> (toque na referência e confira no painel, sem sair daqui), <b>como foi traduzida</b> e a comparação em <b>3 passos</b>: o que as pessoas falam, o que está no original e por isso o sentido é esse.</p>
+    <div class="dict-head-actions">
+      <button class="btn" data-goto="dicionario">Dicionário bíblico</button>
+      <button class="btn" data-goto="defesa">Defesa da fé</button>
+      <button class="btn" data-goto="conferimos">Como conferimos: método e fontes</button>
+    </div>
+    <nav class="card page-map map-compact" aria-label="Palavras no original, nesta tela"><div class="page-map-head"><h3>Palavras no original, nesta tela</h3><p>Primeiro o método, depois as palavras. Toque numa parte para ir direto a ela.</p></div><div class="map-list"><button type="button" class="map-item" data-jump="pal-metodo"><span class="mn">1</span><span class="mi-tx"><b>Como estudar uma palavra</b><span>O método em 4 cuidados, para não cair em armadilha</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="pal-buscar"><span class="mn">2</span><span class="mi-tx"><b>Buscar e filtrar</b><span>Por língua ou pelo nome da palavra</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="pal-lista"><span class="mn">3</span><span class="mi-tx"><b>As palavras</b><span>Toque numa palavra para abrir o estudo completo</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="map-item" data-jump="pal-fontes"><span class="mn">4</span><span class="mi-tx"><b>Fontes e onde pesquisar</b><span>Confira cada palavra por conta própria, de graça</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></nav>
+
+    <h3 class="sec-title" data-anchor="pal-metodo"><span class="sec-num">1</span>Como estudar uma palavra</h3>
+    <p class="sec-sub">Quatro cuidados que separam estudo sério de frase de efeito.</p>
+    <div class="method-list">
+      <div class="card method-step"><span class="num">1</span><div><b>O contexto manda</b><p>Palavra não anda sozinha: o sentido é o da frase, do capítulo e do livro. Elohim é “Deus” em Gênesis 1:1 e “deuses” em Êxodo 20:3 — quem decide é o contexto.</p></div></div>
+      <div class="card method-step"><span class="num">2</span><div><b>Campo de sentido, não um sentido só</b><p>Quase toda palavra importante tem vários sentidos possíveis (ruach: vento, fôlego, espírito). O estudo mostra o campo inteiro; o contexto escolhe qual vale ali.</p></div></div>
+      <div class="card method-step"><span class="num">3</span><div><b>Uso da época, não etimologia</b><p>Significado vem de como a palavra era usada, não da origem das sílabas. Ekklesia é assembleia pelo uso (At 19:32), não “chamados para fora” pela etimologia.</p></div></div>
+      <div class="card method-step"><span class="num">4</span><div><b>Tradução é escolha</b><p>Traduzir é interpretar: maiúsculas, “auxiliadora”, “lei”, “alma” são escolhas que podem esconder o original. Por isso cada estudo mostra como a palavra saiu em português — e o que se perde no caminho.</p></div></div>
+    </div>
+    <p class="note" style="margin-top:14px"><b>E o número de Strong?</b> É um índice, como o número de uma gaveta: H430 aponta para Elohim no dicionário de Strong, para você pesquisar onde mais a palavra aparece. O número <b>não é</b> o significado — quem diz o sentido é o uso da palavra nos textos, conferido nos léxicos (BDB para o hebraico, Thayer para o grego). Aqui, número de Strong só aparece quando é o real daquela palavra.</p>
+
+    <h3 class="sec-title" data-anchor="pal-buscar"><span class="sec-num">2</span>Buscar e filtrar</h3>
+    <p class="sec-sub" id="palCount">Palavras em hebraico, aramaico e grego.</p>
+    <div class="dict-search-row">
+      <input id="palInput" type="search" placeholder="Buscar: hesed, graça, reino, Abba, paz…" aria-label="Buscar palavra no original" autocomplete="off" />
+      <button class="btn primary" id="palGo" type="button">Buscar</button>
+    </div>
+    <div class="chips pal-filters" id="palFilters" role="tablist" aria-label="Filtrar por língua">
+      <button type="button" class="chip on" data-pal-lang="todas">Todas</button>
+      <button type="button" class="chip" data-pal-lang="hebraico">Hebraico</button>
+      <button type="button" class="chip" data-pal-lang="aramaico">Aramaico</button>
+      <button type="button" class="chip" data-pal-lang="grego">Grego</button>
+    </div>
+    <div id="palDetail"></div>
+
+    <h3 class="sec-title" data-anchor="pal-lista"><span class="sec-num">3</span>As palavras</h3>
+    <p class="sec-sub">Toque numa palavra para abrir o estudo completo dela, organizado em partes. Concluir o estudo de uma palavra vale <b>+5 XP</b> (uma vez por palavra) e conta na missão de estudar no original.</p>
+    <div class="pal-grid" id="palGrid"></div>
+
+    <h3 class="sec-title" data-anchor="pal-fontes"><span class="sec-num">4</span>Fontes e onde pesquisar</h3>
+    <p class="sec-sub">Nada aqui precisa ser aceito de olhos fechados: confira cada palavra nestas fontes gratuitas, usando o número de Strong do estudo.</p>
+    <div class="src-links">
+      <a class="src-link" target="_blank" rel="noopener" href="https://biblehub.com/"><b>BibleHub</b> <span class="ext-tag">abre fora do app</span>Interlinear hebraico/grego com números de Strong, léxicos (BDB, Thayer) e comentários clássicos versículo a versículo.</a>
+      <a class="src-link" target="_blank" rel="noopener" href="https://www.blueletterbible.org/"><b>Blue Letter Bible</b> <span class="ext-tag">abre fora do app</span>Toque numa palavra e veja o original, o léxico, onde mais ela aparece e comentários — tudo gratuito.</a>
+      <a class="src-link" target="_blank" rel="noopener" href="https://www.stepbible.org/"><b>STEP Bible</b> <span class="ext-tag">abre fora do app</span>Da Tyndale House (Cambridge): estudo sério no hebraico e no grego, com dicionários e busca por palavra original.</a>
+      <a class="src-link" target="_blank" rel="noopener" href="https://www.bibliaonline.com.br/"><b>Bíblia Online</b> <span class="ext-tag">abre fora do app</span>Compare em português: Almeida (ACF, ARA, ARC, NAA), NVI, NVT e outras versões oficiais, lado a lado.</a>
+    </div>
+    <p class="note" style="margin-top:16px"><b>Limite honesto:</b> estes estudos são resumos curados e conferidos, não substituem os léxicos completos nem a leitura do texto. Onde há debate de tradução ou de interpretação, o aviso no estudo diz o tipo exato, em duas linhas. Palavra estudada sem contexto vira slogan; palavra estudada no texto vira entendimento.</p>
+  </section>
+
   <footer>
     Sua conta fica salva neste aparelho e, se você ligar a nuvem, sincronizada na sua conta gratuita do Puter (celular e PC). O texto bíblico vai dentro do aplicativo e abre sem internet, de versões livres: Open Nova Bíblia Viva (CC BY-SA 4.0), Bíblia Livre (CC BY 4.0), Nova Versão de Acesso Livre, Códice de Leningrado/WLC (domínio público) e Novo Testamento Grego SBL (CC BY 4.0), com Midvash e HelloAO como reservas. O crédito completo de cada versão aparece abaixo do capítulo lido.
     <span class="footer-links">
       <button class="btn small" data-goto="datas">Época atual e próxima data</button>
       <button class="btn small" data-goto="esbocos">Esboços de pregação</button>
       <button class="btn small" data-goto="sistematica">Teologia sistemática</button>
+      <button class="btn small" data-goto="palavras">Palavras no original</button>
       <button class="btn small" data-goto="dicionario">Dicionário bíblico</button>
       <button class="btn small" data-goto="quee">O que é e o que não é</button>
       <button class="btn small" data-goto="conferimos">Como conferimos: fontes e selos de certeza</button>
@@ -15890,6 +15947,1217 @@ applyStateToSession=function(){ _invApplyState(); invPreview=null; invRefreshAll
 var _invRefreshViews=refreshAllViews;
 refreshAllViews=function(){ _invRefreshViews(); invRefreshAll(); };
 invRefreshAll();
+</script>
+<style>
+/* ===== Palavras no original + passe de interface/organização ===== */
+/* cabeçalho no PC: largura maior e abas em faixa que rola sem quebrar */
+@media(min-width:860px){
+  header.top .wrap{max-width:1260px}
+  nav.tabs{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{white-space:nowrap;flex:none}
+  .brand{flex:none}
+  .xp-pill{flex:none}
+}
+/* foco visível e seleção, em tudo */
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-soft);color:var(--text)}
+button,a{-webkit-tap-highlight-color:transparent}
+.sec-sub{line-height:1.58}
+@media(hover:hover){
+  .quick-card,.pal-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .quick-card:hover,.pal-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .chip:hover{border-color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){.quick-card,.pal-card{transition:none}.quick-card:hover,.pal-card:hover{transform:none}}
+/* palavra do dia na tela Hoje: entrada limpa, essencial primeiro */
+.pal-day{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 18px;margin-top:14px;color:var(--text);font:inherit;cursor:pointer}
+.pal-day .pd-tx{flex:1;min-width:0}
+.pal-day .pd-kicker{font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.pal-day b.pd-title{font-family:var(--serif);font-size:17.5px;display:block;margin-top:3px;line-height:1.3}
+.pal-day .pd-sub{color:var(--dim);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
+.pal-day .pd-word{font-family:var(--hebrew);font-size:clamp(26px,7vw,40px);line-height:1.15;color:var(--accent);flex:0 0 92px;width:92px;overflow:hidden;text-align:center}
+.pal-day .pd-word.greek{font-family:var(--serif)}
+.pal-day .pd-word small{display:block;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--dim);margin-top:4px}
+/* filtros e grade de palavras */
+.pal-filters{margin-top:12px}
+.pal-grid{display:grid;gap:10px;margin-top:6px}
+@media(min-width:700px){.pal-grid{grid-template-columns:1fr 1fr}}
+.pal-card{text-align:left;padding:16px 18px;color:var(--text);font:inherit;cursor:pointer;width:100%;display:block}
+.pal-card .pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pal-card .pc-word{font-family:var(--hebrew);font-size:34px;line-height:1.2;color:var(--text)}
+.pal-card .pc-word.greek{font-family:var(--serif)}
+.pal-card .pc-tr{font-family:var(--serif);font-size:19px;font-weight:700;display:block;margin-top:6px}
+.pal-card .pc-gloss{color:var(--dim);font-size:14px;line-height:1.55;display:block;margin-top:3px}
+.pal-card .pc-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:11px}
+.pal-strong{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:4px 9px;background:var(--surface-2)}
+.pal-done{font-size:11.5px;font-weight:900;letter-spacing:.04em;color:var(--olive);border:1px solid var(--olive);border-radius:999px;padding:4px 9px}
+/* estudo completo da palavra */
+.pal-detail{margin-top:18px;border:1.5px solid var(--accent);border-radius:18px;padding:20px;background:var(--surface);box-shadow:var(--shadow);scroll-margin-top:92px}
+.pal-hero{text-align:center;padding:8px 4px 4px}
+.pal-hero .ph-word{font-family:var(--hebrew);font-size:clamp(52px,14vw,84px);line-height:1.25;color:var(--text)}
+.pal-hero .ph-word.greek{font-family:var(--serif)}
+.pal-hero .ph-tr{font-family:var(--serif);font-size:clamp(24px,6vw,32px);font-weight:700;margin-top:2px}
+.pal-hero .ph-pron{color:var(--dim);font-size:14.5px;margin-top:5px;line-height:1.55}
+.pal-hero .ph-gloss{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.55;margin-top:10px;max-width:52ch;margin-left:auto;margin-right:auto}
+.pal-hero .ph-meta{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:13px}
+.pal-sec{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.pal-sec>p{line-height:1.72;font-size:15.5px;margin-top:8px}
+.pal-campo{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pal-campo li{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:11px 14px;line-height:1.6;font-size:14.5px}
+.pal-refs{display:grid;gap:8px;margin-top:12px}
+.pal-ref{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.pal-ref .chip{flex:none}
+.pal-ref p{line-height:1.6;font-size:14.5px;color:var(--dim)}
+.pal-ref p b{color:var(--text)}
+@media(max-width:560px){.pal-ref{flex-direction:column;gap:7px}}
+.pal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pal-rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+<script>
+"use strict";
+/* ===== Palavras no original: estudo aprofundado =====
+   Cada palavra: original, transliteração, pronúncia simples, número de
+   Strong (índice para pesquisar, não é o significado), campo de sentido,
+   onde aparece (referência clicável abre no painel), como foi traduzida
+   e a comparação em 3 passos. Aviso limpo quando há tradução, debate ou
+   termo de estudo — sem misturar. */
+var PALAVRAS=[
+{id:"elohim",lang:"hebraico",w:"אֱלֹהִים",tr:"Elohim",pron:"e-lo-HIM",strong:"H430",
+ gloss:"Deus (e, conforme o contexto, deuses ou seres celestiais)",
+ campo:["Deus, o Criador (o uso mais comum)","deuses de outros povos (Êx 20:3: “outros deuses”)","seres celestiais diante de Deus (Sl 82:1,6 — leitura debatida: anjos ou juízes humanos)"],
+ refs:[["genesis",1,1,"Gênesis 1:1","“No princípio Deus (Elohim) criou” — verbo no singular: “ele criou”."],
+       ["exodus",20,3,"Êxodo 20:3","A mesma palavra para “outros deuses”: o contexto é quem decide."],
+       ["deuteronomy",6,4,"Deuteronômio 6:4","“O Senhor, nosso Deus (Eloheinu), é o único Senhor.”"],
+       ["psalms",82,6,"Salmos 82:6","“Vós sois deuses (elohim)” — Jesus cita este salmo em João 10:34."]],
+ trad:"Em português sai “Deus”, com maiúscula, quando é o Deus de Israel; “deuses”, com minúscula, quando são os de outros povos. A maiúscula é decisão do tradutor/editor — no hebraico não existe letra maiúscula. Quem decide é o contexto e o verbo: com Elohim como Deus verdadeiro, o verbo vem no singular.",
+ passos:["“Elohim é plural, então a Bíblia ensinava vários deuses no começo.”",
+ "A forma da palavra é plural, mas em Gênesis 1:1 o verbo está no singular: bara, “ele criou” — um só agindo. A explicação comum entre estudiosos é o plural de majestade/intensidade: a forma grande para o Deus grande. E a mesma palavra, com verbo no plural, serve para “deuses” (Êx 20:3).",
+ "Elohim sozinho não prova vários deuses nem, sozinho, prova a Trindade. O que manda é o contexto: verbo, frase e o ensino inteiro da Bíblia — um só Deus (Dt 6:4)."],
+ aviso:["traducao","Tradução: a mesma palavra, sentidos diferentes","A palavra","Elohim pode ser “Deus”, “deuses” ou seres celestiais — quem decide é o contexto, não a palavra isolada. E a maiúscula em “Deus” é escolha de quem traduz: hebraico não tem maiúsculas.","Gênesis 1:1 (verbo singular) × Êxodo 20:3 (“outros deuses”). Confira os dois."],
+ rel:["yhwh","bara"]},
+{id:"yhwh",lang:"hebraico",w:"יהוה",tr:"YHWH (o Nome)",pron:"pronúncia original perdida — veja o aviso",strong:"H3068",
+ gloss:"O nome pessoal de Deus, o Deus da aliança com Israel",
+ campo:["nome pessoal, não título genérico: como “Deus” é o que ele é, YHWH é quem ele é para o seu povo","ligado a Êxodo 3:14: “Eu sou o que sou” (ehyeh asher ehyeh) — o Deus que é e que está presente"],
+ refs:[["exodus",3,15,"Êxodo 3:15","“Este é o meu nome para sempre”: o nome é apresentado a Moisés."],
+       ["genesis",2,4,"Gênesis 2:4","YHWH Elohim: o nome pessoal junto de Elohim, Deus Criador próximo."],
+       ["psalms",83,18,"Salmos 83:18","“Tu, cujo nome é o Senhor (YHWH), és o Altíssimo.”"],
+       ["isaiah",42,8,"Isaías 42:8","“Eu sou o Senhor (YHWH); este é o meu nome.”"]],
+ trad:"A maioria das traduções em português escreve “SENHOR”, geralmente em maiúsculas, seguindo o costume judaico antigo de não pronunciar o Nome e ler Adonai (“meu Senhor”) no lugar. Quando você vê SENHOR em maiúsculas no Antigo Testamento, quase sempre atrás está YHWH.",
+ passos:["“O nome certo é Jeová, e quem não usa está errado.” Ou o contrário: “É Javé, e Jeová é invenção.”",
+ "O hebraico antigo era escrito só com consoantes: Y-H-W-H. A pronúncia exata se perdeu porque, por reverência, o povo deixou de pronunciar o Nome e lia Adonai. “Jeová” nasceu na Idade Média, juntando as consoantes YHWH com as vogais de Adonai — é uma forma histórica, não a pronúncia original. “Javé” (Yahweh) é a reconstrução que a maioria dos estudiosos considera mais provável, mas continua sendo reconstrução.",
+ "Nenhuma das duas formas é “a pronúncia original garantida”. O fato bíblico é o Nome e o que ele revela: o Deus que é, que está presente e guarda a aliança. Brigar pela vogal e perder o Deus do Nome é trocar o essencial pelo detalhe."],
+ aviso:["debate","Debate: a pronúncia do Nome não é certeza","O que se sabe","As consoantes são YHWH. A pronúncia original se perdeu; “Javé/Yahweh” é reconstrução provável dos estudiosos e “Jeová” é forma medieval (consoantes + vogais de Adonai). Nenhuma é certeza.","Êxodo 3:14-15 apresenta o Nome e o seu sentido: o Deus que é e está presente."],
+ rel:["elohim","hesed"]},
+{id:"bara",lang:"hebraico",w:"בָּרָא",tr:"bara",pron:"ba-RA",strong:"H1254",
+ gloss:"Criar — verbo usado só com Deus como sujeito",
+ campo:["criar, produzir algo novo pelo poder de Deus","no uso bíblico, só Deus é sujeito de bara: homem “faz” (asah) e “forma” (yatsar), mas só Deus “cria” assim"],
+ refs:[["genesis",1,1,"Gênesis 1:1","“Deus criou (bara) os céus e a terra.”"],
+       ["genesis",1,27,"Gênesis 1:27","“Criou Deus o homem à sua imagem” — bara três vezes no versículo."],
+       ["psalms",51,10,"Salmos 51:10","“Cria (bara) em mim um coração puro”: o mesmo verbo para renovação interior."],
+       ["isaiah",43,1,"Isaías 43:1","“Assim diz o Senhor, que te criou (bara), ó Jacó.”"]],
+ trad:"Sai quase sempre “criar”. O detalhe que a tradução não mostra: bara nunca tem um ser humano como sujeito. Quando a Bíblia quer dizer que alguém fez ou formou algo, usa outros verbos.",
+ passos:["“Bara significa criar do nada, então cada uso prova a criação do nada.”",
+ "Bara diz quem cria (só Deus) e que é obra dele — mas a palavra, sozinha, não diz de que material, nem se houve material. Em Salmos 51:10, Deus “cria” um coração puro numa pessoa que já existia. A criação a partir do nada é ensino do conjunto da Bíblia (por exemplo, Hebreus 11:3: o visível não veio do que se vê), não de uma palavra isolada.",
+ "Bara aponta para o Criador soberano: criar é coisa que só Deus faz. Para afirmar “do nada”, junte os textos — não force uma palavra a dizer mais do que ela diz."],
+ aviso:["termo","Termo: o que a palavra diz e o que ela não diz","A palavra","Bara garante: só Deus cria assim. Bara não garante, sozinho: o material usado em cada caso. Isso é questão de contexto e do ensino inteiro.","Gênesis 1:1 e Salmos 51:10 usam o mesmo verbo em situações diferentes."],
+ rel:["elohim","ruach"]},
+{id:"ruach",lang:"hebraico",w:"רוּחַ",tr:"ruach",pron:"RU-ach (o “ch” é gutural, como um r raspado)",strong:"H7307",
+ gloss:"Vento, fôlego, espírito — conforme o contexto",
+ campo:["vento (o ar em movimento)","fôlego, respiração, vida","espírito: do homem, e o Espírito de Deus (Ruach Elohim, Ruach YHWH)"],
+ refs:[["genesis",1,2,"Gênesis 1:2","“O Espírito de Deus (Ruach Elohim) pairava sobre as águas.”"],
+       ["ezekiel",37,9,"Ezequiel 37:9-10","“Vem dos quatro ventos, ó fôlego (ruach), e assopra sobre estes mortos” — vento, fôlego e Espírito no mesmo capítulo."],
+       ["psalms",104,30,"Salmos 104:30","“Envias o teu Espírito (ruach), e eles são criados.”"],
+       ["isaiah",11,2,"Isaías 11:2","“Repousará sobre ele o Espírito do Senhor.”"]],
+ trad:"O tradutor decide entre “vento”, “fôlego” e “Espírito” — e a maiúscula em Espírito é decisão editorial, porque o hebraico não tem maiúsculas. Em Ezequiel 37, o mesmo capítulo usa ruach nos três sentidos: a tradução precisa escolher a cada vez, e o leitor atento percebe o jogo de palavras que o português perde.",
+ passos:["“Ruach é sempre o Espírito Santo como pessoa.” Ou: “É só vento, não tem pessoa nenhuma.”",
+ "Ruach é uma palavra com campo largo: vento, fôlego e espírito. Em Gênesis 1:2 é o Espírito de Deus agindo na criação; em outros textos é vento comum ou o fôlego da vida. Quem decide é o contexto de cada frase — e a doutrina do Espírito Santo vem do conjunto da Bíblia, principalmente do Novo Testamento, não de uma palavra só.",
+ "Não force ruach a ser sempre a mesma coisa. Leia o contexto: se é o Espírito de Deus, o texto mostra Deus agindo, falando e dando vida; se é vento, é vento."],
+ aviso:["traducao","Tradução: vento, fôlego ou Espírito?","A palavra","Ruach cobre os três sentidos. A tradução escolhe um por vez, e a maiúscula de “Espírito” é decisão de quem edita — o original não marca isso.","Ezequiel 37:9-14 usa ruach como vento, fôlego e Espírito no mesmo trecho."],
+ rel:["pneuma","nephesh"]},
+{id:"hesed",lang:"hebraico",w:"חֶסֶד",tr:"hesed",pron:"HE-sed (o “h” inicial é gutural)",strong:"H2617",
+ gloss:"Amor leal: bondade fiel que age, amor de aliança",
+ campo:["amor leal e fiel, que não desiste","misericórdia e bondade em ação, não só sentimento","a fidelidade de Deus à aliança — e a lealdade que ele espera do povo"],
+ refs:[["exodus",34,6,"Êxodo 34:6","Deus se apresenta: “cheio de compaixão, tardio em irar-se e grande em hesed e fidelidade.”"],
+       ["psalms",136,1,"Salmos 136:1","“O seu hesed dura para sempre” — o refrão repetido em todo o salmo."],
+       ["ruth",1,8,"Rute 1:8","Noemi pede que o Senhor trate as noras com hesed, como elas trataram os mortos e a ela."],
+       ["hosea",6,6,"Oseias 6:6","“Misericórdia (hesed) quero, e não sacrifício.”"]],
+ trad:"Não há uma palavra portuguesa que cubra hesed inteiro. As traduções alternam “misericórdia”, “bondade”, “amor fiel”, “benignidade”, “amor leal”. Cada uma mostra um lado; nenhuma mostra todos. Por isso hesed é das palavras mais estudadas do Antigo Testamento.",
+ passos:["“Hesed é misericórdia: Deus ter pena da gente.”",
+ "Hesed é mais forte que pena: é amor com compromisso, que age e permanece. Rute mostra hesed ficando com Noemi quando podia ir embora; Deus mostra hesed guardando a aliança geração após geração (Sl 136). Sentimento sem ação não é hesed; ação leal, sim.",
+ "Quando ler “misericórdia” ou “bondade” falando de Deus, lembre: atrás pode estar hesed — o amor leal que não desiste do seu povo. E é esse amor que Deus pede de volta (Os 6:6; Mq 6:8)."],
+ rel:["agape","shalom"]},
+{id:"shalom",lang:"hebraico",w:"שָׁלוֹם",tr:"shalom",pron:"sha-LOM",strong:"H7965",
+ gloss:"Paz como plenitude: tudo inteiro, no lugar, florescendo",
+ campo:["paz, ausência de guerra e conflito","bem-estar, saúde, prosperidade, segurança","plenitude e integridade: nada quebrado, nada faltando (da raiz de “estar completo/inteiro”)"],
+ refs:[["numbers",6,26,"Números 6:26","A bênção sacerdotal termina: “e te dê a paz (shalom)”."],
+       ["isaiah",9,6,"Isaías 9:6","O menino é chamado “Príncipe da Paz” (Sar-Shalom)."],
+       ["jeremiah",29,7,"Jeremias 29:7","“Procurai a paz (shalom) da cidade” — os exilados deviam buscar o bem da Babilônia."],
+       ["psalms",122,6,"Salmos 122:6","“Orai pela paz (shalom) de Jerusalém.”"]],
+ trad:"Sai quase sempre “paz”. Mas a nossa palavra “paz” costuma ser só “sem briga, sem guerra”. Shalom é positivo: é a vida inteira funcionando — corpo, família, cidade e relação com Deus em ordem.",
+ passos:["“Paz é só não ter guerra nem problema.”",
+ "Shalom é plenitude: em Jeremias 29:7, Deus manda os exilados buscarem o shalom da cidade onde estavam presos — o bem-estar inteiro dela, porque “no shalom dela estará o vosso shalom”. Não é fugir do problema; é a vida florescendo mesmo no exílio.",
+ "O Príncipe da Paz (Is 9:6) não traz só silêncio de armas: traz o reino onde tudo é restaurado. E a bênção de Números 6:26 pede esse shalom inteiro sobre você."],
+ rel:["hesed","torah"]},
+{id:"torah",lang:"hebraico",w:"תּוֹרָה",tr:"torah",pron:"to-RA",strong:"H8451",
+ gloss:"Instrução, ensino — a orientação de Deus para a vida",
+ campo:["instrução, ensino (de um pai, de um sábio, de Deus)","a Lei de Moisés, os cinco primeiros livros","a orientação inteira de Deus, que o salmista ama (Sl 119)"],
+ refs:[["psalms",19,7,"Salmos 19:7","“A lei (torah) do Senhor é perfeita e restaura a alma.”"],
+       ["psalms",119,97,"Salmos 119:97","“Quanto amo a tua lei (torah)! É a minha meditação todo o dia.”"],
+       ["proverbs",1,8,"Provérbios 1:8","“Não deixes a instrução (torah) de tua mãe” — torah também é ensino de mãe."],
+       ["joshua",1,8,"Josué 1:8","“Medita neste livro da lei (torah) de dia e de noite.”"]],
+ trad:"Sai “lei” na maioria das traduções — e aí mora um problema: “lei” em português soa regra fria, tribunal e castigo. Torah é instrução de Pai: o caminho ensinado para viver bem. No Novo Testamento, o grego nomos traduz torah, e o mesmo cuidado vale.",
+ passos:["“Lei é um monte de regras que Deus deu para prender o povo — e o cristão não tem nada com isso.”",
+ "Torah é ensino: em Provérbios 1:8 é a instrução da mãe; no Salmo 119 é o que o salmista ama e guarda no coração. Deus libertou Israel primeiro (Êx 20:2) e depois ensinou como viver livre. Regra sem o Pai vira peso; instrução do Pai é caminho de vida.",
+ "Leia “lei” no Antigo Testamento lembrando “instrução”. A pergunta muda: não é “o que é proibido?”, e sim “o que o Pai está ensinando aqui?”."],
+ aviso:["termo","Termo: “lei” pode enganar o leitor de hoje","A palavra","Torah é instrução/ensino. Traduzir só por “lei” esconde o tom de ensino e amor que a palavra tem no hebraico (Sl 119:97).","Provérbios 1:8: torah é a instrução da mãe. Salmos 19:7: a torah restaura a alma."],
+ rel:["shalom","logos"]},
+{id:"nephesh",lang:"hebraico",w:"נֶפֶשׁ",tr:"nephesh",pron:"NE-fesh",strong:"H5315",
+ gloss:"Ser vivo, vida, pessoa — a vida inteira, não uma peça separada",
+ campo:["ser vivo (homem e animais: Gn 1:20; 2:7)","vida, pessoa, eu mesmo (“minha nephesh” = eu)","garganta, apetite, desejo (o sentido mais concreto e antigo)"],
+ refs:[["genesis",2,7,"Gênesis 2:7","“O homem se tornou alma vivente (nephesh chayyah)” — tornou-se, não recebeu uma peça."],
+       ["genesis",1,20,"Gênesis 1:20","Os animais também são chamados nephesh chayyah, seres viventes."],
+       ["leviticus",17,11,"Levítico 17:11","“A vida (nephesh) da carne está no sangue.”"],
+       ["psalms",42,1,"Salmos 42:1","“A minha alma (nephesh) tem sede de Deus” — eu inteiro tenho sede."]],
+ trad:"Sai “alma”, “vida”, “ser vivente”, “pessoa”, conforme o contexto. O problema é que “alma” em português carrega a ideia grega de uma parte imortal presa num corpo. Nephesh não é isso: é o ser vivo inteiro, corpo e vida juntos.",
+ passos:["“O homem tem uma alma imortal dentro do corpo, e é isso que nephesh significa.”",
+ "Em Gênesis 2:7, o homem não recebe uma nephesh: ele se torna nephesh chayyah, um ser vivo — a mesma expressão usada para os animais em Gênesis 1:20. Nephesh é a vida inteira da pessoa, com fome, sede e desejo (Sl 42:1). O que a Bíblia ensina sobre vida após a morte vem de outros textos e do conjunto, não desta palavra sozinha.",
+ "Leia “alma” no Antigo Testamento como “vida, pessoa inteira”. Isso muda a leitura: Deus não salva uma peça sua; ele restaura você inteiro."],
+ aviso:["debate","Debate: antropologia é tema estudado e debatido","O cuidado","Como corpo, alma e espírito se relacionam é debatido entre estudiosos e tradições. O fato da palavra é este: nephesh é o ser vivo inteiro, também usado para animais.","Gênesis 2:7 (o homem se torna nephesh) e Gênesis 1:20 (animais são nephesh)."],
+ rel:["ruach"]},
+{id:"ezer",lang:"hebraico",w:"עֵזֶר",tr:"ezer",pron:"E-zer",strong:"H5828",
+ gloss:"Ajuda forte, socorro — palavra usada também para Deus",
+ campo:["ajuda, socorro, apoio forte","usada para Deus como socorro de Israel (Sl 121:1-2)","em Gênesis 2:18, com kenegdo: “correspondente a ele, face a face”"],
+ refs:[["genesis",2,18,"Gênesis 2:18","“Far-lhe-ei uma auxiliadora (ezer) que lhe seja idônea (kenegdo, correspondente).”"],
+       ["psalms",121,1,"Salmos 121:1-2","“De onde me virá o socorro (ezer)? O meu socorro vem do Senhor.”"],
+       ["exodus",18,4,"Êxodo 18:4","Eliézer: “o Deus de meu pai foi meu socorro (ezer)”."],
+       ["deuteronomy",33,7,"Deuteronômio 33:7","“Sê tu, Senhor, o seu socorro (ezer)” — oração por Judá."]],
+ trad:"Em Gênesis 2:18 sai “auxiliadora” — e em português “auxiliar” soa menor, ajudante de segunda classe. Mas ezer é a palavra do Salmo 121 para o socorro que vem de Deus. Ninguém chama Deus de “ajudante inferior”. E kenegdo é “correspondente, à altura, face a face”.",
+ passos:["“A mulher foi criada como ajudante inferior do homem, está escrito: auxiliadora.”",
+ "Ezer é ajuda forte: é o socorro de Deus em Salmos 121:1-2 e Êxodo 18:4. Junto vem kenegdo: correspondente a ele, frente a frente, à altura. O texto de Gênesis 2 apresenta parceria, não subordinação de valor — os dois à imagem de Deus (Gn 1:27).",
+ "“Auxiliadora” em português engana. No original, a mulher é ezer kenegdo: força que ajuda, correspondente ao homem. O problema que Gênesis 2 resolve é a solidão (“não é bom que o homem esteja só”), não a falta de um empregado."],
+ aviso:["traducao","Tradução: “auxiliadora” soa menor do que o original","A palavra","Ezer é socorro forte, usado para Deus (Sl 121:1-2). Kenegdo é “correspondente, face a face”. A tradução “auxiliadora idônea” não carrega essa força.","Gênesis 2:18-20 e Salmos 121:1-2 usam a mesma palavra ezer."],
+ rel:["hesed"]},
+{id:"almah",lang:"hebraico",w:"עַלְמָה",tr:"'almah",pron:"al-MA",strong:"H5959",
+ gloss:"Jovem em idade de casar (a palavra de Isaías 7:14)",
+ campo:["moça jovem, em idade de casar","não é o termo técnico para virgem — esse é betulah (H1330), embora betulah também dependa do contexto","a tradução grega antiga (Septuaginta) verteu por parthenos, “virgem”, séculos antes de Jesus"],
+ refs:[["isaiah",7,14,"Isaías 7:14","“Eis que a jovem ('almah) conceberá e dará à luz um filho: Emanuel.”"],
+       ["genesis",24,43,"Gênesis 24:43","Rebeca é chamada 'almah junto ao poço."],
+       ["exodus",2,8,"Êxodo 2:8","A irmã de Moisés, ainda menina-moça, é 'almah."],
+       ["matthew",1,23,"Mateus 1:23","Mateus cita Isaías pela tradução grega antiga: parthenos, “a virgem”."]],
+ trad:"As traduções em português se dividem: umas trazem “virgem” (seguindo a Septuaginta e Mateus), outras “jovem” ou “donzela” (seguindo o hebraico de Isaías). As duas escolhas têm razão de tradução — o que não pode é esconder que a palavra tem esse campo de sentido.",
+ passos:["“'Almah significa virgem e pronto” — ou: “'almah não tem nada de virgem, então Mateus errou.”",
+ "'Almah é a jovem em idade de casar; no mundo da Bíblia, esperava-se que fosse virgem, mas a palavra em si não é o termo técnico (betulah). A Septuaginta, tradução judaica feita séculos antes de Jesus, já verteu Isaías 7:14 por parthenos, “virgem” — e é essa tradução antiga que Mateus cita. No contexto de Isaías, o sinal era para o rei Acaz (Is 7:10-16); Mateus lê o cumprimento maior em Jesus.",
+ "Nem “a palavra prova tudo sozinha” nem “Mateus inventou”. Há um sinal no tempo de Acaz e um cumprimento em Cristo, ligado por uma tradução judaica antiga. A Defesa aprofunda este tema passo a passo."],
+ aviso:["traducao","Tradução: 'almah tem mais de um sentido","A palavra","'Almah é a jovem solteira em idade de casar — não é o termo técnico betulah. A Septuaginta já verteu por parthenos, “virgem”, séculos antes de Jesus.","Isaías 7:14 no contexto do rei Acaz (Is 7:10-16); Mateus 1:23 cita a tradução grega antiga."],
+ rel:["yhwh"],defesa:"isaias-7-14"},
+{id:"nacham",lang:"hebraico",w:"נָחַם",tr:"nacham",pron:"na-CHAM (o “ch” é gutural)",strong:"H5162",
+ gloss:"Lamentar, consolar, mudar de atitude — conforme a forma e o contexto",
+ campo:["lamentar-se, arrepender-se, mudar de atitude (a forma de Gn 6:6)","consolar, confortar (a forma de Is 40:1: “consolai, consolai o meu povo”)","o mesmo verbo serve para o luto de Deus e para o consolo que ele dá"],
+ refs:[["genesis",6,6,"Gênesis 6:6","“Arrependeu-se (nacham) o Senhor de haver feito o homem” — lamentou profundamente."],
+       ["1-samuel",15,29,"1 Samuel 15:29","“Deus não é homem, para que se arrependa (nacham)” — no mesmo capítulo do v.11."],
+       ["numbers",23,19,"Números 23:19","“Deus não é homem, para que minta, nem filho do homem, para que se arrependa.”"],
+       ["isaiah",40,1,"Isaías 40:1","“Consolai (nachamu), consolai o meu povo” — o mesmo verbo, outra forma."]],
+ trad:"Sai “arrependeu-se” em Gênesis 6:6 e “consolai” em Isaías 40:1 — o mesmo verbo hebraico. Em português, “arrependeu-se” sugere erro reconhecido; nacham é mais largo: lamentar, pesar, mudar de atitude diante do que o homem fez.",
+ passos:["“Deus se arrependeu, então Deus errou e mudou de ideia como a gente.”",
+ "É o mesmo verbo nacham nos dois lados: Gênesis 6:6 (Deus lamenta a maldade humana) e 1 Samuel 15:29 (Deus não se arrepende como homem). A Bíblia usa linguagem humana para falar de Deus — o termo de estudo é antropopatismo — mostrando que ele leva o pecado a sério e age, sem deixar de ser fiel ao seu caráter e às suas promessas (Nm 23:19).",
+ "Não é Deus errando; é Deus reagindo de verdade ao mal, sem mudar quem ele é. O mesmo capítulo, 1 Samuel 15, usa os dois sentidos — leia os dois versículos juntos."],
+ aviso:["termo","Termo: o mesmo verbo, dois sentidos","A palavra","É o mesmo verbo hebraico nacham (lamentar, mudar de atitude; também consolar) nos dois lados — a tradução “arrependeu-se” sozinha engana.","Gênesis 6:6 e 1 Samuel 15:11 × Números 23:19 e 1 Samuel 15:29 — o mesmo capítulo usa os dois sentidos."],
+ rel:["hesed"],defesa:"deus-arrepende"},
+{id:"malku",lang:"aramaico",w:"מַלְכוּ",tr:"malku",pron:"mal-KU",strong:"H4437",
+ gloss:"Reino, reinado, domínio — o reino de Daniel 2:44",
+ campo:["reino, reinado, domínio de um rei","em Daniel, o reino que Deus levanta e que não passa a outro povo","cognata do hebraico malkut: a mesma família de palavra nas duas línguas"],
+ refs:[["daniel",2,44,"Daniel 2:44","“O Deus do céu levantará um reino (malku) que não será destruído.”"],
+       ["daniel",7,14,"Daniel 7:14","Ao Filho do Homem “foi dado domínio, glória e reino (malku)”."],
+       ["daniel",4,3,"Daniel 4:3","“O seu reino (malku) é reino eterno” — confissão de Nabucodonosor."],
+       ["daniel",7,27,"Daniel 7:27","“O reino (malku) será dado ao povo dos santos do Altíssimo.”"]],
+ trad:"Sai “reino”. O detalhe: Daniel 2:44 está no trecho em aramaico do livro (2:4b–7:28), a língua franca dos impérios. Malku é reinado em ação — o governo de Deus se impondo na história — e não só um lugar no mapa ou no céu.",
+ passos:["“Reino de Deus é um lugar para onde a gente vai depois de morrer, só isso.”",
+ "Em Daniel, malku é o reinado que Deus levanta no meio dos impérios humanos: a pedra que esmiúça a estátua (Dn 2:44-45) e o domínio dado ao Filho do Homem (Dn 7:14). Jesus anuncia esse mesmo reino chegando (Mc 1:15) e ensina a orar “venha o teu reino” (Mt 6:10) — governo de Deus agindo já, e um dia em plenitude.",
+ "Reino é, primeiro, Deus reinando. Lugar e futuro fazem parte, mas o coração da palavra é governo: quem manda, e sobre quem."],
+ aviso:["misto","Leia separado: língua e data de Daniel são debatidas","O cuidado","Daniel 2:4b–7:28 está em aramaico — fato observável no texto. Quem escreveu Daniel e quando é debatido (tradicional: séc. VI a.C.; crítica majoritária: forma final aprox. 167–164 a.C.). O aramaico, sozinho, não prova nenhuma das duas.","Hebraico em Daniel 1:1–2:4a, aramaico em 2:4b–7:28, hebraico em 8:1–12:13."],
+ rel:["bar-enash"],dict:"reino-de-deus",defesa:"daniel-aramaico"},
+{id:"bar-enash",lang:"aramaico",w:"בַּר אֱנָשׁ",tr:"bar enash",pron:"bar e-NASH",strong:"H1247 + H606",
+ gloss:"“Filho de homem” — como um ser humano (Daniel 7:13)",
+ campo:["bar: filho; enash: homem, ser humano","em Daniel 7:13, “como um filho de homem”: figura com semelhança humana, vindo com as nuvens do céu","Jesus toma o título em grego, ho huios tou anthropou, “o Filho do Homem”"],
+ refs:[["daniel",7,13,"Daniel 7:13","“Eis que vinha com as nuvens do céu um como filho de homem (bar enash).”"],
+       ["daniel",7,14,"Daniel 7:14","Ele recebe domínio, glória e reino eterno."],
+       ["matthew",8,20,"Mateus 8:20","Jesus se chama “o Filho do Homem” — até sem onde reclinar a cabeça."],
+       ["matthew",26,64,"Mateus 26:64","Diante do sumo sacerdote, Jesus cita Daniel 7:13-14 sobre si mesmo."]],
+ trad:"Sai “filho do homem”. Em Daniel é “como um filho de homem” — semelhança humana diante do Ancião de Dias. Nos Evangelhos vira título definido: “o Filho do Homem”, o nome que Jesus mais usa para si mesmo.",
+ passos:["“Filho do homem é só um jeito de dizer que Jesus era humano, nada demais.”",
+ "Em Daniel 7:13, o bar enash vem com as nuvens do céu — linguagem usada para Deus — e recebe o reino eterno (7:14). É figura humana exaltada, não um homem qualquer. Jesus usa o título juntando humildade (Mt 8:20), sofrimento e glória (Mt 26:64, citando Daniel). Se em Daniel a figura é um indivíduo ou símbolo do povo dos santos, é debatido; Jesus a aplica a si.",
+ "“Filho do Homem” é título de glória e de sofrimento ao mesmo tempo. Quem ouvia Jesus e conhecia Daniel entendia a afirmação — por isso o sumo sacerdote rasgou as vestes (Mt 26:65)."],
+ aviso:["debate","Debate: quem é o bar enash de Daniel 7?","O debate","Estudiosos debatem se, em Daniel, a figura é um indivíduo (o Messias) ou símbolo coletivo do povo dos santos (Dn 7:27). O fato: Jesus aplica Daniel 7:13-14 a si mesmo (Mt 26:64).","Daniel 7:13-14 e 7:27; Mateus 26:64 cita a passagem."],
+ rel:["malku"]},
+{id:"abba",lang:"aramaico",w:"ἀββᾶ",tr:"Abba",pron:"A-ba",strong:"G5",
+ gloss:"Pai — palavra aramaica guardada dentro do grego",
+ campo:["pai, meu pai (forma aramaica enfática de “pai”)","palavra da casa e da família: intimidade com respeito","preservada em aramaico no texto grego, com a tradução ao lado: “Abba, Pai”"],
+ refs:[["mark",14,36,"Marcos 14:36","No Getsêmani: “Abba, Pai, tudo te é possível.”"],
+       ["romans",8,15,"Romanos 8:15","“Recebestes o Espírito de adoção, pelo qual clamamos: Abba, Pai.”"],
+       ["galatians",4,6,"Gálatas 4:6","“Deus enviou o Espírito de seu Filho, que clama: Abba, Pai.”"]],
+ trad:"Os tradutores mantêm “Abba” e acrescentam “Pai”, como o próprio texto grego faz. É aramaico dentro do Novo Testamento: a língua do dia a dia de Jesus, guardada como relíquia da oração dele — e agora, da oração dos filhos adotados.",
+ passos:["“Abba significa ‘papai’, palavra de criancinha, então é só tratar Deus como paizinho sem reverência.”",
+ "Abba é termo familiar de respeito e intimidade: filhos adultos também chamavam o pai assim. Estudos da palavra corrigiram a ideia de que seria só linguagem infantil. Em Marcos 14:36, Jesus diz Abba e, na mesma frase, “não seja o que eu quero, mas o que tu queres”: intimidade e submissão juntas.",
+ "Abba é o Pai perto, sem deixar de ser Pai. A adoção nos dá a palavra de Jesus na boca (Rm 8:15) — com a mesma reverência obediente dele."],
+ aviso:["termo","Termo: “papai” é explicação popular, não o sentido exato","A palavra","Abba é “pai/meu pai” em aramaico, termo familiar e respeitoso, usado também por filhos adultos. Reduzir a “papai de criancinha” é simplificação comum, corrigida pelos estudos da palavra.","Marcos 14:36: “Abba, Pai” com submissão total na mesma oração."],
+ rel:["talitha-cumi"]},
+{id:"talitha-cumi",lang:"aramaico",w:"ταλιθα κουμ",tr:"talitha cumi",pron:"ta-li-TA CU-mi",strong:"G5008 + G2891",
+ gloss:"“Menina, levanta-te” — Jesus falando aramaico em casa",
+ campo:["talitha: menina, moça jovem","qum (cumi, na forma para ela): levanta-te, ergue-te","frase aramaica comum, preservada em letras gregas por Marcos, com tradução"],
+ refs:[["mark",5,41,"Marcos 5:41","“Talitha cumi” — e a filha de Jairo se levanta."],
+       ["mark",7,34,"Marcos 7:34","“Efatá” (abre-te): outra palavra aramaica de Jesus guardada por Marcos."],
+       ["mark",15,34,"Marcos 15:34","Na cruz, Jesus clama em aramaico o Salmo 22:1."]],
+ trad:"Marcos guarda o som original e traduz em seguida: “que quer dizer: Menina, eu te digo, levanta-te”. As traduções em português fazem o mesmo: mantêm talitha cumi e explicam. É uma janela para a língua que Jesus falava em casa.",
+ passos:["“Talitha cumi é uma fórmula mágica, uma palavra de poder especial.”",
+ "É aramaico comum: “menina, levanta-te”. Não há fórmula: há a autoridade de quem fala. Marcos preserva as palavras exatas porque quem ouviu nunca esqueceu o som — como guardamos a frase de alguém amado no momento decisivo. Jesus ensinava em aramaico no dia a dia; o Novo Testamento foi escrito em grego, a língua comum do império, e guarda essas relíquias.",
+ "O poder não está na sílaba, está em Jesus. E o detalhe consola: ele falou com a menina na língua da casa dela, como um pai chamando a filha para acordar."],
+ rel:["abba","maranatha"]},
+{id:"maranatha",lang:"aramaico",w:"μαραναθά",tr:"maranatha",pron:"ma-ra-NA-ta",strong:"G3134",
+ gloss:"“Nosso Senhor, vem!” — a oração aramaica da igreja primitiva",
+ campo:["marana tha: “nosso Senhor, vem!” (súplica)","maran atha: “nosso Senhor veio” (declaração) — a divisão das palavras é debatida","oração guardada em aramaico numa carta em grego para uma igreja grega (Corinto)"],
+ refs:[["1-corinthians",16,22,"1 Coríntios 16:22","Paulo fecha a carta: “Anátema! Maranatha!” — sem traduzir, porque a igreja já conhecia."],
+       ["revelation",22,20,"Apocalipse 22:20","O mesmo clamor em grego: “Amém. Vem, Senhor Jesus!”"]],
+ trad:"Fica “maranatha” sem tradução na maioria das Bíblias, como Paulo escreveu. Ele não traduziu porque a expressão já era conhecida das igrejas — sinal de que era oração antiga, aprendida dos primeiros cristãos de língua aramaica.",
+ passos:["“Maranatha é uma palavra grega difícil, coisa de teólogo.”",
+ "É aramaico, a língua de Jesus e da primeira igreja, guardado dentro de uma carta em grego. A divisão exata é debatida — “nosso Senhor, vem!” ou “nosso Senhor veio” — mas no contexto de 1 Coríntios 16:22, junto de Apocalipse 22:20 (“Vem, Senhor Jesus”), o sentido de súplica pela volta de Cristo é o mais aceito.",
+ "Antes de haver Novo Testamento escrito, já havia uma oração: Maranatha. A igreja nasceu esperando Jesus voltar — e essa espera virou palavra de família."],
+ aviso:["debate","Debate: como dividir maranatha?","O debate","Marana tha (“nosso Senhor, vem!”) ou maran atha (“nosso Senhor veio”): a divisão é debatida. O contexto e Apocalipse 22:20 favorecem a súplica “vem!”.","1 Coríntios 16:22 guarda a palavra em aramaico; Apocalipse 22:20 traz o mesmo clamor em grego."],
+ rel:["talitha-cumi","abba"]},
+{id:"logos",lang:"grego",w:"λόγος",tr:"logos",pron:"LO-gos",strong:"G3056",
+ gloss:"Palavra, discurso, razão — e, em João 1, o Filho eterno",
+ campo:["palavra falada, discurso, mensagem","razão, lógica, conta, relato (daí “lógica”, “diálogo”)","em João 1:1-14, o Logos é pessoa: estava com Deus, era Deus, fez-se carne"],
+ refs:[["john",1,1,"João 1:1","“No princípio era o Verbo (Logos), e o Verbo estava com Deus, e o Verbo era Deus.”"],
+       ["john",1,14,"João 1:14","“E o Verbo se fez carne e habitou entre nós.”"],
+       ["psalms",33,6,"Salmos 33:6","“Pela palavra do Senhor foram feitos os céus” — o pano de fundo hebraico (davar)."],
+       ["hebrews",4,12,"Hebreus 4:12","“A palavra de Deus é viva e eficaz.”"]],
+ trad:"João 1 sai “Verbo” nas traduções clássicas e “Palavra” em outras. “Verbo” guarda o peso de título; “Palavra” mostra o sentido comum. Nenhuma cobre tudo: logos é palavra com razão, a expressão perfeita de Deus.",
+ passos:["“Logos é conceito da filosofia grega que João copiou para impressionar.”",
+ "Logos era palavra comum (palavra, discurso, razão) e também termo filosófico. Mas João enche a palavra de conteúdo bíblico: no princípio (Gn 1:1), Deus criando pela palavra (Sl 33:6), a Palavra que se faz carne (Jo 1:14). Não é filosofia disfarçada: é o Filho eterno apresentado a leitores gregos e judeus ao mesmo tempo.",
+ "Jesus é a Palavra de Deus em pessoa: o que Deus tem a dizer, ele disse em carne. Por isso a fé cristã é ouvir uma Pessoa, não só seguir ideias."],
+ aviso:["termo","Termo: logos é palavra comum e título ao mesmo tempo","A palavra","No grego do dia a dia, logos é palavra/discurso/razão. Em João 1, vira título do Filho. O sentido vem do contexto de João, não da filosofia grega sozinha.","João 1:1-14 define o Logos: eterno, com Deus, Deus, feito carne."],
+ rel:["torah","pistis"]},
+{id:"agape",lang:"grego",w:"ἀγάπη",tr:"agape",pron:"a-GA-pe",strong:"G26",
+ gloss:"Amor que se entrega — o amor de Deus e o mandamento de amar",
+ campo:["amor, afeição, boa vontade (substantivo; o verbo é agapao)","o amor de Deus pelos homens e o amor que ele ordena","nem sempre é amor santo: o verbo é usado até para amar as trevas (Jo 3:19) — o contexto manda"],
+ refs:[["1-john",4,8,"1 João 4:8","“Deus é amor (agape).”"],
+       ["1-corinthians",13,4,"1 Coríntios 13:4-7","O retrato do agape: paciente, benigno, tudo sofre, tudo crê."],
+       ["romans",5,8,"Romanos 5:8","“Deus prova o seu amor (agape) para conosco: Cristo morreu por nós, sendo nós ainda pecadores.”"],
+       ["matthew",5,44,"Mateus 5:44","“Amai (agapate) os vossos inimigos.”"]],
+ trad:"Sai “amor”. O cuidado: em português, amor pode ser sentimento passageiro. Agape, no uso do Novo Testamento, é amor que age e se entrega — medido pela cruz (Rm 5:8), não pelo coração acelerado.",
+ passos:["“Agape é o amor divino e phileo é o amor humano inferior; cada palavra grega tem seu nível.”",
+ "A divisão rígida não se sustenta: agapao é usado para quem amou as trevas (Jo 3:19) e para Demas, que amou o presente século (2Tm 4:10); phileo é usado para o Pai que ama o Filho (Jo 5:20). As palavras se sobrepõem; quem decide o sentido é o contexto, não uma escada de palavras.",
+ "Agape é grande não pela sílaba, mas pelo uso: é o amor de Deus mostrado na cruz e ordenado até para inimigos (Mt 5:44). Amor que se entrega, não só que se sente."],
+ aviso:["termo","Termo: cuidado com a “escada” dos amores gregos","A explicação comum","“Agape divino × phileo humano” é simplificação de pregador: o uso real das palavras se sobrepõe (Jo 3:19; Jo 5:20). Contexto manda.","João 3:19 usa agapao para amar as trevas; João 5:20 usa phileo para o Pai amar o Filho."],
+ rel:["hesed","charis"]},
+{id:"charis",lang:"grego",w:"χάρις",tr:"charis",pron:"CA-ris (o “c” é aspirado, quase um r gutural)",strong:"G5485",
+ gloss:"Graça: favor imerecido, dom, e também gratidão",
+ campo:["graça, favor não merecido","dom, presente, benefício recebido","gratidão (Lc 17:9: “terá gratidão — charis — ao servo?”)"],
+ refs:[["ephesians",2,8,"Efésios 2:8","“Pela graça (charis) sois salvos, por meio da fé.”"],
+       ["luke",1,30,"Lucas 1:30","“Achaste graça (charis) diante de Deus”, diz o anjo a Maria."],
+       ["titus",2,11,"Tito 2:11-12","“A graça de Deus se manifestou… ensinando-nos a renunciar à impiedade.”"],
+       ["romans",6,14,"Romanos 6:14","“Não estais debaixo da lei, mas debaixo da graça.”"]],
+ trad:"Sai “graça”. Em português, graça também é beleza, humor e nome de pessoa — mas no Novo Testamento é favor que não se merece e não se compra. Maria “achou graça”: recebeu favor, não apresentou mérito (Lc 1:30).",
+ passos:["“Graça é Deus fechando os olhos: posso viver como quiser.”",
+ "Charis é favor imerecido que salva (Ef 2:8) e que ensina: Tito 2:11-12 diz que a graça educa a renunciar à impiedade. Quem usa a graça como licença ainda não entendeu a palavra — Paulo responde isso em Romanos 6:1-2: “de modo nenhum!”.",
+ "Graça é presente que transforma: não se ganha, não se paga — e quem recebe, muda de vida."],
+ rel:["agape","pistis"],dict:"graca"},
+{id:"pistis",lang:"grego",w:"πίστις",tr:"pistis",pron:"PIS-tis",strong:"G4102",
+ gloss:"Fé: confiança que se apoia — e também fidelidade",
+ campo:["fé, confiança, crença que se apoia em alguém","fidelidade, lealdade de quem é confiável","o conteúdo da fé, “a fé” uma vez entregue (Jd 3)"],
+ refs:[["hebrews",11,1,"Hebreus 11:1","“A fé (pistis) é a certeza das coisas que se esperam.”"],
+       ["romans",1,17,"Romanos 1:17","“O justo viverá pela fé (pistis).”"],
+       ["james",2,17,"Tiago 2:17","“A fé, se não tiver obras, é morta em si mesma.”"],
+       ["galatians",2,20,"Gálatas 2:20","“Vivo pela fé no Filho de Deus” — tradução debatida, veja o aviso."]],
+ trad:"Sai “fé”. Em português, fé pode soar só concordar com uma ideia. Pistis é confiança que se apoia com peso — como o hebraico batach, encostar-se — e também a fidelidade de quem merece confiança. Por isso fé e obediência andam juntas (Tg 2:17).",
+ passos:["“Fé é acreditar forte, sem agir; obra é outra coisa.”",
+ "Pistis é confiança viva: Hebreus 11 mostra a fé agindo em cada exemplo — Noé constrói, Abraão sai, Moisés escolhe. Tiago 2:17 chama de morta a fé que não age. Não é fé contra obras: é fé que, de tão viva, frutifica.",
+ "Fé bíblica é apoiar-se em Deus e andar. Quem só concorda com a cabeça tem opinião; pistis tem direção."],
+ aviso:["debate","Debate: “fé em Cristo” ou “fidelidade de Cristo”?","O debate","Em textos como Gálatas 2:20, a gramática grega (pistis + genitivo) permite “fé no Filho” ou “fidelidade do Filho” — estudiosos debatem. As traduções em português costumam trazer “fé em”.","Gálatas 2:20 e Romanos 3:22 são os textos mais discutidos. A salvação pela graça mediante a fé não depende dessa escolha."],
+ rel:["charis","logos"],dict:"fe"},
+{id:"ekklesia",lang:"grego",w:"ἐκκλησία",tr:"ekklesia",pron:"e-kle-SI-a",strong:"G1577",
+ gloss:"Assembleia, congregação — o povo reunido, não o prédio",
+ campo:["assembleia, reunião convocada (uso comum grego)","a assembleia de Israel no deserto (At 7:38, seguindo a Septuaginta)","a igreja: o povo de Deus reunido em Cristo, local e universal"],
+ refs:[["matthew",16,18,"Mateus 16:18","“Edificarei a minha igreja (ekklesia).”"],
+       ["acts",19,32,"Atos 19:32","Em Éfeso, a multidão confusa também é chamada ekklesia: assembleia."],
+       ["acts",7,38,"Atos 7:38","Estêvão chama Israel no deserto de ekklesia, a congregação."],
+       ["1-corinthians",12,27,"1 Coríntios 12:27","“Vós sois o corpo de Cristo” — a igreja é gente, corpo."]],
+ trad:"Sai “igreja”. O problema é que “igreja” em português virou prédio, placa e denominação. Ekklesia é assembleia de pessoas: em Atos 19, até a multidão pagã em tumulto é ekklesia. A igreja de Jesus é o povo que ele reúne e edifica (Mt 16:18).",
+ passos:["“Ekklesia significa ‘chamados para fora’, então igreja é quem saiu do mundo e se fechou.”",
+ "A etimologia (ek, para fora + kaleo, chamar) é explicação comum de pregador, mas significado de palavra vem do uso, não da origem: no uso grego e bíblico, ekklesia é assembleia reunida — inclusive a assembleia civil de Éfeso (At 19:32,39,41). Jesus edifica um povo, não um esconderijo.",
+ "Igreja é gente reunida em Cristo, enviada ao mundo (Jo 17:18), não prédio nem clube fechado. Você não “vai à ekklesia” como quem vai a um lugar: você é parte dela."],
+ aviso:["termo","Termo: etimologia não é significado","A explicação comum","“Chamados para fora” vem da origem das sílabas, não do uso da palavra. No uso real, ekklesia é assembleia/congregação — Atos 19 usa para a multidão de Éfeso.","Atos 19:32,39,41 e Atos 7:38 mostram o uso comum da palavra."],
+ rel:["pneuma"]},
+{id:"metanoia",lang:"grego",w:"μετάνοια",tr:"metanoia",pron:"me-TA-noi-a",strong:"G3341",
+ gloss:"Arrependimento: mudança de mente e de direção",
+ campo:["mudança de mente, de entendimento","arrependimento que vira a direção da vida (o hebraico shuv, voltar, está atrás)","fruto visível: obras dignas do arrependimento (At 26:20)"],
+ refs:[["matthew",3,2,"Mateus 3:2","João Batista: “Arrependei-vos (metanoeite), porque é chegado o reino.”"],
+       ["acts",2,38,"Atos 2:38","Pedro: “Arrependei-vos e sede batizados.”"],
+       ["acts",26,20,"Atos 26:20","“Que se arrependessem e se convertessem a Deus, praticando obras dignas.”"],
+       ["romans",2,4,"Romanos 2:4","“A bondade de Deus te leva ao arrependimento (metanoia).”"]],
+ trad:"Sai “arrependimento”. Em português, arrepender-se pode ser só sentir remorso. Metanoia é mudar a mente e, com ela, o caminho — como quem andava para um lado e vira. Por isso vem sempre com fruto (Mt 3:8).",
+ passos:["“Arrependimento é chorar e se sentir mal pelo pecado.”",
+ "Sentir mal pode acompanhar, mas metanoia é virar: mente nova, direção nova. Judas sentiu remorso e se enforcou (Mt 27:3-5, outra palavra, metamelomai); Pedro chorou e voltou para Jesus (Lc 22:62; Jo 21). A bondade de Deus é que conduz a essa virada (Rm 2:4).",
+ "Arrepender-se é trocar de caminho, não só de sentimento. O fruto mostra a virada (At 26:20)."],
+ rel:["pistis","charis"],dict:"arrependimento"},
+{id:"parakletos",lang:"grego",w:"παράκλητος",tr:"parakletos",pron:"pa-RA-kle-tos",strong:"G3875",
+ gloss:"O chamado para junto: Consolador, Ajudador, Advogado",
+ campo:["quem é chamado para ficar ao lado e ajudar","consolador, encorajador, ajudador","advogado, defensor (1Jo 2:1, falando de Jesus)"],
+ refs:[["john",14,16,"João 14:16","“Ele vos dará outro Consolador (parakletos), para estar convosco para sempre.”"],
+       ["john",14,26,"João 14:26","“O Consolador, o Espírito Santo, vos ensinará todas as coisas.”"],
+       ["john",16,7,"João 16:7","“Se eu não for, o Consolador não virá a vós.”"],
+       ["1-john",2,1,"1 João 2:1","“Temos um Advogado (parakletos) junto ao Pai, Jesus Cristo, o justo.”"]],
+ trad:"As traduções alternam “Consolador”, “Ajudador”, “Advogado”, “Defensor” — nenhuma palavra portuguesa cobre parakletos inteiro. Jesus promete “outro” parakletos (Jo 14:16): outro da mesma espécie que ele, que também é nosso Advogado (1Jo 2:1).",
+ passos:["“Consolador é só quem enxuga lágrima quando estou triste.”",
+ "Parakletos é quem é chamado para o lado: consola, ensina (Jo 14:26), convence (Jo 16:8), intercede (Rm 8:26) e defende. É o Espírito Santo como presença de Jesus com os discípulos para sempre — não um sentimento, uma Pessoa.",
+ "Você não está sozinho: o Ajudador está ao lado, ensinando e defendendo. Consolo é parte; companhia e defesa são o todo."],
+ rel:["pneuma","agape"],dict:"espirito-santo"},
+{id:"pneuma",lang:"grego",w:"πνεῦμα",tr:"pneuma",pron:"PNEU-ma (o “p” inicial quase não soa)",strong:"G4151",
+ gloss:"Vento, fôlego, espírito — o par grego do hebraico ruach",
+ campo:["vento, ar em movimento","fôlego, respiração","espírito: do homem, e o Espírito Santo (Pneuma Hagion)"],
+ refs:[["john",3,8,"João 3:8","“O vento (pneuma) sopra onde quer… assim é todo o que é nascido do Espírito (pneuma)” — o jogo de palavras de Jesus."],
+       ["john",20,22,"João 20:22","Jesus soprou sobre eles: “Recebei o Espírito Santo.”"],
+       ["acts",2,2,"Atos 2:2-4","Som como de vento impetuoso; todos cheios do Espírito Santo."],
+       ["romans",8,16,"Romanos 8:16","“O próprio Espírito testifica com o nosso espírito.”"]],
+ trad:"Sai “espírito” ou “Espírito”, e “vento” em João 3:8 — onde Jesus faz trocadilho com a mesma palavra: o pneuma-vento sopra, e o pneuma-Espírito regenera. Em português o trocadilho some; sabendo a palavra, você o recupera.",
+ passos:["“Espírito é uma força, uma energia, não uma pessoa.”",
+ "Pneuma pode ser vento e fôlego, mas o Espírito Santo, no Novo Testamento, fala (At 13:2), ensina (Jo 14:26), intercede (Rm 8:26), pode ser entristecido (Ef 4:30) e é chamado “outro Consolador” como Jesus (Jo 14:16). Força não se entristece; pessoa, sim.",
+ "O Espírito é Deus presente e pessoal: o mesmo fôlego que deu vida na criação (Gn 1:2; Jo 20:22) agora habita nos filhos."],
+ rel:["ruach","parakletos"],dict:"espirito-santo"},
+{id:"kairos",lang:"grego",w:"καιρός",tr:"kairos",pron:"KAI-ros",strong:"G2540",
+ gloss:"O tempo oportuno, a estação certa — o momento de Deus",
+ campo:["tempo oportuno, ocasião, estação própria","o momento decisivo preparado por Deus (Mc 1:15)","diferente de chronos (duração, tempo que passa) — mas os usos se sobrepõem"],
+ refs:[["mark",1,15,"Marcos 1:15","“O tempo (kairos) está cumprido, e o reino de Deus está próximo.”"],
+       ["ecclesiastes",3,1,"Eclesiastes 3:1","“Tudo tem o seu tempo determinado” — a Septuaginta usa kairos."],
+       ["ephesians",5,16,"Efésios 5:16","“Remindo o tempo (kairos), porque os dias são maus.”"],
+       ["galatians",6,10,"Gálatas 6:10","“Enquanto temos oportunidade (kairos), façamos o bem a todos.”"]],
+ trad:"Sai “tempo”, “oportunidade”, “ocasião”. Kairos é o tempo com significado: a estação da colheita, não o relógio. Chronos é a duração que passa; kairos é o momento que pede resposta.",
+ passos:["“Kairos é o tempo de Deus e chronos é o tempo do homem; são dois mundos separados.”",
+ "A distinção ajuda, mas é rígida demais: Atos 1:7 junta os dois (“tempos — chronous — e estações — kairous — que o Pai estabeleceu”), e kairos também é usado para ocasiões comuns. O ponto seguro: kairos destaca o momento oportuno e decisivo, como a chegada do reino (Mc 1:15).",
+ "Há relógio e há estação. Sabedoria é discernir o kairos: a oportunidade de Deus dentro dos dias comuns (Ef 5:16; Gl 6:10)."],
+ aviso:["termo","Termo: kairos × chronos sem exagero","A explicação comum","A oposição total entre os dois é simplificação: os usos se sobrepõem (At 1:7 usa os dois juntos). Kairos enfatiza o momento oportuno; não é um relógio celestial separado.","Marcos 1:15 (kairos cumprido) e Atos 1:7 (chronous e kairous juntos)."],
+ rel:["malku"]}
+];
+
+/* ===== Palavras no original: tela, estudo e integrações ===== */
+var PAL_LANG={hebraico:"Hebraico",aramaico:"Aramaico",grego:"Grego koiné"};
+var palById={}; PALAVRAS.forEach(function(w){palById[w.id]=w;});
+var palLang="todas", palQuery="", palOpenId="";
+if(typeof VIEW_NAMES!=="undefined") VIEW_NAMES.palavras="Palavras no original";
+function palDone(w){ return !!(typeof P!=="undefined"&&P&&P.xpKeys&&P.xpKeys["palavra:"+w.id]); }
+function palWordHtml(w,cls){
+  var greek=w.lang==="grego"||w.id==="abba"||w.id==="talitha-cumi"||w.id==="maranatha";
+  var rtl=w.lang!=="grego"&&!greek;
+  return '<span class="'+cls+(greek?" greek":"")+'"'+(rtl?' dir="rtl" lang="he"':' lang="el"')+'>'+esc(w.w)+'</span>';
+}
+function palMatches(w){
+  if(palLang!=="todas"&&w.lang!==palLang) return false;
+  if(!palQuery) return true;
+  var hay=norm(w.tr+" "+w.gloss+" "+w.w+" "+PAL_LANG[w.lang]+" "+w.strong+" "+w.campo.join(" "));
+  return norm(palQuery).split(" ").every(function(t){return !t||hay.indexOf(t)>=0;});
+}
+function renderPalavras(){
+  var grid=$("palGrid"); if(!grid) return;
+  var list=PALAVRAS.filter(palMatches);
+  var done=PALAVRAS.filter(palDone).length;
+  var count=$("palCount");
+  if(count) count.innerHTML=list.length+" de "+PALAVRAS.length+" palavras"+
+    (palLang!=="todas"?" em "+PAL_LANG[palLang].toLowerCase():" em hebraico, aramaico e grego")+
+    " · você já concluiu <b>"+done+" de "+PALAVRAS.length+"</b> estudos de palavra.";
+  if(!list.length){
+    grid.innerHTML='<div class="card dict-empty"><b>Não achei essa palavra ainda</b>'+
+      'Tente o nome como se lê (hesed, agape, Abba), o sentido em português (paz, graça, reino) ou troque o filtro de língua. '+
+      'O que não está no aplicativo, a gente não inventa.</div>';
+    return;
+  }
+  grid.innerHTML=list.map(function(w){
+    return '<button type="button" class="card pal-card" data-pal-open="'+esc(w.id)+'">'
+      +'<span class="pc-top">'+palWordHtml(w,"pc-word")
+      +'<span class="lang-badge '+w.lang+'">'+esc(PAL_LANG[w.lang])+'</span></span>'
+      +'<span class="pc-tr">'+esc(w.tr)+'</span>'
+      +'<span class="pc-gloss">'+esc(w.gloss)+'</span>'
+      +'<span class="pc-meta"><span class="pal-strong">Strong '+esc(w.strong)+'</span>'
+      +(palDone(w)?'<span class="pal-done">Estudo concluído ✓</span>':"")
+      +'</span></button>';
+  }).join("");
+}
+function palNotebookItem(w){
+  var body=w.tr+" ("+w.w+") — "+PAL_LANG[w.lang]+" · Strong "+w.strong+"\n"+w.gloss+"\n\n"+
+    "Campo de sentido:\n"+w.campo.map(function(c){return "• "+c;}).join("\n")+"\n\n"+
+    "Onde aparece: "+w.refs.map(function(r){return r[3];}).join(" · ")+"\n\n"+
+    "Como foi traduzida: "+w.trad+"\n\n"+
+    "O que falam: "+w.passos[0]+"\nNo original: "+w.passos[1]+"\nPor isso o sentido é esse: "+w.passos[2];
+  if(w.aviso) body+="\n\n"+avisoPlain(w.aviso[0],w.aviso[1],w.aviso[2],
+    String(w.aviso[3]).replace(/<[^>]+>/g,""),String(w.aviso[4]).replace(/<[^>]+>/g,""));
+  return {key:"palavra:"+w.id,kind:"estudo",title:"Palavra no original: "+w.tr,
+    ref:w.refs[0][3],body:body,
+    source:"Estudo de palavra conferido nos léxicos (Strong "+w.strong+"; BDB/Thayer). Confira nas fontes da tela Palavras no original."};
+}
+function palDetailHtml(w){
+  var total=w.aviso?7:6, n=0;
+  function head(title,sub,kind,label){ n++; return partHeadHtml(n,total,title,sub,kind,label); }
+  var heads=["O que as pessoas falam…","Mas no "+w.lang+" era assim…","Por isso o sentido é esse"];
+  var html='<div class="pal-detail" id="palDetailCard" data-anchor="pal-estudo">'
+    +'<div class="pal-hero">'+palWordHtml(w,"ph-word")
+    +'<div class="ph-tr">'+esc(w.tr)+'</div>'
+    +'<p class="ph-pron">Lê-se: <b>'+esc(w.pron)+'</b></p>'
+    +'<p class="ph-gloss">'+esc(w.gloss)+'</p>'
+    +'<div class="ph-meta"><span class="lang-badge '+w.lang+'">'+esc(PAL_LANG[w.lang])+'</span>'
+    +'<span class="pal-strong">Strong '+esc(w.strong)+' · índice para pesquisar</span>'
+    +(palDone(w)?'<span class="pal-done">Estudo concluído ✓</span>':"")
+    +'</div></div>';
+  html+='<div class="pal-sec">'+head("Campo de sentido","Todos os sentidos que a palavra pode ter. O contexto de cada versículo escolhe qual vale ali.","explicacao")
+    +'<ul class="pal-campo">'+w.campo.map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+'</ul></div>';
+  html+='<div class="pal-sec">'+head("Onde aparece","Referências reais para conferir. Toque numa referência: ela abre no painel, sem sair daqui, com o texto em português e no original.","texto")
+    +'<div class="pal-refs">'+w.refs.map(function(r){
+        return '<div class="pal-ref"><button type="button" class="chip xref-chip" data-xref="'+esc(r[0])+"|"+r[1]+"|"+r[2]
+          +'" data-why="'+esc(w.tr+" ("+PAL_LANG[w.lang]+", Strong "+w.strong+"): "+r[4])+'">'+esc(r[3])+'</button>'
+          +'<p>'+esc(r[4])+'</p></div>';
+      }).join("")+'</div></div>';
+  html+='<div class="pal-sec">'+head("Como foi traduzida","O que a palavra vira em português — e o que se perde ou se ganha no caminho.","aviso","Aviso · tradução")
+    +'<p>'+esc(w.trad)+'</p></div>';
+  html+='<div class="pal-sec">'+head("O que falam × o que o texto diz","A comparação em 3 passos, sem confusão.","explicacao")
+    +w.passos.map(function(s,i){
+        return '<div class="step s'+(i+1)+'"><span class="snum">'+(i+1)+'</span><div><h4>'+heads[i]+'</h4><p>'+esc(s)+'</p></div></div>';
+      }).join("")+'</div>';
+  if(w.aviso){
+    html+='<div class="pal-sec">'+head("Aviso, sem misturar","O tipo exato do que precisa ser lido separado, em duas linhas.","aviso")
+      +tradAlertHtml(w.aviso[0],w.aviso[1],tradLine(w.aviso[2],w.aviso[3])+tradLine("Na Bíblia",w.aviso[4]))+'</div>';
+  }
+  html+='<div class="pal-sec">'+head("Fontes, palavras ligadas e conclusão","Confira por conta própria, continue por uma palavra ligada e conclua o estudo.","fonte")
+    +'<p>Pesquise <b>Strong '+esc(w.strong)+'</b> no BibleHub ou na Blue Letter Bible para ver todas as ocorrências e o léxico completo (BDB para hebraico/aramaico, Thayer para grego). Os links estão na Parte 4 desta tela, “Fontes e onde pesquisar”.</p>';
+  if(w.rel&&w.rel.length){
+    html+='<div class="pal-rel" aria-label="Palavras ligadas">'+w.rel.filter(function(id){return palById[id];}).map(function(id){
+      var r=palById[id];
+      return '<button type="button" class="chip" data-pal-open="'+esc(id)+'">'+esc(r.tr)+' · '+esc(PAL_LANG[r.lang])+'</button>';
+    }).join("")+'</div>';
+  }
+  html+='<div class="pal-actions">'
+    +'<button type="button" class="btn primary" data-pal-done="'+esc(w.id)+'">'
+    +(palDone(w)?"Estudo concluído ✓":"Concluir estudo desta palavra (+5 XP)")+'</button>'
+    +(typeof nbBtnHtml==="function"?nbBtnHtml(palNotebookItem(w)):"")
+    +(w.dict?'<button type="button" class="btn" data-pal-dict="'+esc(w.dict)+'">Ver no Dicionário</button>':"")
+    +(w.defesa?'<button type="button" class="btn" data-pal-defesa="'+esc(w.defesa)+'">Ver o tema na Defesa</button>':"")
+    +'<button type="button" class="btn" data-pal-close="1">Fechar estudo</button>'
+    +'</div></div></div>';
+  return html;
+}
+function openPalavra(id,skipScroll){
+  var w=palById[id]; if(!w) return;
+  palOpenId=id;
+  if(S.view!=="palavras") goto("palavras");
+  var box=$("palDetail"); if(!box) return;
+  box.innerHTML=palDetailHtml(w);
+  renderPalavras();
+  if(!skipScroll){
+    var card=$("palDetailCard");
+    if(card) setTimeout(function(){
+      var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    },60);
+  }
+}
+function concluirPalavra(id){
+  var w=palById[id]; if(!w) return;
+  if(typeof recordActivity==="function")
+    recordActivity("original","Estudou a palavra "+w.tr+" no original ("+PAL_LANG[w.lang]+")",true);
+  var gained=(typeof awardOnce==="function")?awardOnce("palavra:"+id,5,"Palavra no original: "+w.tr):0;
+  if(!gained) toast("Você já concluiu o estudo de "+w.tr+" — pode reler quando quiser");
+  if(typeof checkMissions==="function") checkMissions();
+  if(typeof renderBadges==="function") renderBadges();
+  openPalavra(id,true);
+  renderPalDay();
+}
+/* palavra do dia na tela Hoje: gira pelo dia do ano, sem punir quem falta */
+function palDoDia(){
+  var d=(typeof dayOfYear==="function")?dayOfYear(new Date()):1;
+  return PALAVRAS[(d-1)%PALAVRAS.length];
+}
+function renderPalDay(){
+  var box=$("palDayCard"); if(!box) return;
+  var w=palDoDia();
+  box.innerHTML='<span class="pd-tx"><span class="pd-kicker">Palavra do dia no original · '+esc(PAL_LANG[w.lang])+'</span>'
+    +'<b class="pd-title">'+esc(w.tr)+' — '+esc(w.gloss)+'</b>'
+    +'<span class="pd-sub">Campo de sentido, onde aparece, tradução e os 3 passos — bem explicado.'
+    +(palDone(w)?" Você já concluiu o estudo dela ✓":" Concluir vale +5 XP.")
+    +'</span></span>'
+    +palWordHtml(w,"pd-word").replace("</span>","<small>Strong "+esc(w.strong)+"</small></span>");
+  box.setAttribute("data-pal-open",w.id);
+  box.setAttribute("aria-label","Estudar a palavra do dia no original: "+w.tr);
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
+  var open=t.closest("[data-pal-open]");
+  if(open){ openPalavra(open.getAttribute("data-pal-open")); return; }
+  var done=t.closest("[data-pal-done]");
+  if(done){ concluirPalavra(done.getAttribute("data-pal-done")); return; }
+  var close=t.closest("[data-pal-close]");
+  if(close){ palOpenId=""; var b=$("palDetail"); if(b)b.innerHTML=""; return; }
+  var dic=t.closest("[data-pal-dict]");
+  if(dic&&typeof openDictEntry==="function"){ openDictEntry(dic.getAttribute("data-pal-dict")); return; }
+  var def=t.closest("[data-pal-defesa]");
+  if(def&&typeof bvOpenDefesaTopic==="function"){ bvOpenDefesaTopic(def.getAttribute("data-pal-defesa")); return; }
+  var f=t.closest("[data-pal-lang]");
+  if(f){
+    palLang=f.getAttribute("data-pal-lang");
+    document.querySelectorAll("[data-pal-lang]").forEach(function(b){
+      b.classList.toggle("on",b.getAttribute("data-pal-lang")===palLang);
+    });
+    renderPalavras();
+  }
+});
+(function(){
+  var input=$("palInput"), go=$("palGo");
+  if(input) input.addEventListener("input",function(){ palQuery=input.value.trim(); renderPalavras(); });
+  if(go) go.addEventListener("click",function(){
+    palQuery=input?input.value.trim():""; renderPalavras();
+    var g=$("palGrid"); if(g) g.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+})();
+/* abrir a tela já renderiza; voltar para ela mantém o estudo aberto */
+var _palGoto=goto;
+goto=function(view,opts){
+  _palGoto(view,opts);
+  if(view==="palavras") renderPalavras();
+  if(view==="hoje") renderPalDay();
+};
+/* busca única também encontra as palavras */
+if(typeof bvSearchItems==="function"){
+  var _palSearchItems=bvSearchItems;
+  bvSearchItems=function(){
+    var items=_palSearchItems();
+    PALAVRAS.forEach(function(w){
+      items.push({type:"palavra",id:w.id,tag:"Palavra no original · "+PAL_LANG[w.lang],
+        title:w.tr+" — "+w.gloss,
+        sub:"Strong "+w.strong+" · campo de sentido, onde aparece, tradução e os 3 passos",
+        hay:w.tr+" "+w.gloss+" "+w.w+" "+w.strong+" palavra original "+w.lang+" "+w.campo.join(" ")});
+    });
+    return items;
+  };
+  if(typeof BV_SEARCH_GROUPS!=="undefined")
+    BV_SEARCH_GROUPS.splice(3,0,["palavra","Palavras no original"]);
+  var _palOpenResult=bvOpenSearchResult;
+  bvOpenSearchResult=function(type,id){
+    if(type==="palavra"){ openPalavra(id); return; }
+    _palOpenResult(type,id);
+  };
+}
+renderPalavras();
+renderPalDay();
+
+</script>
+<style>
+/* ===== Organização geral: essencial primeiro, resto atrás de um toque =====
+   Nada é removido: explicações longas, partes de estudo e listas grandes
+   viram blocos fechados com título claro; o índice de cada tela vira uma
+   barra compacta que mostra onde você está. */
+.view .sec-title{margin-top:38px}
+.view .sec-sub{max-width:62ch}
+.card.pad{padding:20px}
+.org-fold{margin-top:14px;border:1.5px solid var(--border);border-radius:18px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.org-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;
+  padding:15px 18px;min-height:56px}
+.org-fold>summary::-webkit-details-marker{display:none}
+.org-fold>summary:hover{background:var(--surface-2)}
+.org-fold-tx{flex:1;min-width:0}
+.org-fold-tx b{font-family:var(--serif);font-size:17.5px;line-height:1.3;display:block}
+.org-fold-tx small{display:block;color:var(--dim);font-size:13px;line-height:1.45;margin-top:2px}
+.org-fold-state{flex:none;font-size:12px;font-weight:900;letter-spacing:.04em;color:var(--accent);
+  border:1px solid var(--border);background:var(--accent-soft);border-radius:999px;padding:6px 11px}
+.org-fold .org-chev{flex:none;color:var(--dim);transition:transform .2s ease}
+.org-fold[open] .org-chev{transform:rotate(90deg)}
+.org-fold-body{padding:2px 18px 18px;border-top:1px solid var(--border)}
+.org-fold-body>.sec-title:first-child,.org-fold-body>.sec-sub:first-child{margin-top:14px}
+.org-fold-body>.card{box-shadow:none;margin-top:12px}
+.org-fold-plain{border:0;box-shadow:none;background:transparent;border-radius:0}
+.org-fold-plain>summary{padding:10px 2px;min-height:44px}
+.org-fold-plain .org-fold-body{border-top:0;padding:2px 2px 8px}
+.org-fold-inline{display:inline-block;margin-top:0;border:0;box-shadow:none;background:transparent}
+.org-fold-inline>summary{padding:8px 4px;min-height:42px}
+.org-fold-inline .org-fold-body{border-top:0;padding:8px 0 2px;display:flex;flex-wrap:wrap;gap:8px}
+.org-fold-light>summary .org-fold-tx b{color:#fdf6e3;font-family:var(--sans);font-size:14px}
+.org-fold-light .org-fold-state{background:rgba(255,250,240,.16);border-color:rgba(255,250,240,.45);color:#fdf6e3}
+.org-fold-light .org-chev{color:#f0d896}
+/* parte de estudo fechada: o cabeçalho numerado é o próprio botão */
+.org-part{margin-top:16px}
+.org-part>summary{align-items:flex-start;padding:18px;flex-wrap:wrap}
+.org-part>summary .part-head{flex:1 1 230px}
+.org-part .org-fold-state{margin-top:6px}
+.org-part>summary .part-head{flex:1;min-width:0;margin-bottom:0}
+.org-part .org-fold-body{padding:6px 18px 18px}
+.org-part .part-card,.org-part .part-block{border:0;box-shadow:none;background:transparent;
+  padding:4px 0 2px;margin-top:0;border-radius:0}
+.org-part .pal-sec{margin-top:0}
+.org-step>summary .org-fold-tx b{font-size:16.5px}
+/* índice compacto com "você está aqui" */
+.page-map{padding:0;overflow:hidden}
+.org-index>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:11px;
+  padding:13px 16px;min-height:54px}
+.org-index>summary::-webkit-details-marker{display:none}
+.org-index .org-idx-num{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;font-size:14px;background:var(--accent);color:var(--on-accent)}
+.org-index-tx{flex:1;min-width:0}
+.org-index-tx b{display:block;font-size:14.5px;line-height:1.3}
+.org-index-tx small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.org-index .org-chev{flex:none;color:var(--dim);transition:transform .2s ease}
+.org-index[open] .org-chev{transform:rotate(90deg)}
+.org-index-body{padding:2px 16px 16px;border-top:1px solid var(--border)}
+.org-index-body .page-map-head{margin-top:12px}
+.org-index-body .map-list{margin-top:12px}
+/* listas grandes: começo visível, resto no "ver todos" */
+.org-clamp{position:relative}
+.org-clamp:not(.org-expanded){max-height:540px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+@media(max-width:640px){.org-clamp:not(.org-expanded){max-height:500px}}
+.org-more-row{display:flex;justify-content:center;margin:14px 0 4px}
+/* respiro e compactação dos blocos do Hoje */
+#view-hoje .profile-strip,#view-hoje .t1-banner,#view-hoje .mail-home{margin-top:10px}
+.bv-search-card{padding:16px 18px}
+.bv-search-card h2{font-size:19px}
+.hero img{height:260px}
+@media(min-width:700px){.hero img{height:330px}}
+.equip-tabs{grid-template-columns:repeat(3,1fr)}
+@media(min-width:700px){.equip-tabs{grid-template-columns:repeat(6,1fr)}}
+.dict-head-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mini-map{margin:14px 0 4px}
+@media(prefers-reduced-motion:reduce){.org-fold .org-chev,.org-index .org-chev{transition:none}}
+</style>
+<script>
+/* ===== Organização geral (essencial primeiro) =====
+   Reorganiza sem remover: move blocos existentes para dentro de
+   <details> fechados com título claro, transforma os mapas em índice
+   compacto com indicador de onde você está e limita listas grandes
+   com "ver todos". Tudo continua no aplicativo, a um toque. */
+(function(){
+"use strict";
+var orgOpen={};
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function chev(){return '<svg class="org-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';}
+function stateSpan(){return '<span class="org-fold-state">Ver mais</span>';}
+function bindFold(det,key){
+  var st=det.querySelector(":scope > summary .org-fold-state");
+  function paint(){ if(st) st.textContent=det.open?"Fechar":"Ver mais"; }
+  det.addEventListener("toggle",function(){ orgOpen[key]=det.open; paint(); });
+  paint();
+}
+function orgFold(key,title,hint,els,opts){
+  opts=opts||{};
+  if(q('[data-org-key="'+key+'"]')) return null;
+  els=(els||[]).filter(function(e){return e&&e.parentNode;});
+  if(!els.length) return null;
+  var det=document.createElement("details");
+  det.className="org-fold "+(opts.cls||"");
+  det.setAttribute("data-org-key",key);
+  var sum=document.createElement("summary");
+  sum.innerHTML='<span class="org-fold-tx"><b>'+esc(title)+'</b>'
+    +(hint?'<small>'+esc(hint)+'</small>':"")+'</span>'+stateSpan()+chev();
+  var body=document.createElement("div"); body.className="org-fold-body";
+  det.appendChild(sum); det.appendChild(body);
+  if(opts.before&&opts.before.parentNode) opts.before.parentNode.insertBefore(det,opts.before);
+  else els[0].parentNode.insertBefore(det,els[0]);
+  els.forEach(function(e){ body.appendChild(e); });
+  if(opts.moveAnchor){
+    var a=els[0].getAttribute&&els[0].getAttribute("data-anchor");
+    if(a){ det.setAttribute("data-anchor",a); els[0].removeAttribute("data-anchor"); }
+  }
+  if(els.length===1){ det.setAttribute("data-org-sync","1"); det.hidden=!!els[0].hidden; }
+  det.open=(key in orgOpen)?!!orgOpen[key]:!!opts.open;
+  bindFold(det,key);
+  return det;
+}
+/* parte de estudo: o cabeçalho numerado vira o botão de abrir */
+function orgFoldPart(sec,key,open){
+  if(!sec||sec.closest(".org-fold")) return null;
+  if(q('[data-org-key="'+key+'"]')) return null;
+  var head=sec.querySelector(":scope > .part-head");
+  if(!head) return null;
+  var det=document.createElement("details");
+  det.className="org-fold org-part";
+  det.setAttribute("data-org-key",key);
+  var sum=document.createElement("summary");
+  var body=document.createElement("div"); body.className="org-fold-body";
+  det.appendChild(sum); det.appendChild(body);
+  sec.parentNode.insertBefore(det,sec);
+  sum.appendChild(head);
+  sum.insertAdjacentHTML("beforeend",stateSpan()+chev());
+  body.appendChild(sec);
+  det.setAttribute("data-org-sync","1"); det.hidden=!!sec.hidden;
+  det.open=(key in orgOpen)?!!orgOpen[key]:!!open;
+  bindFold(det,key);
+  return det;
+}
+/* seção inteira (título numerado + tudo até a próxima seção) */
+function orgFoldSection(heading,key,open,hint){
+  if(!heading||heading.closest(".org-fold")) return null;
+  if(q('[data-org-key="'+key+'"]')) return null;
+  var els=[heading], n=heading.nextElementSibling;
+  while(n&&!(n.classList&&(n.classList.contains("sec-title")))&&n.tagName!=="FOOTER"){
+    els.push(n); n=n.nextElementSibling;
+  }
+  var numEl=heading.querySelector(".sec-num");
+  var num=numEl?numEl.textContent.trim():"";
+  var title=heading.textContent.replace(/\s+/g," ").trim();
+  if(num&&title.indexOf(num)===0) title=title.slice(num.length).trim();
+  if(num) title=num+" · "+title;
+  if(!hint){
+    var sub=els.filter(function(e){return e.classList&&e.classList.contains("sec-sub");})[0];
+    hint=sub?sub.textContent.replace(/\s+/g," ").trim():"Toque para abrir esta parte.";
+    if(hint.length>110) hint=hint.slice(0,107).trim()+"…";
+  }
+  return orgFold(key,title,hint,els,{open:open,moveAnchor:true});
+}
+/* índice compacto: mapa numerado fechado, mostrando onde você está */
+function orgIndex(nav){
+  if(!nav||nav.querySelector(":scope > .org-index")) return;
+  var items=qa(".map-item",nav);
+  if(!items.length) return;
+  var head=q(".page-map-head",nav), list=q(".map-list",nav);
+  var legend=q(".kind-legend",nav);
+  var det=document.createElement("details");
+  det.className="org-index";
+  var first=items[0].querySelector(".mi-tx b");
+  det.innerHTML='<summary><span class="org-idx-num">≡</span>'
+    +'<span class="org-index-tx"><b>Índice desta tela · '+items.length+' partes</b>'
+    +'<small class="org-current">Você está em: '+(first?esc(first.textContent):"começo")+'</small></span>'
+    +'<span class="org-fold-state">Ver índice</span>'+chev()+'</summary>';
+  var body=document.createElement("div"); body.className="org-index-body";
+  det.appendChild(body);
+  nav.appendChild(det);
+  if(head) body.appendChild(head);
+  if(list) body.appendChild(list);
+  if(legend) body.appendChild(legend);
+  var st=det.querySelector(".org-fold-state");
+  det.addEventListener("toggle",function(){ if(st) st.textContent=det.open?"Fechar":"Ver índice"; });
+}
+/* lista grande: começo visível, resto atrás de "ver todos" */
+function orgClamp(el,key,label){
+  if(!el) return;
+  var btn=q('[data-org-clamp-btn="'+key+'"]');
+  var count=el.children.length;
+  if(!btn){
+    el.classList.add("org-clamp");
+    el.setAttribute("data-org-clamp",key); el.setAttribute("data-org-clamp-label",label);
+    var row=document.createElement("div"); row.className="org-more-row";
+    btn=document.createElement("button");
+    btn.type="button"; btn.className="btn";
+    btn.setAttribute("data-org-clamp-btn",key);
+    row.appendChild(btn);
+    el.parentNode.insertBefore(row,el.nextSibling);
+    btn.addEventListener("click",function(){
+      orgOpen[key]=!orgOpen[key]; orgClamp(el,key,label);
+    });
+  }
+  var expanded=!!orgOpen[key];
+  el.classList.toggle("org-expanded",expanded);
+  var show=count>4;
+  btn.parentNode.style.display=show?"":"none";
+  if(!show) el.classList.add("org-expanded");
+  var txt=expanded?"Ver menos":("Ver todos ("+count+")"); btn.setAttribute("aria-label",(expanded?"Ver menos ":"Ver todos ")+label);
+  if(btn.textContent!==txt) btn.textContent=txt;
+  btn.setAttribute("aria-expanded",expanded?"true":"false");
+}
+function orgExpandClamp(key){
+  orgOpen[key]=true;
+  var el=q('[data-org-clamp="'+key+'"]');
+  if(el) orgClamp(el,key,el.getAttribute("data-org-clamp-label")||"");
+}
+
+/* explicação longa do topo de uma tela, atrás de um toque */
+function orgFoldIntro(viewId,key,title,hint,skipFirst){
+  var view=document.getElementById(viewId); if(!view) return;
+  if(q('[data-org-key="'+key+'"]')) return;
+  var els=[], n=view.querySelector(":scope > h2");
+  n=n?n.nextElementSibling:null;
+  var skipped=false;
+  while(n&&!(n.classList&&(n.classList.contains("page-map")||n.classList.contains("sec-title")))&&n.tagName!=="NAV"){
+    if(n.matches("p.sec-sub,.dict-head-actions,.rarity-legend,details.clean-more")){
+      if(skipFirst&&!skipped&&n.matches("p.sec-sub")){ skipped=true; }
+      else els.push(n);
+      n=n.nextElementSibling;
+    }else break;
+  }
+  if(els.length) orgFold(key,title,hint,els,{cls:"org-fold-plain"});
+}
+function orgStatic(){
+  /* HOJE: compartilhar atrás de um toque; busca enxuta */
+  var shareEls=["votdCopy","votdCard","votdWhats"].map(function(id){return document.getElementById(id);});
+  orgFold("hoje-compartilhar","Compartilhar o versículo","",shareEls,
+    {cls:"org-fold-inline org-fold-light"});
+  var hojeMap=q("#view-hoje .page-map");
+  if(hojeMap){ hojeMap.removeAttribute("hidden"); hojeMap.removeAttribute("data-clean-extra"); }
+  var searchNote=q(".bv-search-card p.note");
+  if(searchNote) orgFold("hoje-busca-nota","O que a busca encontra","Versículo, personagem, tema, verbete, esboço, teologia, Defesa ou data.",[searchNote],{cls:"org-fold-plain"});
+  /* BÍBLIA: livro, capítulo e modo de ler primeiro; o resto em opções */
+  var offlineNote=document.getElementById("readerOfflineNote");
+  if(offlineNote) orgFold("ler-offline","Sem internet? O texto vai dentro do aplicativo",
+    "Todos os livros e capítulos abrem sem internet, no celular e no PC.",[offlineNote],{cls:"org-fold-plain"});
+  var tools=q("#view-ler .reader-tools");
+  if(tools&&!q('[data-org-key="ler-opcoes"]')){
+    var optEls=[];
+    var sr=q(".search-row",tools); if(sr) optEls.push(sr);
+    qa(":scope > .tool-label, :scope > .segmented, :scope > .dict-search-row",tools)
+      .forEach(function(e){
+        if(e.id==="dictToolLabel"||e.id==="dictToolRow"||e.classList.contains("segmented")
+           ||(e.classList.contains("tool-label")&&e.textContent.indexOf("Texto em")>=0))
+          optEls.push(e);
+      });
+    var det=orgFold("ler-opcoes","Buscar referência, idioma e dicionário",
+      "Procurar um versículo, ler no original ou comparar, e buscar uma palavra.",optEls,{});
+    if(det) tools.appendChild(det);
+  }
+  /* DEFESA: explicação da IA atrás de um toque, conversa na frente */
+  var chat=q("#chatCard");
+  if(chat){
+    var chatEls=[];
+    var cn=q(":scope > p.note",chat); if(cn) chatEls.push(cn);
+    qa("#aiBox > p:not(.ai-status)",chat).forEach(function(e){chatEls.push(e);});
+    orgFold("defesa-ia-como","Como a IA funciona aqui",
+      "Conta gratuita, sem cartão — e o guia do app quando estiver sem internet.",chatEls,{cls:"org-fold-plain"});
+  }
+  /* intros longas das telas de estudo */
+  orgFoldIntro("view-amigos","amigos-intro","Como funciona com os amigos",
+    "Conta de cada um e código de progresso, sem tempo real.",true);
+  orgFoldIntro("view-insignias","insignias-intro","Como funcionam as insígnias",
+    "Trilhas, raridades e o que falta para cada uma.",false);
+  orgFoldIntro("view-dicionario","dict-intro","Como usar · sem misturar",
+    "O que cada verbete traz e como tradição e debate vêm separados.",false);
+  orgFoldIntro("view-esbocos","esbocos-intro","Como usar · sem misturar",
+    "O que cada esboço traz e o que é ilustração, não versículo.",false);
+  orgFoldIntro("view-sistematica","sist-intro","Como usar · sem esconder debate",
+    "O que cada tema traz e como os lados vêm rotulados.",false);
+  orgFoldIntro("view-datas","datas-intro","Como funciona · sem misturar",
+    "Só a época atual e a próxima data; tradição separada do texto.",false);
+  orgFoldIntro("view-palavras","pal-intro","O que cada palavra traz",
+    "Original, leitura, campo de sentido, onde aparece, tradução e os 3 passos.",false);
+  /* AMIGOS: código e adicionar atrás de toque; lista na frente */
+  var codeCard=q('[data-anchor="amigos-codigo"]');
+  if(codeCard) orgFold("amigos-codigo-fold","2 · Meu código de progresso",
+    "Gere e mande para quem quiser ver seu progresso.",[codeCard],{moveAnchor:true});
+  var addCard=q('[data-anchor="amigos-adicionar"]');
+  if(addCard) orgFold("amigos-adicionar-fold","3 · Adicionar ou atualizar um amigo",
+    "Cole o código que ele te mandou.",[addCard],{moveAnchor:true});
+  /* DICIONÁRIO: completo conectado e nota final atrás de toque */
+  var online=document.getElementById("dictOnline");
+  if(online){
+    var onlineEls=[online];
+    var after=online.nextElementSibling;
+    if(after&&after.classList.contains("note")) onlineEls.push(after);
+    orgFold("dict-online-fold","Dicionário completo — conectado (Easton e Smith)",
+      "5.998 verbetes clássicos em inglês, para consultar com cuidado.",onlineEls,{});
+  }
+  /* ESBOÇOS: montar o meu atrás de toque */
+  orgFoldSection(q('[data-anchor="esboco-montar"]'),"esboco-montar-fold",false,
+    "Preencha e guarde o seu esboço no caderno.");
+  var sistNote=q("#sistematicaMain > p.note");
+  if(sistNote) orgFold("sist-limite","Limite honesto","O que a teologia sistemática é — e o que ela não substitui.",[sistNote],{cls:"org-fold-plain"});
+  var buscaNote=q("#view-busca > p.note");
+  if(buscaNote) orgFold("busca-limite","Limite honesto","O que esta busca encontra — e onde procurar palavra por palavra.",[buscaNote],{cls:"org-fold-plain"});
+  var tlNote=q("#view-timeline > p.note");
+  if(tlNote) orgFold("tl-limite","Limite honesto","Por que as datas antigas são “aprox.”, nunca ano fingido.",[tlNote],{cls:"org-fold-plain"});
+  /* DATAS: como ler atrás de toque */
+  orgFoldSection(q('[data-anchor="datas-como-ler"]'),"datas-como-ler-fold",false,
+    "Por que umas datas são fixas e outras mudam todo ano.");
+  /* PALAVRAS: buscar e escolher primeiro; método e fontes no fim */
+  orgPalavrasOrder();
+  /* DIÁRIO, COMO CONFERIMOS, O QUE É: uma parte aberta, resto fechado */
+  ["view-diario","view-conferimos","view-quee"].forEach(function(vid){
+    qa("#"+vid+" > .sec-title[data-anchor]").forEach(function(h,i){
+      orgFoldSection(h,vid+"-"+h.getAttribute("data-anchor"),i===0);
+    });
+  });
+  /* INSÍGNIAS: títulos atrás de toque */
+  orgFoldSection(q('[data-anchor="insignias-titulos"]'),"insignias-titulos-fold",false,
+    "Escolha o título que aparece no seu perfil.");
+  /* PERFIL: índice, detalhes do topo e conta atrás de toque */
+  orgProfile();
+}
+function orgPalavrasOrder(){
+  var view=document.getElementById("view-palavras"); if(!view) return;
+  var metodo=q('[data-anchor="pal-metodo"]',view);
+  var fontes=q('[data-anchor="pal-fontes"]',view);
+  if(metodo&&fontes&&!q('[data-org-key="pal-metodo-fold"]')){
+    var els=[metodo], n=metodo.nextElementSibling;
+    while(n&&n!==q('[data-anchor="pal-buscar"]',view)){ els.push(n); n=n.nextElementSibling; }
+    var det=orgFold("pal-metodo-fold","3 · Como estudar uma palavra (método)",
+      "Quatro cuidados para não cair em armadilha — leia quando quiser.",els,{moveAnchor:true});
+    if(det) view.insertBefore(det,fontes);
+    var buscar=q('[data-anchor="pal-buscar"] .sec-num',view);
+    var lista=q('[data-anchor="pal-lista"] .sec-num',view);
+    if(buscar) buscar.textContent="1";
+    if(lista) lista.textContent="2";
+    var map=q(".page-map",view), listEl=map?q(".map-list",map):null;
+    if(listEl){
+      var order=["pal-buscar","pal-lista","pal-metodo","pal-fontes"];
+      order.forEach(function(a,i){
+        var item=q('.map-item[data-jump="'+a+'"]',listEl);
+        if(item){ listEl.appendChild(item);
+          var mn=q(".mn",item); if(mn) mn.textContent=String(i+1); }
+      });
+      var headP=q(".page-map-head p",map);
+      if(headP) headP.textContent="Primeiro buscar e escolher a palavra. O método e as fontes ficam no fim, quando você quiser.";
+    }
+  }
+  orgFoldSection(q('[data-anchor="pal-fontes"]',view),"pal-fontes-fold",false,
+    "Confira cada palavra por conta própria, de graça.");
+}
+function orgProfile(){
+  var view=document.getElementById("view-jornada"); if(!view) return;
+  var hero=document.getElementById("profileHero");
+  if(hero&&!q("#orgProfileIndex",view)){
+    var nav=document.createElement("nav");
+    nav.className="card page-map map-compact"; nav.id="orgProfileIndex";
+    nav.setAttribute("aria-label","Perfil, nesta tela");
+    var items=[["perfil-avatar","Equipar","Avatar, moldura, insígnia, título, tema e card"],
+      ["perfil-conta","Conta na nuvem","Salvar e sincronizar entre celular e PC"],
+      ["perfil-cards","Coleção de cards","Personagens bíblicos e cards de estudo"],
+      ["perfil-insignias","Minhas insígnias","Conquistas e a próxima mais perto"],
+      ["perfil-estudos","Selos, estudos e caderno","O que você concluiu e guardou"],
+      ["perfil-temporada","Prêmios da temporada","Tudo que você resgatou, para sempre"],
+      ["perfil-jornada","Minha jornada","Amigos, plano de leitura e diário"],
+      ["perfil-config","Configurações","Tema claro/escuro e tamanho da letra"]];
+    nav.innerHTML='<div class="page-map-head"><h3>Perfil, nesta tela</h3>'
+      +'<p>Toque numa parte para ir direto a ela.</p></div><div class="map-list">'
+      +items.map(function(it,i){
+        return '<button type="button" class="map-item" data-jump="'+it[0]+'">'
+          +'<span class="mn">'+(i+1)+'</span><span class="mi-tx"><b>'+esc(it[1])+'</b>'
+          +'<span>'+esc(it[2])+'</span></span>'+chev()+'</button>';
+      }).join("")+"</div>";
+    hero.parentNode.insertBefore(nav,hero.nextSibling);
+    var groups=qa("details.profile-group",view);
+    if(groups.length&&!groups[groups.length-1].getAttribute("data-anchor"))
+      groups[groups.length-1].setAttribute("data-anchor","perfil-config");
+  }
+  var stats=document.getElementById("jStats"), season=document.getElementById("phSeason");
+  if(stats&&season&&!q('[data-org-key="perfil-detalhes"]')){
+    var det=orgFold("perfil-detalhes","Detalhes do perfil",
+      "Seus números e o andamento na temporada.",[stats,season],{cls:"org-fold-plain"});
+    var actions=q(".ph-actions",hero);
+    if(det&&actions) hero.insertBefore(det,actions);
+  }
+  var equipIntro=q(".equip-studio > p.sec-sub",view);
+  if(equipIntro) orgFold("perfil-equip-intro","Como equipar",
+    "Um toque equipa e já aparece no avatar, no topo e para os amigos.",[equipIntro],{cls:"org-fold-plain"});
+  var cloud=q(".cloud-card",view);
+  if(cloud) orgFold("perfil-conta-fold","Conta na nuvem",
+    "Salvar e sincronizar sua conta entre celular e PC.",[cloud],{moveAnchor:true});
+}
+
+function orgDynamic(){
+  /* LER COM ESTUDO: ficha e Partes 4 a 8 fechadas, na ordem */
+  orgFoldPart(document.getElementById("chapterMeta"),"estudo-p2-fold",false);
+  qa("#studyBox .part-card[data-anchor]").forEach(function(sec){
+    orgFoldPart(sec,"fold-"+sec.getAttribute("data-anchor"),false);
+  });
+  /* DEFESA: pergunta e resposta curta abertas; prova e resto fechados */
+  qa("#defesaList .topic .body > .step[data-anchor]").forEach(function(step){
+    var anchor=step.getAttribute("data-anchor");
+    var n=parseInt(anchor.split("-").pop(),10)||0;
+    if(n<=2||step.closest(".org-fold")) return;
+    var h=step.querySelector("h4");
+    var title=h?h.textContent.replace(/\s+/g," ").trim():"Passo "+n;
+    title=title.replace(/^Passo \d+ de \d+\s*/,"");
+    var sub=step.querySelector(".step-sub");
+    orgFold("fold-"+anchor,n+" · "+title,
+      sub?sub.textContent.replace(/\s+/g," ").trim():"Toque para abrir este passo.",[step],
+      {cls:"org-step",moveAnchor:true});
+  });
+  /* verbete, esboço, teologia e data: resumo primeiro, partes fechadas */
+  qa(".dict-detail .part-block[data-anchor], .teach-detail .part-block[data-anchor]")
+    .forEach(function(sec,i){
+      var anchor=sec.getAttribute("data-anchor");
+      var scope=sec.closest(".dict-detail,.teach-detail");
+      var first=scope?scope.querySelector(".part-block[data-anchor]"):null;
+      orgFoldPart(sec,"fold-"+anchor+"-"+(scope?scope.className:""),sec===first);
+    });
+  /* PALAVRAS: resumo no topo, campo de sentido aberto, resto fechado */
+  var palCard=document.getElementById("palDetailCard");
+  if(palCard){
+    var secs=qa(":scope > .pal-sec",palCard);
+    var palTitles=secs.map(function(sec){
+      var t=sec.querySelector(".part-title");
+      return t?t.textContent.trim():"";
+    });
+    secs.forEach(function(sec,i){
+      if(!sec.getAttribute("data-anchor")) sec.setAttribute("data-anchor","pal-p"+(i+1));
+      orgFoldPart(sec,"fold-pal-p"+(i+1),i===0);
+    });
+    if(secs.length&&!q(".org-pal-index",palCard)){
+      var hero=q(".pal-hero",palCard);
+      var nav=document.createElement("nav");
+      nav.className="mini-map org-pal-index";
+      nav.setAttribute("aria-label","Mapa deste estudo de palavra");
+      nav.innerHTML=secs.map(function(sec,i){
+        return '<button type="button" class="mini-item" data-jump="pal-p'+(i+1)+'"><b>'+(i+1)+'</b>'
+          +esc(palTitles[i]||("Parte "+(i+1)))+'</button>';
+      }).join("");
+      if(hero) hero.parentNode.insertBefore(nav,hero.nextSibling);
+    }
+  }
+  /* HOJE: oração guiada atrás de um toque, versículo e ações na frente */
+  var prayer=document.getElementById("bvPrayerCard");
+  if(prayer&&!q('[data-org-key="hoje-oracao"]',prayer)){
+    var pEls=[];
+    [".bv-steps",".bv-prayer-text"].forEach(function(s){
+      var e=q(s,prayer); if(e) pEls.push(e);
+    });
+    var pNote=pEls.length?pEls[pEls.length-1].nextElementSibling:null;
+    if(pNote&&pNote.classList.contains("note")) pEls.push(pNote);
+    if(pEls.length) orgFold("hoje-oracao","Orar agora: passo a passo e oração guiada",
+      "Três passos curtos e a oração escrita para ajudar você.",pEls,{cls:"org-fold-plain"});
+  }
+  /* TEMPORADA: como funciona, pontos e regras atrás de toque */
+  var t1=document.getElementById("t1View");
+  if(t1){
+    var how=q(".t1-how",t1);
+    if(how&&!q('[data-org-key="temp-como"]',t1)){
+      var hEls=[how];
+      var aviso=how.nextElementSibling;
+      if(aviso&&aviso.classList.contains("t1-note")) hEls.push(aviso);
+      orgFold("temp-como","Como funciona a temporada",
+        "Missões leves, XP que acumula e prêmios grátis.",hEls,{cls:"org-fold-plain"});
+    }
+    orgFoldSection(q('[data-anchor="temp-pontos"]',t1),"temp-pontos-fold",false,
+      "Quanto vale cada gesto na temporada.");
+    orgFoldSection(q('[data-anchor="temp-regras"]',t1),"temp-regras-fold",false,
+      "Grátis, sem sorteio e sem punição.");
+    orgClamp(q(".t1-track",t1),"temp-trilha","os níveis da trilha");
+    orgClamp(q(".t1-missions",t1),"temp-missoes","as missões");
+  }
+  /* listas grandes em todo o aplicativo */
+  orgClamp(document.getElementById("dictGrid"),"dict-grid","os verbetes");
+  orgClamp(document.getElementById("palGrid"),"pal-grid","as palavras");
+  orgClamp(document.getElementById("esbocoGrid"),"esboco-grid","os esboços");
+  orgClamp(document.getElementById("sistematicaGrid"),"sist-grid","os temas");
+  orgClamp(document.getElementById("badges"),"badges","as insígnias");
+  orgClamp(document.getElementById("mailList"),"mail-list","as mensagens");
+  orgClamp(document.getElementById("dictOnlineGrid"),"dict-online-grid","os verbetes");
+  /* índices compactos em todas as telas (inclusive os dinâmicos) */
+  qa(".page-map").forEach(orgIndex);
+}
+/* onde você está: acende a parte atual no índice de cada tela */
+function orgSpy(){
+  qa(".page-map .org-index").forEach(function(det){
+    var view=det.closest(".view");
+    if(view&&!view.classList.contains("on")) return;
+    var items=qa(".map-item",det), current=null;
+    items.forEach(function(item){
+      var scope=det.closest(".dict-detail,.teach-detail,.topic,.view")||document;
+      var target=scope.querySelector('[data-anchor="'+item.getAttribute("data-jump")+'"]')
+        ||document.querySelector('[data-anchor="'+item.getAttribute("data-jump")+'"]');
+      if(target&&!target.closest("[hidden]")){
+        var r=target.getBoundingClientRect();
+        if(r.height>0&&r.top<=190) current=item;
+      }
+    });
+    if(!current) current=items[0];
+    items.forEach(function(item){ item.classList.toggle("on",item===current); });
+    var label=q(".org-current",det);
+    var b=current?q(".mi-tx b",current):null;
+    if(label&&b){
+      var txt="Você está em: "+b.textContent.trim();
+      if(label.textContent!==txt) label.textContent=txt;
+    }
+    var num=q(".org-idx-num",det);
+    var mn=current?q(".mn",current):null;
+    if(num&&mn&&num.textContent!==mn.textContent) num.textContent=mn.textContent;
+  });
+}
+var orgApplying=false, orgTimer=null;
+function applyOrg(){
+  if(orgApplying) return;
+  orgApplying=true;
+  try{ orgStatic(); orgDynamic(); }catch(e){ /* organização nunca pode travar o app */ }
+  orgApplying=false;
+  orgSpy();
+}
+function scheduleOrg(){
+  if(orgTimer) return;
+  orgTimer=setTimeout(function(){ orgTimer=null; applyOrg(); },140);
+}
+/* tocar no índice abre a parte fechada antes de rolar até ela */
+document.addEventListener("click",function(ev){
+  var btn=ev.target&&ev.target.closest?ev.target.closest("[data-jump]"):null;
+  if(!btn) return;
+  var name=btn.getAttribute("data-jump");
+  var scope=btn.closest(".sheet,.dict-detail,.teach-detail,.topic,.view")||document;
+  var target=scope.querySelector('[data-anchor="'+name+'"]')
+    ||document.querySelector('[data-anchor="'+name+'"]');
+  if(!target) return;
+  var node=target;
+  while(node&&node!==document.body){
+    if(node.tagName==="DETAILS") node.open=true;
+    node=node.parentElement;
+  }
+  qa("details.org-index, details.org-fold",target).forEach(function(d){ d.open=true; });
+  setTimeout(orgSpy,450);
+},true);
+/* focar num campo dentro de bloco fechado abre o bloco */
+document.addEventListener("focusin",function(ev){
+  var node=ev.target;
+  while(node&&node!==document.body){
+    if(node.tagName==="DETAILS"&&!node.open) node.open=true;
+    node=node.parentElement;
+  }
+});
+/* buscar ou filtrar mostra a lista inteira de resultados */
+[["dictInput","dict-grid"],["palInput","pal-grid"],["esbocoInput","esboco-grid"]]
+.forEach(function(pair){
+  var input=document.getElementById(pair[0]);
+  if(input) input.addEventListener("input",function(){
+    if(input.value.trim()) orgExpandClamp(pair[1]);
+  });
+});
+document.addEventListener("click",function(ev){
+  var t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
+  if(t.closest("[data-dict-cat]")) orgExpandClamp("dict-grid");
+  if(t.closest("[data-esboco-cat]")) orgExpandClamp("esboco-grid");
+  if(t.closest("[data-pal-lang]")) orgExpandClamp("pal-grid");
+  if(t.closest("#esbocoUseBtn")) setTimeout(function(){
+    var title=document.getElementById("myOutlineTitle");
+    var node=title;
+    while(node&&node!==document.body){
+      if(node.tagName==="DETAILS") node.open=true;
+      node=node.parentElement;
+    }
+  },80);
+});
+/* conteúdo dinâmico (estudo, verbete, temporada…) se organiza ao aparecer */
+if(window.MutationObserver){
+  var mo=new MutationObserver(function(muts){
+    if(orgApplying) return;
+    var relevant=false;
+    for(var i=0;i<muts.length;i++){
+      var m=muts[i];
+      if(m.type==="attributes"&&m.attributeName==="hidden"){
+        var el=m.target;
+        var wrap=el.closest?el.closest(".org-fold[data-org-sync]"):null;
+        if(wrap&&wrap!==el) wrap.hidden=!!el.hidden;
+        relevant=true;
+      }else if(m.type==="childList"){
+        var t=m.target;
+        if(t.id==="chatLog"||t.id==="versesBox"||t.classList&&t.classList.contains("chat-log")) continue;
+        relevant=true;
+      }
+    }
+    if(relevant) scheduleOrg();
+  });
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+}
+var spyTick=false;
+window.addEventListener("scroll",function(){
+  if(spyTick) return; spyTick=true;
+  requestAnimationFrame(function(){ spyTick=false; orgSpy(); });
+},{passive:true});
+if(typeof goto==="function"){
+  var _orgGoto=goto;
+  goto=function(view,opts){ _orgGoto(view,opts); scheduleOrg(); setTimeout(orgSpy,60); };
+}
+applyOrg();
+})();
 </script>
 </body>
 
