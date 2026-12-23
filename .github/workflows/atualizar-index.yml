@@ -1,0 +1,18 @@
+name: Atualizar index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preservar atual e instalar novo index
+        run: |
+          cp index.html index-anterior.html
+          mv biblia-viva-compartilhar.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html index-anterior.html biblia-viva-compartilhar.html
+          git commit -m "Atualizar Biblia Viva: nova versao com Ler com estudo em abinhas como index.html, anterior preservado"
+          git push
