@@ -1,0 +1,25 @@
+name: Trocar index temporario
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear arquivos
+        run: |
+          set -e
+          test "$(stat -c%s index.html)" = "3485386"
+          test "$(stat -c%s biblia-viva-compartilhar.html)" = "3486835"
+          mv -f index.html index-anterior.html
+          mv biblia-viva-compartilhar.html index.html
+          test "$(stat -c%s index.html)" = "3486835"
+          test "$(stat -c%s index-anterior.html)" = "3485386"
+          rm .github/workflows/trocar-index.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Atualizar Biblia Viva: nova versao como index.html"
+          git push
