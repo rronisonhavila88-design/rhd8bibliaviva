@@ -18183,6 +18183,732 @@ if(typeof goto==="function"){
 paintMain(typeof S!=="undefined"&&S.view?S.view:"hoje");
 })();
 </script>
+<style>
+/* ===== Bíblia organizada: texto limpo primeiro, estudo em abinhas =====
+   Depois do texto bíblico, todo o estudo mora em 7 abinhas numeradas
+   (uma aberta por vez), agrupadas em Entender / Aprofundar / Guardar e
+   concluir. Dentro de cada abinha, as subpartes também abrem ao tocar.
+   Nada é removido: só aparece quando a pessoa toca. */
+#view-ler .bv-hide{display:none!important}
+#studyAfterText{display:none!important}
+#view-ler .reader-tools{gap:8px}
+#view-ler .study-seg button{min-height:46px;font-size:14.5px}
+#view-ler .chapter-head{margin-top:14px}
+#view-ler .chapter-subtitle{margin-bottom:6px}
+/* sobre este texto: fonte e dicas atrás de um toque */
+.bv-plainfold{margin:8px 0 4px}
+.bv-plainfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;
+  padding:9px 2px;min-height:42px;color:var(--accent);font-weight:800;font-size:13.5px}
+.bv-plainfold>summary::-webkit-details-marker{display:none}
+.bv-plainfold>summary .bv-chev{transition:transform .2s ease;color:var(--dim)}
+.bv-plainfold[open]>summary .bv-chev{transform:rotate(90deg)}
+.bv-plainfold-body{padding:2px 2px 10px}
+.bv-plainfold-body .reader-source-line{margin:2px 0 8px}
+.bv-plainfold-body .lang-note{margin:6px 0 8px}
+.bv-plainfold-body .org-fold{margin-top:8px}
+/* barra onde estou, enxuta */
+#view-ler .where-bar{padding:7px 10px;border-radius:14px;margin:10px 0 4px}
+/* divisor do texto bíblico, sem enfeite repetido */
+#textoPartHead{margin-top:18px!important;align-items:center;gap:10px}
+#textoPartHead .part-num{width:30px;height:30px;font-size:14px}
+#textoPartHead .part-meta,#textoPartHead .part-dots,#textoPartHead .part-sub{display:none}
+#textoPartHead .part-title{font-size:19px;margin:0}
+.bv-text-hint{display:block;color:var(--dim);font-size:13px;margin-top:2px;font-weight:600}
+#view-ler .verses{margin-top:10px}
+/* cabeçalho do estudo guiado */
+#bvStudyHead{margin-top:30px;padding-top:22px;border-top:2px solid var(--border)}
+.bv-head-eyebrow{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+#bvStudyHead h3{font-size:clamp(23px,5.6vw,29px);line-height:1.2;margin-top:4px}
+#bvStudyHead .bv-head-sub{color:var(--dim);font-size:14.5px;line-height:1.55;margin-top:6px;max-width:58ch}
+.bv-head-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+#bvProgressPill{font-size:12.5px;font-weight:900;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--border);border-radius:999px;padding:6px 12px}
+.bv-progress{flex:1;min-width:90px;height:7px;border-radius:99px;background:var(--surface-2);
+  border:1px solid var(--border);overflow:hidden}
+.bv-progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.bv-head-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.bv-head-btn:hover{background:var(--surface-2)}
+#bvBackSlot .back-bar{margin:0}
+#bvBackSlot .back-btn{font-size:13px;padding:8px 14px;min-height:38px}
+#bvSealLine{margin-top:12px;font-weight:800;font-size:13.5px;color:var(--olive)}
+#bvTrustSlot .trust-bar{margin-top:14px}
+#bvTrustSlot .trust-bar .row-actions{margin-top:8px}
+/* divisores de grupo */
+.bv-divider{display:flex;align-items:center;gap:12px;margin:26px 0 4px;color:var(--accent);
+  font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.bv-divider::after{content:"";flex:1;border-top:1.5px solid var(--border)}
+.bv-divider small{letter-spacing:0;text-transform:none;font-weight:700;color:var(--dim);font-size:12.5px}
+/* abinhas principais */
+#view-ler details.bv-tab{margin-top:12px;border:1.5px solid var(--border);border-radius:18px;
+  background:var(--surface);box-shadow:var(--shadow);overflow:visible;scroll-margin-top:124px}
+#view-ler details.bv-tab>summary{border-radius:16px}
+#view-ler details.bv-tab[open]>summary{border-radius:16px 16px 0 0}
+#view-ler details.bv-tab>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:13px;
+  padding:15px 16px;min-height:66px}
+#view-ler details.bv-tab>summary::-webkit-details-marker{display:none}
+#view-ler details.bv-tab>summary:hover{background:var(--surface-2)}
+#view-ler details.bv-tab[open]{border-color:var(--accent)}
+#view-ler details.bv-tab[open]>summary{position:sticky;top:112px;z-index:20;
+  background:linear-gradient(150deg,var(--surface),var(--accent-soft));
+  border-bottom:1px solid var(--border)}
+.bv-num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;font-size:15px;background:var(--accent-soft);color:var(--accent);
+  border:1.5px solid var(--border);position:relative}
+details.bv-tab.bv-visited .bv-num{background:var(--olive);border-color:var(--olive);color:#fffaf0}
+details.bv-tab[open] .bv-num{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bv-tab-tx{flex:1;min-width:0}
+.bv-tab-tx b{font-family:var(--serif);font-size:18px;line-height:1.25;display:block}
+.bv-tab-tx small{display:block;color:var(--dim);font-size:13px;line-height:1.4;margin-top:2px}
+.bv-state{flex:none;font-size:12px;font-weight:900;color:var(--accent);
+  border:1px solid var(--border);background:var(--accent-soft);border-radius:999px;padding:6px 11px}
+.bv-chev{flex:none;color:var(--dim);transition:transform .2s ease}
+details.bv-tab[open]>summary .bv-chev{transform:rotate(90deg);color:var(--accent)}
+.bv-tab-body{padding:6px 16px 16px}
+.bv-tab-body .part-card,.bv-tab-body .chapter-meta,.bv-tab-body .part-block{
+  border:0;box-shadow:none;background:transparent;padding:2px 0 0;margin:0;border-radius:0}
+.bv-tab-body .part-head{display:none}
+.bv-tab-body .unique-box,.bv-tab-body .sources-box{border:0;background:transparent;padding:0;margin-top:4px}
+.bv-tab-body .study-src{display:inline-block;margin-bottom:8px}
+.bv-next-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.bv-next-btn{flex:1 1 220px;justify-content:center}
+.bv-index-btn{flex:none}
+/* sub-abinhas dentro de cada parte */
+details.bv-sub{margin-top:10px;border:1px solid var(--border);border-radius:14px;
+  background:var(--surface-2);overflow:hidden;scroll-margin-top:190px}
+details.bv-sub>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+  padding:13px 14px;min-height:52px}
+details.bv-sub>summary::-webkit-details-marker{display:none}
+details.bv-sub>summary:hover{background:var(--accent-soft)}
+.bv-sub-tx{flex:1;min-width:0}
+.bv-sub-tx b{font-family:var(--serif);font-size:15.5px;line-height:1.3;display:block}
+.bv-sub-tx small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:1px}
+details.bv-sub[open]{background:var(--surface)}
+details.bv-sub[open]>summary .bv-chev{transform:rotate(90deg);color:var(--accent)}
+.bv-sub-body{padding:2px 14px 14px;border-top:1px solid var(--border)}
+.bv-sub-body .sub-block,.bv-sub-body .more-sec,.bv-sub-body .study-sec{margin-top:8px}
+.bv-sub-body .sub-block>h4,.bv-sub-body .more-sec>h4,.bv-sub-body .study-sec>h4,
+.bv-sub-body .step h4{display:none}
+.bv-sub-body .step{margin-top:6px}
+.bv-sub-body .step .snum{display:none}
+.bv-sub-body .sub-sub{margin-top:6px}
+.bv-sub .bv-next-row{margin-top:14px;padding-top:12px}
+/* ficha enxuta */
+.bv-tab-body .chapter-event{margin-top:6px}
+.bv-tab-body .meta-grid{margin-top:12px}
+.bv-tab-body .meta-honest{margin:0}
+/* concluir em destaque dentro da última abinha */
+.bv-conclude{border:1.5px solid var(--accent);border-radius:16px;background:var(--accent-soft);
+  padding:16px;margin-top:8px}
+.bv-conclude .study-actions{margin-top:0}
+.bv-conclude .note{margin-top:10px}
+.bv-conclude .study-seal{margin-bottom:12px}
+/* quiz e mapa completo, no mesmo padrão */
+#bvQuizTab .row-actions{margin-top:8px}
+#bvMapFold{margin-top:12px}
+#bvMapFold .page-map{box-shadow:none;margin-top:8px}
+#view-ler .reader-nav{margin-top:22px}
+#bvCreditsFold{margin-top:14px}
+#bvCreditsFold .copyright{margin-top:4px}
+/* painel do versículo: essencial na frente, resto em sub-abinhas */
+#sheet .bv-sub{margin-top:12px}
+#sheet .bv-sub-body h3{display:none}
+#sheet .actions{margin-top:16px}
+@media(max-width:480px){
+  .bv-state{display:none}
+  #view-ler details.bv-tab[open]>summary{top:104px}
+  .bv-tab-tx b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bv-chev,.bv-progress i,.bv-plainfold>summary .bv-chev{transition:none}
+}
+</style>
+<script>
+/* ===== Bíblia organizada em abinhas (texto primeiro, estudo guiado) =====
+   Reorganiza sem remover: as Partes 2 a 8 do Ler com estudo viram
+   abinhas numeradas que abrem ali mesmo, uma de cada vez, com progresso,
+   botão de próxima abinha e sub-abinhas fechadas dentro de cada parte.
+   O painel do versículo segue o mesmo cuidado. */
+(function(){
+"use strict";
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var CHEV='<svg class="bv-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+var TABS={
+ 2:["Ficha do capítulo","Quem escreveu, quando, onde aconteceu e para quem"],
+ 3:["Mapa do capítulo","Linha do tempo, quem é quem, lugares e referências"],
+ 4:["Entenda o capítulo","O contexto, as curiosidades e o porquê"],
+ 5:["O que falam × o texto diz","A comparação em 3 passos, no contexto e no original"],
+ 6:["Versículos-chave","Os centrais explicados e o que guardar para hoje"],
+ 7:["Tesouros do capítulo","Palavra viva, a cena, conexões escondidas e desafio"],
+ 8:["Fontes e conclusão","Confira tudo nas fontes e conclua com o selo (+10 XP)"]
+};
+var visited={}, openAll=false, lastChapter="", applying=false, timer=null;
+function isEstudo(){ return typeof S!=="undefined"&&S.reader&&S.reader.studyMode==="estudo"; }
+function calm(){ return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function scrollToEl(el){ if(el) el.scrollIntoView({behavior:calm()?"auto":"smooth",block:"start"}); }
+function cleanTitle(h){
+  if(!h) return "";
+  var c=h.cloneNode(true);
+  qa(".ktag,.cert-seal,.sec-seal,.step-eyebrow",c).forEach(function(e){e.remove();});
+  return c.textContent.replace(/\s+/g," ").trim();
+}
+function setText(el,txt){ if(el&&el.textContent!==txt) el.textContent=txt; }
+function setHidden(el,val){ if(el&&el.hidden!==!!val) el.hidden=!!val; }
+
+/* ---------- sub-abinha genérica ---------- */
+function subFold(els,title,hint,open){
+  els=(els||[]).filter(function(e){return e&&e.parentNode;});
+  if(!els.length) return null;
+  if(els[0].closest&&els[0].closest("details.bv-sub")) return els[0].closest("details.bv-sub");
+  var det=document.createElement("details");
+  det.className="bv-sub";
+  var sum=document.createElement("summary");
+  sum.innerHTML='<span class="bv-sub-tx"><b></b>'+(hint?'<small></small>':"")+'</span>'+CHEV;
+  sum.querySelector("b").textContent=title;
+  if(hint) sum.querySelector("small").textContent=hint;
+  var body=document.createElement("div"); body.className="bv-sub-body";
+  det.appendChild(sum); det.appendChild(body);
+  els[0].parentNode.insertBefore(det,els[0]);
+  els.forEach(function(e){ body.appendChild(e); });
+  det.open=!!open;
+  return det;
+}
+function subFoldBlock(block,open,titleOverride){
+  if(!block||(block.closest&&block.closest("details.bv-sub"))) return null;
+  var h=block.querySelector(":scope > h4, :scope > h5")||block.querySelector("h4");
+  var title=titleOverride||cleanTitle(h)||"Abrir esta parte";
+  var sub=block.querySelector(".sub-sub");
+  var hint=sub?sub.textContent.replace(/\s+/g," ").trim():"";
+  if(hint.length>96) hint=hint.slice(0,93).trim()+"…";
+  return subFold([block],title,hint,open);
+}
+
+/* ---------- abinha principal ---------- */
+function tabSummaryHtml(num,title,hint){
+  return '<span class="bv-num" aria-hidden="true">'+num+'</span>'
+    +'<span class="bv-tab-tx"><b></b><small></small></span>'
+    +'<span class="bv-state">Abrir</span>'+CHEV;
+}
+function paintTab(det){
+  var st=q(":scope > summary .bv-state",det);
+  if(st) setText(st,det.open?"Fechar":"Abrir");
+}
+function bindTab(det){
+  if(det.dataset.bvBound) return;
+  det.dataset.bvBound="1";
+  det.addEventListener("toggle",function(){
+    paintTab(det);
+    var part=det.getAttribute("data-bv-part");
+    if(det.open){
+      if(part&&TABS[part]){ visited[part]=true; det.classList.add("bv-visited"); }
+      if(!openAll){
+        qa("#view-ler details.bv-tab[open]").forEach(function(other){
+          if(other!==det) other.open=false;
+        });
+      }
+    }
+    updateProgress();
+  });
+  paintTab(det);
+}
+function makeTab(el,num){
+  if(!el) return null;
+  /* desfaz a dobra antiga (org-part) onde ela estiver, devolvendo o
+     cabeçalho ao bloco — a ficha já vem dobrada desde a abertura */
+  var org=el.closest?el.closest("details.org-part"):null;
+  if(org){
+    var head=q(":scope > summary .part-head",org);
+    org.parentNode.insertBefore(el,org);
+    if(head&&!q(":scope > .part-head",el)) el.insertBefore(head,el.firstChild);
+    org.remove();
+  }
+  var existing=el.closest?el.closest("details.bv-tab"):null;
+  if(existing) return existing;
+  var info=TABS[num]||["Parte "+num,"Toque para abrir"];
+  var det;
+  if(el.tagName==="DETAILS"){ /* mapa do capítulo já é um details */
+    det=el;
+    det.classList.add("bv-tab","org-fold");
+    var oldSum=q(":scope > summary",det);
+    if(oldSum) oldSum.remove();
+    var sum=document.createElement("summary");
+    sum.innerHTML=tabSummaryHtml(num,info[0],info[1]);
+    det.insertBefore(sum,det.firstChild);
+    var bodyEl=q(":scope > div",det);
+    if(bodyEl) bodyEl.classList.add("bv-tab-body");
+  }else{
+    det=document.createElement("details");
+    det.className="bv-tab org-fold";
+    var sum2=document.createElement("summary");
+    sum2.innerHTML=tabSummaryHtml(num,info[0],info[1]);
+    var body=document.createElement("div"); body.className="bv-tab-body";
+    det.appendChild(sum2); det.appendChild(body);
+    el.parentNode.insertBefore(det,el);
+    body.appendChild(el);
+  }
+  det.setAttribute("data-bv-part",String(num));
+  var sumEl=q(":scope > summary",det);
+  if(sumEl){
+    setText(q(".bv-tab-tx b",sumEl),info[0]);
+    setText(q(".bv-tab-tx small",sumEl),info[1]);
+  }
+  bindTab(det);
+  return det;
+}
+function tabBody(det){ return q(":scope > .bv-tab-body",det); }
+
+/* ---------- subpartes dentro de cada abinha ---------- */
+function transformSubs(det,num){
+  var body=tabBody(det); if(!body) return;
+  if(num===2){
+    var honest=q(".meta-honest",body);
+    if(honest&&!honest.closest("details.bv-sub"))
+      subFold([honest],"Como ler esta ficha","Datas aproximadas, autoria atribuída e debate — sem inventar.",false);
+  }else if(num===3){
+    qa("#chapterMoreBody > .more-sec",body).forEach(function(sec,i){
+      subFoldBlock(sec,i===0);
+    });
+  }else if(num===4||num===6){
+    qa(":scope .sub-block",body).forEach(function(sec,i){
+      if(sec.closest("details.bv-sub")) return;
+      subFoldBlock(sec,i===0);
+    });
+  }else if(num===5){
+    qa(":scope .step",body).forEach(function(step,i){
+      if(step.closest("details.bv-sub")) return;
+      var h=step.querySelector("h4");
+      var det=subFoldBlock(step,i===0,"Passo "+(i+1)+" · "+cleanTitle(h));
+      if(det&&i<2){
+        var row=document.createElement("div"); row.className="bv-next-row";
+        row.innerHTML='<button type="button" class="btn bv-next-btn" data-bv-next-sub>Próximo passo →</button>';
+        q(".bv-sub-body",det).appendChild(row);
+      }
+    });
+  }else if(num===7){
+    var secs=qa(".unique-box > .study-sec",body);
+    var viva=-1;
+    secs.forEach(function(sec,i){
+      var h=sec.querySelector("h4");
+      if(h&&/Palavra viva/i.test(h.textContent)) viva=i;
+    });
+    secs.forEach(function(sec,i){ subFoldBlock(sec,i===(viva>=0?viva:0)); });
+  }else if(num===8){
+    var sec=q(":scope > section, :scope > .part-card",body)||body;
+    /* concluir primeiro: selo, botões e nota num bloco em destaque */
+    if(!q(".bv-conclude",body)){
+      var actions=q(".study-actions",body);
+      if(actions){
+        var box=document.createElement("div"); box.className="bv-conclude";
+        var seal=q(".study-seal",body);
+        var note=actions.nextElementSibling;
+        actions.parentNode.insertBefore(box,actions);
+        if(seal) box.appendChild(seal);
+        box.appendChild(actions);
+        if(note&&note.classList.contains("note")) box.appendChild(note);
+        sec.insertBefore(box,sec.firstChild);
+      }
+    }
+    var sources=q(".sources-box",body);
+    if(sources&&!sources.closest("details.bv-sub")){
+      var det2=subFold([sources],"Fontes e onde pesquisar",
+        "De onde vem cada parte, o que é fato, tradição e debate — e onde conferir de graça.",false);
+      var conc=q(".bv-conclude",body);
+      if(det2&&conc&&conc.nextSibling!==det2) sec.insertBefore(det2,conc.nextSibling);
+    }
+    var ai=q(".study-ai",body);
+    if(ai&&!ai.closest("details.bv-sub"))
+      subFold([ai],"Aprofundamento da IA","Gerado pela IA via Puter — confira cada referência nas fontes.",true);
+  }
+}
+
+/* ---------- cabeçalho, divisores, progresso ---------- */
+function ensureHead(){
+  var head=document.getElementById("bvStudyHead");
+  if(head) return head;
+  var verses=document.getElementById("versesBox");
+  if(!verses) return null;
+  head=document.createElement("div");
+  head.id="bvStudyHead";
+  head.setAttribute("data-anchor","bv-estudo");
+  head.innerHTML='<p class="bv-head-eyebrow">Depois do texto · estudo guiado em abinhas</p>'
+    +'<h3 id="bvStudyTitle">Estudo do capítulo</h3>'
+    +'<p class="bv-head-sub" id="bvStudySub">Toque numa abinha para abrir — uma de cada vez, sem se perder. Está tudo aqui dentro, nada some.</p>'
+    +'<p id="bvSealLine" hidden></p>'
+    +'<div class="bv-head-row"><span id="bvProgressPill">0 de 7 abinhas abertas</span>'
+    +'<span class="bv-progress" aria-hidden="true"><i id="bvProgressFill"></i></span>'
+    +'<button type="button" class="bv-head-btn" data-bv-openall>Abrir tudo</button>'
+    +'<button type="button" class="bv-head-btn" data-bv-closeall>Fechar tudo</button>'
+    +'<span id="bvBackSlot"></span></div>'
+    +'';
+  verses.parentNode.insertBefore(head,verses.nextSibling);
+  return head;
+}
+function ensureDivider(id,label,hint,beforeEl){
+  if(!beforeEl) return;
+  var div=document.getElementById(id);
+  if(!div){
+    div=document.createElement("p");
+    div.id=id; div.className="bv-divider";
+    div.innerHTML='<span></span><small></small>';
+    div.querySelector("span").textContent=label;
+    div.querySelector("small").textContent=hint;
+  }
+  if(div.nextSibling!==beforeEl) beforeEl.parentNode.insertBefore(div,beforeEl);
+}
+function updateProgress(){
+  var n=Object.keys(visited).filter(function(k){return TABS[k];}).length;
+  var pill=document.getElementById("bvProgressPill");
+  if(pill) setText(pill,n===7?"Você abriu todas as 7 abinhas":n+" de 7 abinhas abertas");
+  var fill=document.getElementById("bvProgressFill");
+  if(fill) fill.style.width=(n/7*100)+"%";
+}
+function refreshNextRows(){
+  var order=qa("#view-ler details.bv-tab[data-bv-part]").sort(function(a,b){
+    return (+a.getAttribute("data-bv-part"))-(+b.getAttribute("data-bv-part"));
+  });
+  var quiz=document.getElementById("bvQuizTab");
+  if(quiz) order.push(quiz);
+  order.forEach(function(det,i){
+    var body=tabBody(det); if(!body) return;
+    var row=q(":scope > .bv-next-row",body);
+    if(!row){
+      row=document.createElement("div"); row.className="bv-next-row";
+      body.appendChild(row);
+    }
+    var next=order[i+1];
+    var label=next
+      ?"Próxima abinha: "+(q(":scope > summary .bv-tab-tx b",next)||{}).textContent+" →"
+      :"Voltar ao texto bíblico ↑";
+    var html='<button type="button" class="btn primary bv-next-btn" data-bv-next="'
+      +(next?next.getAttribute("data-bv-part")||"quiz":"texto")+'"></button>'
+      +'<button type="button" class="btn bv-index-btn" data-bv-index>Índice do estudo</button>';
+    if(row.getAttribute("data-bv-label")!==label){
+      row.setAttribute("data-bv-label",label);
+      row.innerHTML=html;
+      row.querySelector("[data-bv-next]").textContent=label;
+    }
+    if(body.lastChild!==row) body.appendChild(row);
+  });
+}
+
+/* ---------- topo da Bíblia, enxuto ---------- */
+function slimTop(){
+  qa("#view-ler .reader-tools > .tool-label").forEach(function(l){
+    if(/Como você quer ler/i.test(l.textContent)) l.classList.add("bv-hide");
+  });
+  var sub=document.getElementById("chapterSubtitle");
+  if(sub&&!document.getElementById("bvAboutText")){
+    var det=document.createElement("details");
+    det.id="bvAboutText"; det.className="bv-plainfold";
+    det.innerHTML='<summary><span>Sobre este texto · de onde veio e como tocar nos versículos</span>'+CHEV+'</summary>'
+      +'<div class="bv-plainfold-body"></div>';
+    sub.parentNode.insertBefore(det,sub.nextSibling);
+    var body=q(".bv-plainfold-body",det);
+    ["readerSourceLine","langNote","verseTouchNote"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) body.appendChild(el);
+    });
+    var offline=q('[data-org-key="ler-offline"]');
+    if(offline) body.appendChild(offline);
+  }
+  var whereBtn=q("#whereBar [data-jump]");
+  if(whereBtn){
+    whereBtn.setAttribute("data-jump","bv-estudo");
+    setText(whereBtn,"Estudo");
+  }
+  var partHead=document.getElementById("textoPartHead");
+  if(partHead&&!q(".bv-text-hint",partHead)){
+    var hint=document.createElement("span");
+    hint.className="bv-text-hint";
+    hint.textContent="Primeiro só o texto. Toque num versículo para estudar no original.";
+    var tx=q(".part-head-tx",partHead);
+    if(tx) tx.appendChild(hint);
+  }
+}
+
+/* ---------- painel do estudo, mapa, quiz, créditos ---------- */
+function placePanelAndBack(){
+  var head=ensureHead(); if(!head) return;
+  var panel=document.getElementById("studyPanel");
+  if(panel){
+    var title=q("h3",panel);
+    if(title) setText(document.getElementById("bvStudyTitle"),title.textContent.trim());
+    var genre=q(":scope > p.note",panel);
+    var sub=document.getElementById("bvStudySub");
+    if(genre&&sub) setText(sub,genre.textContent.replace(/\s+/g," ").trim()
+      +" · Toque numa abinha para abrir, uma de cada vez.");
+    var seal=q(".seal-mini",panel);
+    var sealLine=document.getElementById("bvSealLine");
+    if(sealLine){
+      setHidden(sealLine,!seal);
+      if(seal) setText(sealLine,"✓ "+seal.textContent.replace(/\s+/g," ").trim());
+    }
+    if(!panel.closest("#bvPanelFold")){
+      var old=document.getElementById("bvPanelFold");
+      if(old) old.remove();
+      var det=subFold([panel],"Sobre este estudo",
+        "De onde veio este estudo, selos de certeza e guardar no caderno.",false);
+      if(det){
+        det.id="bvPanelFold";
+        head.parentNode.insertBefore(det,head.nextSibling);
+      }
+    }
+  }
+  var back=document.getElementById("studyBackBar");
+  var backSlot=document.getElementById("bvBackSlot");
+  if(back&&backSlot&&back.parentNode!==backSlot){
+    if(backSlot.firstChild) back.remove();
+    else backSlot.appendChild(back);
+  }
+}
+function placeQuizMapCredits(){
+  var studyBox=document.getElementById("studyBox");
+  var actions=document.getElementById("readerStudyActions");
+  var quizBox=document.getElementById("quizBox");
+  var quiz=document.getElementById("bvQuizTab");
+  if(!quiz&&studyBox&&actions){
+    quiz=document.createElement("details");
+    quiz.id="bvQuizTab"; quiz.className="bv-tab org-fold";
+    quiz.setAttribute("data-bv-part","quiz");
+    quiz.innerHTML='<summary><span class="bv-num" aria-hidden="true">✓</span>'
+      +'<span class="bv-tab-tx"><b>Testar e guardar</b>'
+      +'<small>Quiz deste capítulo e a sua interpretação, corrigida com calma</small></span>'
+      +'<span class="bv-state">Abrir</span>'+CHEV+'</summary>'
+      +'<div class="bv-tab-body"></div>';
+    studyBox.parentNode.insertBefore(quiz,studyBox.nextSibling);
+    var body=tabBody(quiz);
+    body.appendChild(actions);
+    if(quizBox) body.appendChild(quizBox);
+    bindTab(quiz);
+  }
+  var map=document.getElementById("studyMap");
+  if(map&&!map.closest("#bvMapFold")&&quiz){
+    var det=subFold([map],"Mapa completo e legenda dos selos",
+      "As 8 partes na ordem e o que significa cada selo: texto, explicação, curiosidade, aviso e fonte.",false);
+    if(det){
+      det.id="bvMapFold";
+      quiz.parentNode.insertBefore(det,quiz.nextSibling);
+    }
+  }
+  var nav=q("#view-ler .reader-nav");
+  var credits=document.getElementById("copyrightBox");
+  if(nav&&credits&&nav.nextSibling!==credits&&!credits.closest("#bvCreditsFold")){
+    credits.parentNode.insertBefore(nav,credits);
+  }
+  if(credits&&!credits.closest("#bvCreditsFold")){
+    var det2=subFold([credits],"Créditos do texto bíblico","Versões usadas e licenças.",false);
+    if(det2){ det2.id="bvCreditsFold"; det2.classList.add("bv-plainfold"); }
+  }
+}
+
+/* ---------- aplicar tudo ---------- */
+function apply(){
+  if(applying) return;
+  applying=true;
+  try{
+    var view=document.getElementById("view-ler");
+    if(!view){ applying=false; return; }
+    slimTop();
+    var chapterTitle=document.getElementById("chapterTitle");
+    var chapter=chapterTitle?chapterTitle.textContent.trim():"";
+    if(chapter&&chapter!==lastChapter){
+      lastChapter=chapter; visited={}; openAll=false;
+      qa("#view-ler details.bv-tab[open]").forEach(function(d){d.open=false;});
+      qa("#view-ler details.bv-tab.bv-visited").forEach(function(d){d.classList.remove("bv-visited");});
+    }
+    var estudo=isEstudo();
+    var head=ensureHead();
+    if(head) setHidden(head,!estudo);
+    var panelFold=document.getElementById("bvPanelFold");
+    if(panelFold) setHidden(panelFold,!estudo);
+    var tabs={};
+    tabs[2]=makeTab(document.getElementById("chapterMeta"),2);
+    tabs[3]=makeTab(document.getElementById("chapterMore"),3);
+    qa("#studyBox .part-card[data-study-part]").forEach(function(sec){
+      var n=+sec.getAttribute("data-study-part");
+      if(TABS[n]) tabs[n]=makeTab(sec,n);
+    });
+    try{ placePanelAndBack(); }catch(e){}
+    Object.keys(tabs).forEach(function(n){
+      if(tabs[n]){ try{ transformSubs(tabs[n],+n); }catch(e){} }
+    });
+    if(tabs[2]) setHidden(tabs[2],!estudo);
+    if(tabs[3]) setHidden(tabs[3],!estudo);
+    try{ placeQuizMapCredits(); }catch(e){}
+    var quiz=document.getElementById("bvQuizTab");
+    if(quiz) setHidden(quiz,!estudo);
+    var mapFold=document.getElementById("bvMapFold");
+    if(mapFold) setHidden(mapFold,!estudo);
+    ensureDivider("bvDiv1","1 · Entender","contexto primeiro",tabs[2]);
+    ensureDivider("bvDiv2","2 · Aprofundar","o texto a fundo",tabs[5]);
+    ensureDivider("bvDiv3","3 · Conferir e concluir","fontes, selo e quiz",tabs[8]);
+    ["bvDiv1","bvDiv2","bvDiv3"].forEach(function(id){
+      var d=document.getElementById(id);
+      if(d) setHidden(d,!estudo);
+    });
+    try{ refreshNextRows(); }catch(e){}
+    updateProgress();
+    try{ transformSheet(); }catch(e){}
+    bindHubs();
+  }catch(e){ /* organização nunca pode travar o app */ }
+  applying=false;
+}
+function schedule(){
+  if(timer) return;
+  timer=setTimeout(function(){ timer=null; apply(); },40);
+}
+
+/* ---------- painel do versículo, mesmo cuidado ---------- */
+function transformSheet(){
+  var body=document.getElementById("sheetBody");
+  if(!body||body.querySelector("details.bv-sub")) return;
+  if(!body.querySelector(".verse-pt,.orig-box,.ctx-box")) return;
+  var ctxBox=q(".ctx-box",body);
+  if(ctxBox){
+    var label=ctxBox.previousElementSibling;
+    var els=(label&&/No contexto/i.test(label.textContent))?[label,ctxBox]:[ctxBox];
+    subFold(els,"No contexto","Os versículos ao redor, para não ler fora do lugar.",false);
+  }
+  qa(":scope > h3",body).forEach(function(h){
+    var els=[h], n=h.nextElementSibling;
+    while(n&&n.tagName!=="H3"&&!n.classList.contains("actions")&&!n.classList.contains("mark-row")){
+      els.push(n); n=n.nextElementSibling;
+    }
+    var open=/palavra por palavra/i.test(h.textContent);
+    subFold(els,cleanTitle(h),open?"Cada palavra do original e o seu sentido.":"Os 3 passos, sem confusão.",open);
+  });
+  var actions=q(".actions",body);
+  if(actions){
+    var keep=["sheetRead","sheetFav","sheetBackBtn"];
+    var extra=qa(":scope > .btn, :scope > a.btn",actions).filter(function(b){
+      return keep.indexOf(b.id)<0;
+    });
+    var mark=q(".mark-row",body);
+    if(extra.length||mark){
+      var holder=document.createElement("div");
+      actions.parentNode.insertBefore(holder,actions.nextSibling);
+      extra.forEach(function(b){ holder.appendChild(b); });
+      if(mark) holder.appendChild(mark);
+      subFold([holder],"Mais ações","Sua interpretação, perguntar na Defesa, copiar, compartilhar e marcar com cor.",false);
+    }
+  }
+}
+
+/* ---------- grupos das abas-mãe: um aberto por vez ---------- */
+var hubsBound=false;
+function bindHubs(){
+  if(hubsBound) return; hubsBound=true;
+  qa("details.hub-group").forEach(function(det){
+    if(det.dataset.bvBound) return;
+    det.dataset.bvBound="1";
+    det.addEventListener("toggle",function(){
+      if(!det.open) return;
+      var view=det.closest(".view");
+      qa("details.hub-group[open]",view).forEach(function(other){
+        if(other!==det) other.open=false;
+      });
+    });
+  });
+}
+
+/* ---------- cliques: próxima abinha, índice, abrir/fechar tudo ---------- */
+document.addEventListener("click",function(ev){
+  var t=ev.target&&ev.target.closest?ev.target:null;
+  if(!t) return;
+  if(t.closest("[data-bv-openall]")){
+    openAll=true;
+    qa("#view-ler details.bv-tab").forEach(function(d){ if(!d.hidden) d.open=true; });
+    qa("#view-ler details.bv-sub").forEach(function(d){ d.open=true; });
+    return;
+  }
+  if(t.closest("[data-bv-closeall]")){
+    openAll=false;
+    qa("#view-ler details.bv-tab[open]").forEach(function(d){ d.open=false; });
+    scrollToEl(document.getElementById("bvStudyHead"));
+    return;
+  }
+  if(t.closest("[data-bv-index]")){
+    scrollToEl(document.getElementById("bvStudyHead"));
+    return;
+  }
+  var nextSub=t.closest("[data-bv-next-sub]");
+  if(nextSub){
+    var cur=nextSub.closest("details.bv-sub");
+    var nxt=cur?cur.nextElementSibling:null;
+    while(nxt&&!(nxt.tagName==="DETAILS"&&nxt.classList.contains("bv-sub"))) nxt=nxt.nextElementSibling;
+    if(nxt){ nxt.open=true; if(cur) cur.open=false; setTimeout(function(){scrollToEl(nxt);},60); }
+    return;
+  }
+  var nextBtn=t.closest("[data-bv-next]");
+  if(nextBtn){
+    var target=nextBtn.getAttribute("data-bv-next");
+    if(target==="texto"){
+      scrollToEl(document.getElementById("textoPartHead")||document.getElementById("versesBox"));
+      return;
+    }
+    var det=target==="quiz"
+      ?document.getElementById("bvQuizTab")
+      :q('#view-ler details.bv-tab[data-bv-part="'+target+'"]');
+    if(det){
+      det.open=true;
+      setTimeout(function(){scrollToEl(det);},60);
+    }
+  }
+});
+
+/* barra "onde estou" seguindo as abinhas (fechadas ou abertas) */
+function bvWhereBar(){
+  var bar=document.getElementById("whereBar");
+  if(!bar||bar.hidden) return;
+  var items=[{n:1,title:"Texto bíblico",el:document.getElementById("versesBox")}];
+  Object.keys(TABS).forEach(function(n){
+    items.push({n:+n,title:TABS[n][0],
+      el:q('#view-ler details.bv-tab[data-bv-part="'+n+'"]')});
+  });
+  var current=items[0];
+  items.forEach(function(it){
+    if(it.el&&!it.el.hidden&&it.el.getBoundingClientRect().top<=200) current=it;
+  });
+  var label=document.getElementById("whereLabel");
+  if(label) setText(label,"Parte "+current.n+" de 8 · "+current.title);
+  var fill=document.getElementById("whereFill");
+  if(fill) fill.style.width=(current.n/8*100)+"%";
+  qa("#studyMap .map-item").forEach(function(it){
+    it.classList.toggle("on",it.getAttribute("data-jump")==="estudo-p"+current.n);
+  });
+}
+try{ refreshWhereBar=bvWhereBar; }catch(e){}
+window.refreshWhereBar=bvWhereBar;
+var whereTick=false;
+window.addEventListener("scroll",function(){
+  if(whereTick) return;
+  whereTick=true;
+  requestAnimationFrame(function(){ whereTick=false; bvWhereBar(); });
+},{passive:true});
+
+if(window.MutationObserver){
+  var mo=new MutationObserver(function(muts){
+    if(applying) return;
+    for(var i=0;i<muts.length;i++){
+      var m=muts[i];
+      if(m.type==="childList"){ schedule(); return; }
+      if(m.type==="attributes"&&m.attributeName==="hidden"){
+        var el=m.target;
+        if(el.id&&el.id.indexOf("bv")===0) continue;
+        if(el.classList&&(el.classList.contains("bv-tab")||el.classList.contains("bv-divider"))) continue;
+        schedule(); return;
+      }
+    }
+  });
+  var view=document.getElementById("view-ler");
+  if(view) mo.observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  var sheet=document.getElementById("sheet");
+  if(sheet) mo.observe(sheet,{childList:true,subtree:true});
+}
+apply();
+})();
+</script>
 </body>
 
 </html>
