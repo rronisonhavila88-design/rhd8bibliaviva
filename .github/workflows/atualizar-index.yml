@@ -1,0 +1,25 @@
+name: Atualizar index temporario
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear arquivos
+        run: |
+          set -e
+          test -f biblia-viva-compartilhar.html
+          test -f index.html
+          ls -l index.html biblia-viva-compartilhar.html assets/texto assets/lexico | head -20
+          mv -f index.html index-anterior.html
+          mv biblia-viva-compartilhar.html index.html
+          rm -f .github/workflows/atualizar-index.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html index-anterior.html biblia-viva-compartilhar.html .github/workflows/atualizar-index.yml
+          git status --short
+          git commit -m "Atualizar Bíblia Viva: novo index.html e preservar anterior"
+          git push
