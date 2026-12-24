@@ -18909,6 +18909,387 @@ if(window.MutationObserver){
 apply();
 })();
 </script>
+<style>
+/* ===== Fluido e lindo: passe visual geral + Hoje enxuta =====
+   Nova paleta (oliva, pedra e ouro), respiro maior, sombras leves,
+   transições suaves, dock flutuante e a data comemorativa em destaque
+   logo depois do versículo. Nada removido: o secundário mora em
+   "Mais para hoje", a um toque. */
+:root{
+  --bg:#eceee2; --surface:#fffdf6; --surface-2:#e3e7d3; --text:#1f261c; --dim:#5c675a;
+  --border:#d5dac2; --accent:#8a6414; --accent-soft:#f1e2b6; --on-accent:#fffaf0;
+  --gold:#8a6414; --olive:#5f7a3d; --flame:#b8552f; --radius:20px;
+  --shadow:0 6px 22px rgba(63,74,42,.10),0 1px 4px rgba(63,74,42,.07);
+  --shadow-lift:0 14px 34px rgba(63,74,42,.16),0 2px 8px rgba(63,74,42,.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1016; --surface:#131e29; --surface-2:#1a2836; --text:#f2ecd9; --dim:#a3b0ac;
+    --border:#24384a; --accent:#dcb45e; --accent-soft:#26343a; --on-accent:#1a1405;
+    --gold:#dcb45e; --olive:#a9c47e; --flame:#e08a63;
+    --shadow:0 8px 26px rgba(0,0,0,.42);
+    --shadow-lift:0 16px 38px rgba(0,0,0,.52);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#eceee2; --surface:#fffdf6; --surface-2:#e3e7d3; --text:#1f261c; --dim:#5c675a;
+  --border:#d5dac2; --accent:#8a6414; --accent-soft:#f1e2b6; --on-accent:#fffaf0;
+  --gold:#8a6414; --olive:#5f7a3d; --flame:#b8552f;
+  --shadow:0 6px 22px rgba(63,74,42,.10),0 1px 4px rgba(63,74,42,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0a1016; --surface:#131e29; --surface-2:#1a2836; --text:#f2ecd9; --dim:#a3b0ac;
+  --border:#24384a; --accent:#dcb45e; --accent-soft:#26343a; --on-accent:#1a1405;
+  --gold:#dcb45e; --olive:#a9c47e; --flame:#e08a63;
+  --shadow:0 8px 26px rgba(0,0,0,.42);
+}
+
+/* base fluida */
+html{scroll-padding-top:84px}
+body{
+  background:
+    radial-gradient(1100px 520px at 85% -120px,color-mix(in srgb,var(--accent-soft) 55%,transparent),transparent 62%),
+    var(--bg);
+  -webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;
+}
+.wrap{max-width:920px;padding:0 18px}
+h1,h2,h3{letter-spacing:-.012em;text-wrap:balance}
+p,li{text-wrap:pretty}
+button,a,input,select,summary{touch-action:manipulation}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* troca de aba suave */
+@keyframes bv2ViewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view.on{animation:bv2ViewIn .34s cubic-bezier(.22,.8,.32,1) both}
+@keyframes bv2Rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#view-hoje.on>*{animation:bv2Rise .5s cubic-bezier(.22,.8,.32,1) both}
+#view-hoje.on>*:nth-child(2){animation-delay:.05s}
+#view-hoje.on>*:nth-child(3){animation-delay:.1s}
+#view-hoje.on>*:nth-child(4){animation-delay:.15s}
+#view-hoje.on>*:nth-child(5){animation-delay:.2s}
+#view-hoje.on>*:nth-child(n+6){animation-delay:.25s}
+
+/* abinhas abrindo com fluidez */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{
+    height:0;overflow:clip;opacity:0;
+    transition:height .34s cubic-bezier(.22,.8,.32,1),opacity .26s ease,content-visibility .34s allow-discrete;
+  }
+  details[open]::details-content{height:auto;opacity:1}
+}
+details>summary{transition:background .18s ease}
+.hub-chev,.bv-chev{transition:transform .26s cubic-bezier(.22,.8,.32,1)}
+
+/* cartões e botões: leveza e resposta ao toque */
+.card{border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{border-radius:999px;transition:transform .16s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:active,button.card:active,.hub-row:active,.chip:active{transform:scale(.98)}
+@media(hover:hover){
+  .btn:hover{box-shadow:var(--shadow-lift)}
+  button.card:hover,.hub-row:hover{box-shadow:var(--shadow-lift)}
+}
+.chip{transition:transform .16s ease,background .18s ease,color .18s ease}
+input[type="search"],input[type="text"],input[type="password"],textarea,select{
+  border-radius:14px;transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);outline:none}
+.sec-title{margin-top:34px;font-size:clamp(21px,5vw,25px)}
+.sec-title .sec-num{display:none}
+.sec-sub{margin-top:5px;line-height:1.55;max-width:62ch}
+
+/* topo enxuto e translúcido */
+header.top{
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);
+}
+.top-in{padding:9px 0}
+.brand .mark{border-radius:13px;box-shadow:0 5px 16px rgba(138,100,20,.35)}
+.brand small{letter-spacing:.1em}
+.xp-pill{box-shadow:none;border-radius:999px}
+nav.tabs{background:color-mix(in srgb,var(--surface) 75%,transparent);
+  border:1px solid var(--border);border-radius:999px;padding:4px;gap:2px}
+nav.tabs button{transition:background .2s ease,color .2s ease}
+nav.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+
+/* dock flutuante das 5 abas */
+nav.bottom{
+  left:12px;right:12px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);
+  border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:26px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 16px 40px rgba(31,38,28,.22),0 3px 10px rgba(31,38,28,.12);
+  padding-bottom:0;overflow:hidden;
+}
+nav.bottom .in{max-width:640px}
+nav.bottom button{padding:9px 2px 8px;transition:color .2s ease}
+nav.bottom button svg.art{transition:background .25s ease,transform .25s cubic-bezier(.22,.8,.32,1)}
+nav.bottom button.on svg.art{background:var(--accent-soft);transform:translateY(-1px) scale(1.06)}
+body{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px)}
+@media(min-width:860px){
+  nav.bottom{display:none}
+  body{padding-bottom:48px}
+}
+
+/* ===== HOJE ===== */
+#view-hoje{padding-top:14px}
+#view-hoje .hero{
+  min-height:clamp(330px,52svh,430px);border-radius:30px;border:0;
+  box-shadow:0 22px 48px rgba(24,32,20,.28);
+}
+#view-hoje .hero img{object-position:center 38%}
+#view-hoje .hero .shade{
+  background:linear-gradient(180deg,rgba(12,18,14,.10) 0%,rgba(12,18,14,.34) 46%,rgba(10,16,12,.86) 100%)}
+#view-hoje .hero .content{padding:76px 26px 24px;max-width:680px}
+#view-hoje .hero .greeting{font-size:clamp(27px,6.6vw,36px)}
+#view-hoje .hero .date{margin-top:7px;color:#f3d894}
+#view-hoje .hero .votd-label{margin-top:14px;font-size:14.5px;opacity:.92}
+#view-hoje .hero blockquote{font-size:clamp(19px,5vw,27px);line-height:1.48;margin:7px 0}
+#view-hoje .hero .ref{color:#f3d894}
+#view-hoje .hero .actions{margin-top:16px;gap:9px;align-items:center}
+#view-hoje .hero .actions .btn{min-height:44px;padding:11px 18px;font-weight:800}
+.hero-more{display:inline-block}
+.hero-more>summary{
+  cursor:pointer;list-style:none;min-height:44px;display:inline-flex;align-items:center;
+  padding:11px 15px;border-radius:999px;font-weight:800;font-size:14px;color:#fdf6e3;
+  border:1px solid rgba(253,246,227,.45);background:rgba(255,255,255,.10);backdrop-filter:blur(6px)}
+.hero-more>summary::-webkit-details-marker{display:none}
+.hero-more .hero-more-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.hero-more .btn{min-height:40px}
+
+/* data comemorativa em destaque */
+#view-hoje .bv2-data{
+  display:flex;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer;
+  margin-top:16px;padding:20px 22px;border-radius:26px;color:var(--text);
+  border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--border));
+  background:
+    linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 82%,var(--surface)),var(--surface) 68%);
+  box-shadow:0 14px 34px rgba(138,100,20,.18);
+  transition:transform .16s ease,box-shadow .2s ease;
+}
+#view-hoje .bv2-data .qmedal{
+  width:62px;height:62px;flex:none;border-radius:20px;display:grid;place-items:center;
+  color:var(--accent);background:color-mix(in srgb,var(--surface) 82%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))}
+#view-hoje .bv2-data .qmedal svg{width:38px;height:38px}
+#view-hoje .bv2-data .bv2-data-kicker{
+  display:block;font-size:11.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:4px}
+#view-hoje .bv2-data b{font-family:var(--serif);font-size:clamp(20px,5.4vw,25px);line-height:1.2;display:block}
+#view-hoje .bv2-data .desc{display:block;color:var(--dim);font-size:14.5px;line-height:1.55;margin-top:5px}
+#view-hoje .bv2-data .go{
+  flex:none;align-self:center;font-weight:900;font-size:13.5px;color:var(--on-accent);
+  background:var(--accent);border-radius:999px;padding:10px 15px;white-space:nowrap}
+@media(max-width:560px){
+  #view-hoje .bv2-data{padding:18px;gap:13px}
+  #view-hoje .bv2-data .qmedal{width:52px;height:52px;border-radius:17px}
+  #view-hoje .bv2-data .qmedal svg{width:32px;height:32px}
+  #view-hoje .bv2-data .go{display:none}
+}
+
+/* temporada em faixa enxuta, colada na data */
+#view-hoje .bv2-season{
+  display:block;width:100%;text-align:left;cursor:pointer;margin-top:10px;
+  padding:15px 20px 16px;border-radius:22px;color:var(--text);
+  border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .2s ease}
+#view-hoje .bv2-season .t1-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent)}
+#view-hoje .bv2-season h2{font-size:19px;margin-top:2px}
+#view-hoje .bv2-season .t1-sub{color:var(--dim);font-size:13.5px;margin-top:2px}
+#view-hoje .bv2-season .t1-bar{height:7px;border-radius:99px;background:var(--surface-2);
+  overflow:hidden;margin-top:10px}
+#view-hoje .bv2-season .t1-bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--olive),var(--accent));transition:width .6s cubic-bezier(.22,.8,.32,1)}
+#view-hoje .bv2-season .t1-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#view-hoje .bv2-season .t1-chip{font-size:12.5px;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:6px 11px}
+#view-hoje .bv2-season .t1-chip:not(.hot):not(:first-child){display:none}
+
+/* busca em uma linha só */
+#view-hoje .bv2-search{margin-top:16px;padding:8px;border-radius:22px}
+#view-hoje .bv2-search .bv-kicker,#view-hoje .bv2-search h2,#view-hoje .bv2-search .note{display:none}
+#view-hoje .bv2-search .bv-search-row{display:flex;gap:8px}
+#view-hoje .bv2-search input{flex:1;min-width:0;min-height:50px;border:0;background:transparent;
+  font-size:16px;padding:0 14px;color:var(--text)}
+#view-hoje .bv2-search input:focus{box-shadow:none}
+#view-hoje .bv2-search .btn{min-height:50px;padding:0 22px;border-radius:16px}
+
+/* continuar: cartão calmo, sem parede de texto */
+#view-hoje .bv2-continue{margin-top:14px;padding:20px 22px}
+#view-hoje .bv2-continue h2{font-size:21px;margin-top:3px}
+#view-hoje .bv2-continue .note{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  line-height:1.6;margin-top:6px}
+#view-hoje .bv2-continue .row-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+
+/* missões e leitura compactas */
+#view-hoje .missions{gap:10px}
+#view-hoje .mission{border-radius:18px;padding:15px 16px;box-shadow:none;
+  border:1px solid var(--border);background:var(--surface)}
+#view-hoje .xpbar{height:8px;border-radius:99px}
+#view-hoje .xpbar i{border-radius:99px;transition:width .6s cubic-bezier(.22,.8,.32,1)}
+#view-hoje #dailyReading{gap:9px}
+#view-hoje #dailyReading .chip{min-height:46px;padding:11px 17px;font-size:15px;
+  background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+
+/* mais para hoje: um toque, tudo lá dentro */
+#view-hoje .mais-hoje{margin-top:26px;border-radius:24px}
+#view-hoje .mais-hoje>summary{padding:18px 20px}
+#view-hoje .mais-hoje .hub-rows{padding:2px 16px 16px}
+#view-hoje .mais-hoje .hub-rows>*{margin-top:12px}
+#view-hoje .mais-hoje .bv-life-card{box-shadow:none}
+#view-hoje .clean-toggle-row{margin-top:16px}
+
+/* abas-mãe e estudo: mesmo respiro */
+.hub-hero{border-radius:26px;padding:26px 24px}
+.hub-group{border-radius:22px}
+.bv-tab,.org-fold{border-radius:20px}
+.sub-bar{border-radius:18px;top:74px}
+.quick-card{border-radius:20px;box-shadow:none}
+footer{opacity:.92}
+
+/* desempenho: fora da tela, o navegador pula o desenho */
+.quick-card{content-visibility:auto;contain-intrinsic-size:auto 110px}
+
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  #view-hoje .hero .content{padding:64px 20px 20px}
+  #view-hoje .hero .actions .btn{flex:1 1 42%}
+  .brand small{display:none}
+  .xp-pill small{display:none}
+}
+
+#view-hoje .hero .actions details.org-fold{flex:1 1 100%}
+#view-hoje .hero .actions details.org-fold>summary{
+  cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;color:#fdf6e3;
+  border:1px solid rgba(253,246,227,.45);background:rgba(255,255,255,.10)}
+#view-hoje .bv2-data{position:relative}
+#view-hoje .bv2-data.com-luzes{padding-top:34px}
+#view-hoje .bv2-data>*{position:relative;z-index:1}
+#view-hoje .bv2-search .bv-search-row{flex-wrap:nowrap;flex-direction:row;margin-top:0}
+#view-hoje .bv2-search input{width:auto}
+#view-hoje .bv2-search .btn{flex:none}
+#view-hoje .mais-hoje>summary{min-height:64px}
+@media(prefers-reduced-motion:reduce){
+  .view.on,#view-hoje.on>*{animation:none}
+  details::details-content{transition:none}
+  .btn,.chip,nav.bottom button svg.art,.hub-chev,.bv-chev,
+  #view-hoje .bv2-season .t1-bar i,#view-hoje .xpbar i{transition:none}
+  .btn:active,button.card:active,.hub-row:active,.chip:active{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>
+/* Hoje enxuta e bonita: versículo, data comemorativa em destaque,
+   temporada em faixa, busca em uma linha, continuar, missões e leitura.
+   Oração, perfil, correio, palavras e índice ficam em "Mais para hoje".
+   Só reorganiza nós existentes — nada é removido nem recriado. */
+(function(){
+"use strict";
+function q(s,r){return (r||document).querySelector(s);}
+var hoje=document.getElementById("view-hoje");
+if(!hoje||hoje.dataset.bv2) return;
+hoje.dataset.bv2="1";
+var hero=q(".hero",hoje);
+if(!hero) return;
+
+/* ações do versículo: ler e cartão na frente; copiar/enviar num toque */
+var actions=q(".actions",hero);
+var cardBtn=document.getElementById("votdCard");
+var shareFold=q('details[data-org-key="hoje-compartilhar"]',hero);
+if(actions&&cardBtn&&shareFold){
+  actions.insertBefore(cardBtn,shareFold);
+  var shareTitle=q("summary b, summary .org-fold-tx b",shareFold)||q("summary",shareFold);
+  if(shareTitle&&shareTitle.childNodes.length&&shareTitle.childNodes[0].nodeType===3)
+    shareTitle.childNodes[0].textContent="Copiar e enviar";
+}
+
+/* data comemorativa em destaque, logo depois do versículo */
+var datas=document.getElementById("datasHomeBtn");
+if(datas){
+  datas.hidden=false;
+  datas.removeAttribute("data-clean-extra");
+  datas.classList.add("bv2-data");
+  datas.setAttribute("aria-label","Data comemorativa: época atual e próxima data, com estudo completo");
+  var txTitle=document.getElementById("datasHomeTitle");
+  var tx=txTitle?txTitle.parentNode:datas.children[1];
+  if(tx&&!q(".bv2-data-kicker",datas)){
+    var k=document.createElement("span");
+    k.className="bv2-data-kicker";
+    k.textContent="Data comemorativa · em destaque";
+    tx.insertBefore(k,tx.firstChild);
+  }
+  var go=q(".go",datas);
+  if(go) go.textContent="Estudo da data →";
+  hero.parentNode.insertBefore(datas,hero.nextSibling);
+}
+
+/* temporada em faixa enxuta, colada na data */
+var season=document.getElementById("t1Banner");
+if(season){
+  season.classList.add("bv2-season");
+  var anchor=datas||hero;
+  anchor.parentNode.insertBefore(season,anchor.nextSibling);
+}
+
+/* busca em uma linha + continuar; oração vai para "Mais para hoje" */
+var tools=q(".bv-home-tools",hoje);
+var search=q(".bv-search-card",hoje);
+var cont=document.getElementById("bvContinueCard");
+var prayer=document.getElementById("bvPrayerCard");
+var mais=document.getElementById("maisHoje");
+var maisRows=mais?q(".hub-rows",mais):null;
+if(search){
+  search.classList.add("bv2-search");
+  var input=document.getElementById("bvHomeSearch");
+  if(input) input.placeholder="Buscar versículo, tema, palavra, data…";
+  var after=season||datas||hero;
+  after.parentNode.insertBefore(search,after.nextSibling);
+}
+if(cont){
+  cont.classList.add("bv2-continue");
+  if(search) search.parentNode.insertBefore(cont,search.nextSibling);
+}
+if(prayer&&maisRows){
+  maisRows.insertBefore(prayer,maisRows.firstChild);
+}
+var searchFold=q('details[data-org-key="hoje-busca-nota"]',hoje);
+if(searchFold&&maisRows) maisRows.appendChild(searchFold);
+if(tools&&!tools.children.length) tools.remove();
+else if(tools){
+  var grid=q(".bv-home-grid",tools);
+  if(grid&&!grid.children.length) grid.remove();
+  if(!tools.children.length) tools.remove();
+}
+
+/* "Mais para hoje" depois da leitura, com descrição honesta */
+if(mais){
+  var sub=q(".hub-group-tx small",mais);
+  if(sub) sub.textContent="Oração, perfil, correio, palavras no original e índice.";
+  var reading=document.getElementById("dailyReading");
+  var toggle=q(".clean-toggle-row",hoje);
+  if(reading&&reading.parentNode===hoje){
+    hoje.insertBefore(mais,toggle&&toggle.parentNode===hoje?toggle:reading.nextSibling);
+  }
+}
+
+/* missões: explicação em uma linha */
+var mis=document.getElementById("hojeMissoes");
+if(mis){
+  var misSub=mis.nextElementSibling;
+  if(misSub&&misSub.classList.contains("sec-sub"))
+    misSub.innerHTML="Três gestos leves, sem pressa — o que você fizer fica guardado e soma XP. Os três valem <b>+15 XP</b> de bônus.";
+  var misNum=q(".sec-num",mis); if(misNum) misNum.remove();
+}
+var lei=document.getElementById("hojeLeitura");
+if(lei){ var leiNum=q(".sec-num",lei); if(leiNum) leiNum.remove(); }
+})();
+</script>
+
 </body>
 
 </html>
